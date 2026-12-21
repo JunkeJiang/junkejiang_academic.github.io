@@ -277,8 +277,14 @@ SELECTED_PUBLICATIONS = [
 ]
 
 
-def selected_publications(limit: int | None = None) -> str:
-    return "".join(publication_html(record) for record in selected_publication_records()[:limit])
+def home_publications() -> str:
+    # The homepage follows the research themes, not the order of the full selected list.
+    slugs = (
+        "jiang-2026-constructing", "jiang-2025-flexible", "xi-2023-mechanism",
+        "duan-2026-photostability", "ji-2022-colloidal",
+    )
+    papers = {record["slug"]: record for record in selected_publication_records()}
+    return "".join(publication_html(papers[slug]) for slug in slugs)
 
 
 TOPIC_ORDER = [
@@ -1446,34 +1452,53 @@ def social_links_html() -> str:
     ) + "</div>"
 
 
+# Keep the original fragment IDs stable for bookmarks in both languages.
 RESEARCH_DIRECTIONS = [
     {
+        "id": "efficient-electronic-structure-methods",
+        "image": "/media/research/electronic-structure.png",
+        "alt": "Band structures calculated with DFTB and ss-GW, with the band gaps marked.",
+        "title": "Efficient Electronic-Structure Methods",
+        "overview": "I use first-principles calculations and experimental data to develop and test efficient models of electronic structure.",
+        "description": "I develop density functional tight-binding (DFTB) parameters using first-principles calculations and experimental data. In lead iodide and bromide perovskites, I test how well these models predict band gaps and effective masses as composition, dimensionality and local coordination change.",
+        "tags": ["DFTB", "Parameterisation", "Transferability"],
+        "links": [("Iodide parameters", "/publication/jiang-2025-flexible/"),
+                  ("Bromide parameters", "/publication/jiang-2026-constructing/")],
+    },
+    {
+        "id": "grain-boundary-defects-and-machine-learning-force-fields",
         "image": "/media/research/materials-design.png?v=grain-boundary-2",
         "alt": "Schematic of a halide vacancy at a perovskite grain boundary and the workflow from DFT to large-scale dynamics.",
-        "title": "Grain-Boundary Defects and Machine-Learning Force Fields",
-        "description": "At York, I work on defect dynamics at grain boundaries in hybrid semiconductors and on developing machine-learning force fields for realistic, large-scale simulations.",
-        "tags": ["Defect dynamics", "ML potentials", "Hybrid semiconductors"],
+        "title": "Machine-Learning Interatomic Potentials and Large-Scale Atomistic Simulations",
+        "short_title": "Machine-Learning Interatomic Potentials",
+        "overview": "I develop machine-learning potentials to follow how defects move at grain boundaries in large atomistic simulations.",
+        "description": "At York, I develop machine-learning interatomic potentials (MLIPs) to study how defects move along grain boundaries in hybrid semiconductors. I use first-principles energies and forces to test how accurately these potentials describe the different atomic environments at a boundary.",
+        "tags": ["MLIPs", "Molecular dynamics", "Grain boundaries"],
+        "links": [("MCC conference presentation", "/news/mcc-summer-conference-2026/")],
     },
     {
+        "id": "perovskite-stability-phase-transitions-and-formation",
         "image": "/media/research/energy-materials.png?v=phase-legend-2",
-        "alt": "Perovskite stability",
-        "title": "Perovskite Stability, Phase Transitions, and Formation",
-        "description": "I study the mechanisms that control phase stability, crystallization, solvent effects, and morphology in metal-halide perovskites using DFT and ab initio molecular dynamics.",
+        "alt": "Perovskite crystal phases, their relative stability and the formation of a crystal from solution.",
+        "title": "Phase Stability, Phase Transitions and Crystallization Dynamics",
+        "short_title": "Phase Stability and Crystallization",
+        "overview": "I study why one crystal structure is favoured over another and how solvents influence the pathways between them.",
+        "description": "I use density functional theory and ab initio molecular dynamics to study what stabilises a crystal phase and how one phase transforms into another. In metal-halide perovskites, I investigate how composition and interactions with solvents influence crystallization and structural rearrangements.",
         "tags": ["DFT", "AIMD", "Crystallization"],
+        "links": [("Phase instability", "/publication/jiang-2020-atomistic/"),
+                  ("Solvent effects", "/publication/xi-2023-mechanism/")],
     },
     {
-        "image": "/media/research/electronic-structure.png",
-        "alt": "Electronic structure methods",
-        "title": "Efficient Electronic-Structure Methods",
-        "description": "A major direction is the development and validation of DFTB parameters for large periodic and non-periodic perovskite systems, including 3D, 2D, and heterostructured iodide perovskites.",
-        "tags": ["DFTB", "Electronic structure", "Large-scale simulation"],
-    },
-    {
+        "id": "optoelectronic-and-dielectric-properties",
         "image": "/media/research/semiconductor-devices.png",
-        "alt": "Semiconductor device modelling",
-        "title": "Optoelectronic and Dielectric Properties",
-        "description": "I use atomistic modelling to understand layered perovskites, quantum dots, dopants, surfaces, interfaces, and device-relevant behavior for photovoltaics and light-emitting applications.",
-        "tags": ["PV", "LED", "Interfaces"],
+        "alt": "Layered semiconductors, quantum dots and interfaces in photovoltaic and light-emitting devices.",
+        "title": "Defects, Interfaces and Structure–Property Relationships in Optoelectronic Materials",
+        "short_title": "Defects, Interfaces and Optoelectronic Properties",
+        "overview": "I investigate how defects and interfaces change the way semiconductors absorb light and transfer charge.",
+        "description": "I study how defects, interfaces and dimensionality affect electronic states, dielectric screening and charge transfer. In layered semiconductors and nanocrystals, I relate these processes to light absorption, emission and the stability of photovoltaic devices.",
+        "tags": ["Defects", "Interfaces", "Optoelectronics"],
+        "links": [("Carrier capture", "/publication/li-2024-electronic/"),
+                  ("Photostability", "/publication/duan-2026-photostability/")],
     },
 ]
 
@@ -1483,16 +1508,23 @@ def research_direction_cards(*, overview: bool = False) -> str:
     heading = "h3" if overview else "h2"
     for direction in RESEARCH_DIRECTIONS:
         tag_html = "".join(f'<span class="jp-tag">{html.escape(tag)}</span>' for tag in direction["tags"])
-        key = anchor_id(direction["title"])
+        key = direction["id"]
         title = html.escape(direction["title"])
+        links = ""
         if overview:
+            title = html.escape(direction.get("short_title", direction["title"]))
             title = f'<a href="/research/#{key}">{title}</a>'
+        else:
+            items = "".join(f'<a class="jp-more" href="{href}">{html.escape(label)} {profile_pages.icon("arrow-right")}</a>'
+                            for label, href in direction["links"])
+            links = f'<div class="jp-link-list">{items}</div>'
+        description = direction["overview" if overview else "description"]
         cards.append(
             f'<article class="jp-card jp-research-card" id="{key}">'
             f'<img src="{html.escape(direction["image"])}" alt="{html.escape(direction["alt"])}" width="1000" height="500" loading="lazy" decoding="async">'
             f'<{heading}>{title}</{heading}>'
-            f'<p>{html.escape(direction["description"])}</p>'
-            f'<div class="jp-tag-row">{tag_html}</div>'
+            f'<p>{html.escape(description)}</p>'
+            f'<div class="jp-tag-row">{tag_html}</div>{links}'
             "</article>"
         )
     return "".join(cards)
@@ -1667,13 +1699,13 @@ def home_body() -> str:
 <section class="jp-hero jp-profile">
   <div class="jp-container jp-hero-grid">
     <div class="jp-intro">
-      <p class="jp-kicker">Computational materials science<span class="jp-divider"> · </span><span>Hybrid semiconductors</span></p>
+      <p class="jp-kicker">Computational Materials Physics<span class="jp-divider"> · </span><span>Electronic Structure &amp; Atomistic Dynamics</span></p>
       <h1 class="jp-title">Junke Jiang</h1>
       <div class="jp-affiliation">
         <p><strong>{CURRENT_TITLE}</strong><span class="jp-divider"> · </span><span>University of York, United Kingdom</span></p>
         <a href="https://www.york.ac.uk/physics-engineering-technology/" target="_blank" rel="noopener">School of Physics, Engineering and Technology</a>
       </div>
-      <p class="jp-subtitle">I develop quantum-mechanical and data-driven simulations to understand defects, phase stability, crystallization, and optoelectronic response in hybrid semiconductors and metal-halide perovskites.</p>
+      <p class="jp-subtitle">I develop efficient electronic-structure methods and machine-learning interatomic potentials to investigate how atomic structure, defects and dynamics govern the properties of complex materials. My research bridges quantum-mechanical calculations, data-driven modelling and large-scale atomistic simulations, with applications in semiconductors and energy materials.</p>
       <div class="jp-intro-links">
         {social_links_html()}
         <div class="jp-profile-links">
@@ -1691,7 +1723,7 @@ def home_body() -> str:
       <h2 class="jp-heading">Research Directions</h2>
       <a class="jp-more" href="/research/">Explore research {profile_pages.icon("arrow-right")}</a>
     </div>
-    <p class="jp-lead">My work combines electronic-structure theory, atomistic dynamics, and data-driven simulation to understand hybrid semiconductors and metal-halide perovskites across structure, stability, and optoelectronic response.</p>
+    <p class="jp-lead">How does atomic motion change the electronic properties of materials at length and time scales beyond the reach of routine first-principles calculations?</p>
     <div class="jp-grid jp-overview-grid">
       {research_direction_cards(overview=True)}
     </div>
@@ -1699,16 +1731,12 @@ def home_body() -> str:
       <summary>Research Vision</summary>
       <div class="jp-grid jp-grid--two">
         <div>
-          <p>My research connects atomic-scale mechanisms to materials and device performance. I use first-principles theory, semiempirical electronic-structure methods, molecular dynamics, and emerging machine-learning potentials to model hybrid semiconductor materials across length and time scales that are difficult to access experimentally.</p>
-          <p>Methods: DFT, DFTB, ab initio molecular dynamics, molecular dynamics, Python, Bash.</p>
+          <h3>From atomic motion to electronic response</h3>
+          <p>My goal is to follow how electronic states evolve as atoms move. Machine-learning potentials can generate atomic trajectories, while efficient electronic-structure models can reveal how the band edges and the localisation of charge carriers change along those trajectories.</p>
         </div>
         <div>
           <h3>Current Direction</h3>
-          <p>At York, I am focusing on defect dynamics at grain boundaries in hybrid semiconductors and on developing machine-learning force fields that can extend accurate simulations to larger, more realistic structures.</p>
-          <p>Current project: grain-boundary defect dynamics and machine-learning force-field development for hybrid semiconductors.</p>
-          <div class="jp-tag-row">
-            <span class="jp-tag">Hybrid semiconductors</span><span class="jp-tag">Defect dynamics</span><span class="jp-tag">ML force fields</span>
-          </div>
+          <p>At York, I study defect dynamics at grain boundaries in hybrid semiconductors. A central question is whether a model that works in the crystal interior can also describe the distorted atomic environments at a grain boundary.</p>
         </div>
       </div>
     </details>
@@ -1720,12 +1748,12 @@ def home_body() -> str:
       <h2 class="jp-heading">Selected Publications</h2>
       <a class="jp-more" href="/publication/">All publications {profile_pages.icon("arrow-right")}</a>
     </div>
-    <p class="jp-lead">Representative publications are shown below. For the complete and most current publication record, please see the publications page and Google Scholar.</p>
-    {selected_publications(5)}
+    <p class="jp-lead">These studies span electronic-structure model development, solvent-driven phase transformations, photostability and light emission from nanocrystals.</p>
+    {home_publications()}
     <div class="jp-link-list">
       <a class="jp-more" href="https://scholar.google.com/citations?user=PoVXBKUAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar {profile_pages.icon("arrow-up-right")}</a>
     </div>
-    <p class="jp-note"># Equal contribution. Citation counts and indices are intentionally not repeated here so they remain current through Google Scholar.</p>
+    <p class="jp-note"># Equal contribution. * Corresponding author.</p>
   </div>
 </section>
 <section class="jp-section" id="contact">
@@ -1751,8 +1779,8 @@ def research_body() -> str:
 <section class="jp-hero">
   <div class="jp-container">
     <p class="jp-kicker">Research</p>
-    <h1 class="jp-title">Predictive simulations for hybrid semiconductors and perovskites</h1>
-    <p class="jp-subtitle">My research program combines first-principles electronic-structure theory, semiempirical methods, molecular dynamics, and machine-learning force fields to connect atomic mechanisms with optoelectronic materials performance.</p>
+    <h1 class="jp-title">Computational Methods for Complex Materials</h1>
+    <p class="jp-subtitle">How do defects, interfaces and thermal motion change the electronic properties of a material? I develop models of electronic structure and atomic motion to study these effects in semiconductors and energy materials.</p>
   </div>
 </section>
 <section class="jp-section">
@@ -1762,38 +1790,63 @@ def research_body() -> str:
 </section>
 <section class="jp-section jp-section--soft">
   <div class="jp-container">
-    <h2 class="jp-heading">Methodological Scope</h2>
+    <h2 class="jp-heading">Model Development and Validation</h2>
     <ul class="jp-list">
-      <li><h3>Quantum-mechanical modelling</h3><p>Density functional theory, DFT-1/2, semiempirical DFTB, and electronic-structure analysis for semiconductor materials.</p></li>
-      <li><h3>Atomistic dynamics</h3><p>Molecular dynamics and ab initio molecular dynamics to follow phase transitions, surface processes, ligand interactions, and solvent-assisted transformations.</p></li>
-      <li><h3>Data-driven simulation</h3><p>Machine-learning force-field development to reach larger structural models and longer timescales while retaining a physically grounded link to quantum-mechanical data.</p></li>
+      <li><h3>What makes a useful electronic-structure model?</h3><p>Two models can predict the same band gap but different band curvatures. I compare calculated band structures and effective masses with theoretical and experimental reference data to assess what a model captures beyond the gap.</p></li>
+      <li><h3>When does a model need new parameters?</h3><p>Metal-halide perovskites provide a test case: changing the halide, the dimensionality or the way neighbouring octahedra connect changes the local environment. I investigate which predictions remain reliable and where the model needs to be recalibrated.</p></li>
     </ul>
+  </div>
+</section>
+<section class="jp-section">
+  <div class="jp-container">
+    <h2 class="jp-heading">Electronic Properties Across Materials</h2>
+    <p class="jp-lead">My work on other semiconductors explores how dimensionality shapes light absorption and how lattice vibrations affect charge transport.</p>
+    <div class="jp-link-list">
+      <a class="jp-more" href="/publication/jiang-2017-exploration/">Light absorption in Nb₃X₈ monolayers {profile_pages.icon("arrow-right")}</a>
+      <a class="jp-more" href="/publication/xu-2026-influence/">Electron–phonon interactions in CuI {profile_pages.icon("arrow-right")}</a>
+    </div>
   </div>
 </section>
 </div>'''
 
 
 def cv_body() -> str:
+    interests = "".join(
+        f'<li><a href="/research/#{item["id"]}">{html.escape(item["title"])}</a></li>'
+        for item in RESEARCH_DIRECTIONS
+    )
     return f'''<div class="page-body jp-page">
 <section class="jp-hero">
   <div class="jp-container">
     <p class="jp-kicker">Academic CV</p>
-    <h1 class="jp-title">Experience, Education, and Service</h1>
-    <p class="jp-subtitle">Selected CV details are adapted into concise English for an international academic audience. Dates and roles are preserved from the latest source CV.</p>
+    <h1 class="jp-title">Junke Jiang</h1>
+    <p class="jp-subtitle">{CURRENT_TITLE} · University of York</p>
     <div class="jp-actions"><a class="jp-button" href="/uploads/resume.pdf" target="_blank" rel="noopener">{profile_pages.icon("download")}PDF CV (2026)</a><a class="jp-button jp-button--ghost" href="/#contact">Contact</a></div>
     {social_links_html()}
     <p class="jp-hero-contact">Email: <a href="mailto:{CURRENT_EMAIL}">{CURRENT_EMAIL}</a></p>
+  </div>
+</section>
+<section class="jp-section" id="research-profile">
+  <div class="jp-container jp-grid jp-grid--two">
+    <div>
+      <h2 class="jp-heading">Research Profile</h2>
+      <p class="jp-lead">I am a computational materials physicist developing efficient methods for electronic structure and atomistic dynamics. I use first-principles calculations and experimental data to build and test semiempirical models, and develop machine-learning interatomic potentials to study defects and interfaces in semiconductors.</p>
+    </div>
+    <div>
+      <h2 class="jp-heading">Research Interests</h2>
+      <ol class="jp-cv-interests">{interests}</ol>
+    </div>
   </div>
 </section>
 <section class="jp-section">
   <div class="jp-container">
     <h2 class="jp-heading">Appointments</h2>
     <div class="jp-timeline">
-      <div class="jp-timeline-item"><div class="jp-date">Mar 2026-present</div><div><h3>Research Associate · University of York</h3><p>School of Physics, Engineering and Technology, York, United Kingdom. Project: grain-boundary defect dynamics and machine-learning force-field development for hybrid semiconductors. Mentor: Prof. Keith McKenna.</p></div></div>
-      <div class="jp-timeline-item"><div class="jp-date">Nov 2022-Oct 2026</div><div><h3>Guest Researcher · University of Rennes</h3><p>Collaborated on the theory and simulation of layered perovskites, perovskite materials and devices, and on semiempirical methods for simulating semiconductor optoelectronic materials.</p></div></div>
-      <div class="jp-timeline-item"><div class="jp-date">Nov 2022-Sep 2025</div><div><h3>Postdoctoral Researcher · Institut FOTON, INSA Rennes / University of Rennes</h3><p>Theoretical studies of optoelectronic and dielectric properties of layered perovskites; theory-guided optimization of perovskite materials and devices; development of semiempirical methods for large-scale simulations. Mentors: Prof. Jacky Even and Dr. Claudine Katan.</p></div></div>
-      <div class="jp-timeline-item"><div class="jp-date">Apr-May 2023</div><div><h3>Visiting Researcher · University of Bremen</h3><p>Bremen Center for Computational Materials Science, Germany. Developed DFTB methods and parameters for large-scale simulations of metal-halide perovskites. Mentors: Dr. Bálint Aradi and Prof. Thomas Frauenheim.</p></div></div>
-      <div class="jp-timeline-item"><div class="jp-date">Nov 2021-Nov 2022</div><div><h3>Postdoctoral Researcher · Institut des Sciences Chimiques de Rennes</h3><p>Theoretical description and optimization of perovskite materials and devices, including photovoltaics and light-emitting diodes. Mentors: Dr. Claudine Katan and Prof. Jacky Even.</p></div></div>
+      <div class="jp-timeline-item"><div class="jp-date">Mar 2026-present</div><div><h3>Research Associate · University of York</h3><p>Developing machine-learning interatomic potentials for large-scale simulations of defect dynamics at grain boundaries in hybrid semiconductors. School of Physics, Engineering and Technology, York, United Kingdom. Mentor: Prof. Keith McKenna.</p></div></div>
+      <div class="jp-timeline-item"><div class="jp-date">Nov 2022-Oct 2026</div><div><h3>Guest Researcher · University of Rennes</h3><p>Collaborated on semiempirical methods for modelling optoelectronic materials and on simulations of layered perovskites and devices.</p></div></div>
+      <div class="jp-timeline-item"><div class="jp-date">Nov 2022-Sep 2025</div><div><h3>Postdoctoral Researcher · Institut FOTON, INSA Rennes / University of Rennes</h3><p>Developed semiempirical methods for large-scale electronic-structure simulations. Studied the optical, electronic and dielectric properties of layered perovskites to guide materials and device design. Mentors: Prof. Jacky Even and Dr. Claudine Katan.</p></div></div>
+      <div class="jp-timeline-item"><div class="jp-date">Apr-May 2023</div><div><h3>Visiting Researcher · University of Bremen</h3><p>Developed and tested DFTB parameters for large-scale electronic-structure calculations, using metal-halide perovskites to assess accuracy and transferability. Bremen Center for Computational Materials Science, Germany. Mentors: Dr. Bálint Aradi and Prof. Thomas Frauenheim.</p></div></div>
+      <div class="jp-timeline-item"><div class="jp-date">Nov 2021-Nov 2022</div><div><h3>Postdoctoral Researcher · Institut des Sciences Chimiques de Rennes</h3><p>Modelled the electronic properties of layered perovskites to guide the design of photovoltaic devices and light-emitting diodes. Mentors: Dr. Claudine Katan and Prof. Jacky Even.</p></div></div>
       <div class="jp-timeline-item"><div class="jp-date">Oct-Nov 2021</div><div><h3>Visiting Scholar · Institut des Sciences Chimiques de Rennes</h3><p>Simulation-guided design and optimization of perovskite materials and devices.</p></div></div>
       <div class="jp-timeline-item"><div class="jp-date">Sep 2017-Aug 2021</div><div><h3>Junior Researcher · Netherlands Organisation for Scientific Research</h3><p>Project work associated with computational science for energy research.</p></div></div>
       <div class="jp-timeline-item"><div class="jp-date">Sep 2017-Oct 2021</div><div><h3>Doctoral Researcher · Eindhoven University of Technology</h3><p>Used DFT and ab initio molecular dynamics to understand phase stability in lead-halide and lead-free perovskites.</p></div></div>
@@ -2337,30 +2390,31 @@ def enrich_publication_detail_pages() -> None:
 def main() -> None:
     update_page(
         "index.html",
-        "Junke Jiang | Computational Materials Scientist",
-        "Junke Jiang is a Research Associate at the University of York working on computational materials science, hybrid semiconductors, perovskites, DFTB, and machine-learning force fields.",
+        "Junke Jiang | Computational Materials Physics",
+        "Junke Jiang develops efficient electronic-structure methods and machine-learning interatomic potentials for semiconductors and energy materials at the University of York.",
         "/",
         home_body(),
     )
+    research_description = "Electronic-structure methods, machine-learning interatomic potentials, phase transitions and the effects of defects and interfaces on optoelectronic properties."
     make_page_from_template(
         "projects/index.html",
         "research/index.html",
         "Research | Junke Jiang",
-        "Research themes in computational materials science, hybrid semiconductors, perovskite stability, DFTB methods, and machine-learning force fields.",
+        research_description,
         "/research/",
         research_body(),
     )
     update_page(
         "projects/index.html",
         "Research | Junke Jiang",
-        "Research themes in computational materials science, hybrid semiconductors, perovskite stability, DFTB methods, and machine-learning force fields.",
+        research_description,
         "/research/",
         research_body(),
     )
     update_page(
         "experience/index.html",
         "CV | Junke Jiang",
-        "Academic appointments, education, skills, awards, projects, and service for Junke Jiang.",
+        "Junke Jiang’s research in computational materials physics, academic appointments, education, skills, awards, projects and service.",
         "/experience/",
         cv_body(),
     )

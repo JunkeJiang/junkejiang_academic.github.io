@@ -188,7 +188,7 @@ html { scroll-padding-top: calc(var(--header) + 22px); }
 .jp-affiliation span:last-child, .jp-intro .jp-kicker span:last-child { display: inline-block; }
 .jp-affiliation a { color: var(--muted); font-size: 1rem; }
 .jp-subtitle, .jp-lead { color: var(--text); font-size: 1.03rem; line-height: 1.7; max-width: 880px; margin-top: 14px; }
-.jp-intro .jp-subtitle { max-width: 635px; font-size: 1.1rem; margin-top: 20px; }
+.jp-intro .jp-subtitle { max-width: 635px; font-size: 1.1rem; margin-top: 20px; text-wrap: balance; }
 .jp-portrait {
   width: min(300px, 88%);
   height: auto;
@@ -264,7 +264,8 @@ html { scroll-padding-top: calc(var(--header) + 22px); }
   outline: 1px solid var(--rule);
   outline-offset: -1px;
 }
-.jp-research-card :is(h2,h3) { margin-top: 20px; font: 595 1.5rem/1.26 var(--serif); }
+.jp-research-card :is(h2,h3) { margin-top: 20px; font: 595 1.5rem/1.26 var(--serif); text-wrap: balance; }
+.jp-research-card .jp-link-list { margin-top: 10px; gap: 4px 20px; }
 .jp-overview-grid h3 { font-size: 1.25rem; line-height: 1.32; margin-top: 15px; }
 .jp-overview-grid a { color: inherit; }
 .jp-overview-grid a::after { content: ""; position: absolute; inset: 0; }
@@ -273,6 +274,15 @@ html { scroll-padding-top: calc(var(--header) + 22px); }
 .jp-overview-grid .jp-research-card { display: flex; flex-direction: column; }
 .jp-overview-grid .jp-tag-row { margin-top: auto; padding-top: 16px; }
 @supports (grid-template-rows: subgrid) {
+  @media (min-width: 741px) {
+    .jp-grid--two > .jp-research-card {
+      display: grid;
+      grid-row: span 5;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+      align-items: start;
+    }
+  }
   @media (min-width: 641px) {
     .jp-overview-grid .jp-research-card {
       display: grid;
@@ -342,6 +352,12 @@ html { scroll-padding-top: calc(var(--header) + 22px); }
 }
 
 /* CV, teaching and news */
+#research-profile { padding-bottom: 0; }
+.jp-cv-interests { list-style: decimal; margin-top: 14px; padding-inline-start: 1.4em; }
+.jp-cv-interests li { padding-inline-start: .25em; }
+.jp-cv-interests li + li { margin-top: .55em; }
+.jp-cv-interests li::marker { color: var(--muted); font-variant-numeric: tabular-nums; }
+.jp-cv-interests a { display: block; font-weight: 500; text-wrap: balance; }
 .jp-list, .jp-timeline, .jp-news-list { margin-top: 24px; list-style: none; }
 .jp-timeline-item, .jp-list li { padding: 21px 0; border-top: 1px solid var(--rule); }
 .jp-timeline-item { display: grid; grid-template-columns: 19% minmax(0, 1fr); gap: 20px; }
@@ -679,6 +695,7 @@ html:lang(zh-Hans) .jp-heading-row + .jp-lead { text-wrap: balance; }
   .jp-intro .jp-title { font-size: 3.55rem; }
   .jp-title, .jp-news-title, .jp-news-article-title { font-size: 2.18rem; }
   .jp-heading, .jp-pub-section .jp-heading { font-size: 1.8rem; }
+  .jp-research-card h2 { font-size: 1.25rem; }
   .jp-lead, .jp-subtitle, .jp-intro .jp-subtitle { font-size: 1rem; line-height: 1.65; }
   .jp-affiliation { font-size: 1rem; margin-top: 11px; }
   .jp-affiliation a { font-size: .94rem; }

@@ -155,6 +155,39 @@ class ProfileTests(unittest.TestCase):
                     actual = self.pages[prefix + url].images
                     self.assertEqual([src for src in actual if src.startswith("/media/research/")], images)
 
+    def test_research_directions_match_across_home_cv_and_research(self):
+        anchors = [
+            "efficient-electronic-structure-methods",
+            "grain-boundary-defects-and-machine-learning-force-fields",
+            "perovskite-stability-phase-transitions-and-formation",
+            "optoelectronic-and-dielectric-properties",
+        ]
+        self.assertEqual([item["id"] for item in site.RESEARCH_DIRECTIONS], anchors)
+        for prefix in ("", "/zh"):
+            target = prefix + "/research/#"
+            for url in ("/", "/experience/"):
+                refs = self.pages[prefix + url].refs
+                self.assertEqual([ref for ref in refs if ref.startswith(target)], [target + key for key in anchors])
+            cv = self.pages[prefix + "/experience/"].source
+            self.assertLess(cv.index('id="research-profile"'), cv.index('class="jp-timeline"'))
+            for item in site.RESEARCH_DIRECTIONS:
+                title = self.words[item["title"]] if prefix else item["title"]
+                self.assertIn(f'>{title}</a>', cv)
+                for url in ("/research/", "/projects/"):
+                    page = self.pages[prefix + url]
+                    self.assertIn(f"<h2>{title}</h2>", page.source)
+                    for label, href in item["links"]:
+                        self.assertIn(prefix + href, page.refs)
+                        self.assertIn(self.words[label] if prefix else label, page.source)
+
+    def test_home_leads_with_both_dftb_papers(self):
+        for prefix in ("", "/zh"):
+            papers = [link for link in self.pages[prefix + "/"].refs
+                      if re.fullmatch(prefix + r"/publication/[^/]+/", link)]
+            self.assertEqual(papers[:2], [prefix + "/publication/jiang-2026-constructing/",
+                                          prefix + "/publication/jiang-2025-flexible/"])
+            self.assertEqual(len(set(papers)), 5)
+
     def test_search_and_sitemap(self):
         search = json.loads(site.read("profile-search.json"))
         indexed = [row[0] for row in search]
