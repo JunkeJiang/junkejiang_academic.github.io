@@ -70,15 +70,14 @@ class NewsUpdateTests(unittest.TestCase):
             self.assertEqual("Newer news" in body, index > 0)
             self.assertEqual("Older news" in body, index + 1 < len(records))
 
-    def test_dates_keep_month_year_and_range_precision(self):
+    def test_dates_keep_day_month_year_and_range_precision(self):
         records = site.news_records()
-        self.assertEqual(site.news_date_html(records[0]), '<time datetime="2026-10">October 2026</time>')
-        self.assertEqual(site.news_date_html(records[5]), '<time datetime="2026">2026</time>')
         dates = {record["slug"]: site.news_date_html(record) for record in records}
+        self.assertEqual(dates["christmas-dinner-2026"], '<time datetime="2026-12-13">Dec 13, 2026</time>')
+        self.assertEqual(dates["chasam-school-2026"], '<time datetime="2026-10">October 2026</time>')
+        self.assertEqual(dates["acs-energy-letters-photostability-2026"], '<time datetime="2026">2026</time>')
         self.assertEqual(dates["conference-presentations-2024-2025"], '<span>2024-2025</span>')
         self.assertEqual(dates["xian-visit-2024"], '<time datetime="2024-11">November 2024</time>')
-        for record in records:
-            self.assertNotIn("-01-01", site.news_date_html(record))
 
     def test_plain_text_preview_preserves_link_and_emphasis_spacing(self):
         self.assertEqual(site.news_plain_text('<p>Published in <em>Nano Letters</em>.</p><p>Read <a href="/">more</a>.</p>'), "Published in Nano Letters. Read more.")
@@ -111,7 +110,11 @@ class NewsUpdateTests(unittest.TestCase):
             self.assertNotIn("2025-06-06", output)
             self.assertNotIn("2026-05-03", output)
             self.assertNotIn("ScholarlyArticle", output)
-            self.assertNotIn("datePublished", output)
+            schema = json.loads(output.split('type="application/ld+json">', 1)[1].split('</script>', 1)[0])
+            if record and len(record["date"]) == 10:
+                self.assertEqual(schema["datePublished"], record["date"])
+            else:
+                self.assertNotIn("datePublished", schema)
             self.assertIn('"@type":"BlogPosting"' if record else '"@type":"CollectionPage"', output)
             self.assertEqual(site.news_page_metadata(output, record), output)
 
@@ -167,6 +170,7 @@ class NewsUpdateTests(unittest.TestCase):
                     self.images.append(dict(attrs))
 
         expected = {
+            "christmas-dinner-2026": [("/media/news/christmas-dinner-2026/christmas-lights.jpg", "1706", "1280")],
             "chasam-school-2026": [("/media/news/chasam-school-2026/group-photo.jpg", "1600", "1200")],
             "university-of-york-2026": [("/media/news/university-of-york-2026/lakeside-view.jpg", "1919", "1080")],
             "xian-visit-2024": [

@@ -1,10 +1,17 @@
 [
   {
+    "slug": "christmas-dinner-2026",
+    "title": "Christmas Dinner at Keith’s",
+    "date_label": "Dec 13, 2026",
+    "date": "2026-12-13",
+    "body_html": "<p>Christmas came a little early this year! My mentor, Prof. Keith McKenna, had us over for a traditional British Christmas dinner. We spent a lovely evening chatting and laughing around the table.</p><figure class=\"mt-8\"><a href=\"/media/news/christmas-dinner-2026/christmas-lights.jpg\" target=\"_blank\" rel=\"noopener\" title=\"View full-size photo\"><img src=\"/media/news/christmas-dinner-2026/christmas-lights.jpg\" alt=\"Colourful Christmas lights on a brick house and the hedges in the front garden at night.\" width=\"1706\" height=\"1280\" loading=\"lazy\" decoding=\"async\"></a><figcaption class=\"jp-note\">Keith’s neighbours really went all out with the Christmas lights. Even the hedges got dressed up!</figcaption></figure>"
+  },
+  {
     "slug": "chasam-school-2026",
     "title": "CHASAM 2026: NEP and Machine-Learning Interatomic Potentials",
     "date_label": "October 2026",
     "date": "2026-10",
-    "body_html": "<p>Attended <a href=\"https://chasam.materialsmodeling.org/\" target=\"_blank\" rel=\"noopener\">CHASAM 2026</a>, the Chalmers School on Atomic-scale Modeling in Gothenburg (28 September - 2 October), with hands-on training in neuroevolution potentials (NEP) and machine-learning interatomic potentials (MLIPs).</p><figure class=\"mt-8\"><a href=\"/media/news/chasam-school-2026/group-photo.jpg\" target=\"_blank\" rel=\"noopener\" title=\"View full-size photo\"><img src=\"/media/news/chasam-school-2026/group-photo.jpg\" alt=\"Group photograph of CHASAM 2026 participants outdoors.\" width=\"1600\" height=\"1200\" loading=\"lazy\" decoding=\"async\"></a><figcaption class=\"jp-note\">CHASAM 2026 group photograph.</figcaption></figure>"
+    "body_html": "<p>Attended <a href=\"https://chasam.materialsmodeling.org/\" target=\"_blank\" rel=\"noopener\">CHASAM 2026</a>, the Chalmers School on Atomic-scale Modeling in Gothenburg (28 September - 2 October), with hands-on training in neuroevolution potentials (NEP) and machine-learning interatomic potentials (MLIPs).</p><p>I also had the pleasure of meeting Prof. Zheyong Fan, the lead developer of GPUMD. I attended his talk and enjoyed our conversation over lunch.</p><figure class=\"mt-8\"><a href=\"/media/news/chasam-school-2026/group-photo.jpg\" target=\"_blank\" rel=\"noopener\" title=\"View full-size photo\"><img src=\"/media/news/chasam-school-2026/group-photo.jpg\" alt=\"Group photograph of CHASAM 2026 participants outdoors.\" width=\"1600\" height=\"1200\" loading=\"lazy\" decoding=\"async\"></a><figcaption class=\"jp-note\">CHASAM 2026 group photograph.</figcaption></figure>"
   },
   {
     "slug": "nano-letters-perovskite-heterojunctions-2026",
