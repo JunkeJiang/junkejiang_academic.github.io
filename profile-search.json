@@ -1,0 +1,761 @@
+[
+ [
+  "/",
+  "Home",
+  "首页",
+  "",
+  "蒋珺柯 Junke Jiang University of York 约克大学"
+ ],
+ [
+  "/research/",
+  "Research",
+  "研究方向",
+  "",
+  " Grain-Boundary Defects and Machine-Learning Force Fields At York, I work on defect dynamics at grain boundaries in hybrid semiconductors and on developing machine-learning force fields for realistic, large-scale simulations. Defect dynamicsML potentialsHybrid semiconductorsPerovskite Stability, Phase Transitions, and Formation I study the mechanisms that control phase stability, crystallization, solvent effects, and morphology in metal-halide perovskites using DFT and ab initio molecular dynamics. DFTAIMDCrystallizationEfficient Electronic-Structure Methods A major direction is the development and validation of DFTB parameters for large periodic and non-periodic perovskite systems, including 3D, 2D, and heterostructured iodide perovskites. DFTBElectronic structureLarge-scale simulationOptoelectronic and Dielectric Properties I use atomistic modelling to understand layered perovskites, quantum dots, dopants, surfaces, interfaces, and device-relevant behavior for photovoltaics and light-emitting applications. PVLEDInterfaces Methodological Scope Quantum-mechanical modelling Density functional theory, DFT-1/2, semiempirical DFTB, and electronic-structure analysis for semiconductor materials. Atomistic dynamics Molecular dynamics and ab initio molecular dynamics to follow phase transitions, surface processes, ligand interactions, and solvent-assisted transformations. Data-driven simulation Machine-learning force-field development to reach larger structural models and longer timescales while retaining a physically grounded link to quantum-mechanical data. 晶界缺陷与机器学习力场 在约克大学，我研究杂化半导体晶界处的缺陷动力学，并开发机器学习力场，用于模拟更接近真实材料的大尺度体系。 缺陷动力学机器学习势杂化半导体钙钛矿稳定性、相变与形成 我利用密度泛函理论和第一性原理分子动力学，研究金属卤化物钙钛矿的相稳定性、结晶机制、溶剂效应与形貌演变。 DFTAIMD结晶高效电子结构计算方法 我致力于开发和验证适用于大型周期性及非周期性钙钛矿体系的密度泛函紧束缚（DFTB）参数，涵盖三维和二维碘化物钙钛矿及其异质结构。 DFTB电子结构大规模模拟光电与介电性质 我通过原子尺度模拟研究层状钙钛矿、量子点、掺杂原子、表面与界面，探索这些体系在光伏和发光器件中的行为。 光伏LED界面 研究方法 量子力学建模 使用密度泛函理论、DFT-1/2 和半经验 DFTB 方法，分析半导体材料的电子结构。 原子尺度动力学 通过分子动力学与第一性原理分子动力学追踪相变、表面过程、配体相互作用和溶剂辅助的结构转变。 数据驱动模拟 开发以量子力学数据为物理基础的机器学习力场，模拟更大规模的结构和更长时间尺度的过程。"
+ ],
+ [
+  "/news/",
+  "News",
+  "动态",
+  "",
+  "conferences 新闻 学术会议"
+ ],
+ [
+  "/publication/",
+  "Publications",
+  "论文",
+  "",
+  "articles thesis DOI 成果 博士论文"
+ ],
+ [
+  "/experience/",
+  "CV",
+  "履历",
+  "",
+  "experience education appointments awards 简历 学历 工作经历 Appointments Mar 2026-presentResearch Associate · University of York School of Physics, Engineering and Technology, York, United Kingdom. Project: grain-boundary defect dynamics and machine-learning force-field development for hybrid semiconductors. Mentor: Prof. Keith McKenna. Nov 2022-presentGuest Researcher · Institut FOTON, INSA Rennes / University of Rennes Continuing collaboration on theory and simulation of layered perovskites, perovskite materials and devices, and semiempirical simulation methods for semiconductor optoelectronic materials. Nov 2022-Sep 2025Postdoctoral Researcher · Institut FOTON, INSA Rennes / University of Rennes Theoretical studies of optoelectronic and dielectric properties of layered perovskites; theory-guided optimization of perovskite materials and devices; development of semiempirical methods for large-scale simulations. Mentors: Prof. Jacky Even and Dr. Claudine Katan. Apr-May 2023Guest Researcher · University of Bremen Bremen Center for Computational Materials Science, Germany. Developed DFTB methods and parameters for large-scale simulations of metal-halide perovskites. Mentors: Dr. Bálint Aradi and Prof. Thomas Frauenheim. Nov 2021-Nov 2022Postdoctoral Researcher · Institut des Sciences Chimiques de Rennes Theoretical description and optimization of perovskite materials and devices, including photovoltaics and light-emitting diodes. Mentors: Dr. Claudine Katan and Prof. Jacky Even. Oct-Nov 2021Visiting Scholar · Institut des Sciences Chimiques de Rennes Simulation-guided design and optimization of perovskite materials and devices. Sep 2017-Aug 2021Junior Researcher · Netherlands Organisation for Scientific Research Project work associated with computational science for energy research. Sep 2017-Oct 2021Doctoral Researcher · Eindhoven University of Technology Used DFT and ab initio molecular dynamics to understand phase stability in lead-halide and lead-free perovskites. Education 2017-2021PhD in Applied Physics · Eindhoven University of Technology Supervisors: Prof. Shuxia Tao and Prof. Peter A. Bobbert. 2014-2017MEng in Mechatronic Engineering · Guilin University of Electronic Technology 2010-2014BEng in Microelectronics Manufacturing Engineering · Guilin University of Electronic Technology Skills Theory and Simulation DFT, DFTB, molecular dynamics, machine-learning interatomic potentials (MLIPs), DFT-1/2, solid-state physics, semiconductor physics. Programming and Software Python, Bash; DFTB+, SIESTA, VASP, CP2K, AMS, Materials Studio, Hefei-NAMD, Gaussian, QuantumATK, GNUplot, Chemdraw, ChemOffice, VMD. Awards 2019 Science China Materials Annual Excellent Paper Award. 2017 Outstanding Master's Thesis, Guilin University of Electronic Technology. 2017 Outstanding Master's Graduate, Guangxi Zhuang Autonomous Region. 2016 National Scholarship, Ministry of Education of China. 2014-2017 First-Class Graduate Scholarship, Guilin University of Electronic Technology. 2015 Third Prize, National Multimedia Courseware Design Competition. Projects and Service Collaborative projects Contributed to Horizon 2020 PeroCUBE, Horizon 2020 POLLOC, M-ERA.NET PHANTASTIC, and NWO CSER projects; led a Guangxi graduate innovation project. Editorial and reviewing Young Editorial Board Member for Nanomaterials; Guest Editor for Nanomaterials and Micromachines; reviewer for more than 40 journals, including Advanced Materials, Physical Review Letters, and Nano Letters. 工作经历 2026 年 3 月至今Research Associate · 英国约克大学 英国约克，物理、工程与技术学院。研究课题为杂化半导体的晶界缺陷动力学与机器学习力场开发。合作导师：Keith McKenna 教授。 2022 年 11 月至今客座研究员 · 雷恩国立应用科学学院 / 雷恩大学 FOTON 研究所 持续合作研究层状钙钛矿的理论与模拟、钙钛矿材料和器件，以及半导体光电材料的半经验模拟方法。 2022 年 11 月至 2025 年 9 月博士后研究员 · 雷恩国立应用科学学院 / 雷恩大学 FOTON 研究所 从理论上研究层状钙钛矿的光电与介电性质，指导钙钛矿材料及器件的优化，并开发适用于大规模模拟的半经验方法。合作导师：Jacky Even 教授、Claudine Katan 博士。 2023 年 4 月至 5 月客座研究员 · 不来梅大学 德国不来梅计算材料科学中心。开发用于金属卤化物钙钛矿大规模模拟的 DFTB 方法与参数。合作导师：Bálint Aradi 博士、Thomas Frauenheim 教授。 2021 年 11 月至 2022 年 11 月博士后研究员 · 雷恩化学科学研究所 研究钙钛矿材料与器件的理论描述和优化，涵盖光伏器件和发光二极管。合作导师：Claudine Katan 博士、Jacky Even 教授。 2021 年 10 月至 11 月访问学者 · 雷恩化学科学研究所 以模拟指导钙钛矿材料和器件的设计与优化。 2017 年 9 月至 2021 年 8 月初级研究员 · 荷兰科学研究组织 参与能源研究中的计算科学项目。 2017 年 9 月至 2021 年 10 月博士研究人员 · 埃因霍温理工大学 运用密度泛函理论与第一性原理分子动力学研究铅卤钙钛矿及无铅钙钛矿的相稳定性。 教育背景 2017-2021应用物理学博士 · 埃因霍温理工大学 导师：Shuxia Tao 教授、Peter A. Bobbert 教授。 2014-2017机械电子工程硕士 · 桂林电子科技大学 2010-2014微电子制造工程学士 · 桂林电子科技大学 专业技能 理论与模拟 DFT、DFTB、分子动力学、机器学习原子间势（MLIPs）、DFT-1/2、固体物理、半导体物理。 编程与软件 Python、Bash；DFTB+、SIESTA、VASP、CP2K、AMS、Materials Studio、Hefei-NAMD、Gaussian、QuantumATK、GNUplot、Chemdraw、ChemOffice、VMD。 荣誉与奖励 2019 Science China Materials 年度优秀论文奖。 2017 桂林电子科技大学优秀硕士学位论文。 2017 广西壮族自治区优秀硕士毕业生。 2016 教育部国家奖学金。 2014-2017 桂林电子科技大学研究生一等奖学金。 2015 全国多媒体课件设计大赛三等奖。 科研项目与学术服务 合作项目 参与 Horizon 2020 PeroCUBE、Horizon 2020 POLLOC、M-ERA.NET PHANTASTIC 和 NWO CSER 项目；主持广西研究生创新项目。 编辑与审稿 担任青年编委的期刊： Nanomaterials；担任客座编辑的期刊： Nanomaterials 和 Micromachines；为超过 40 种期刊审稿，包括 Advanced Materials、Physical Review Letters 和 Nano Letters。"
+ ],
+ [
+  "/teaching/",
+  "Teaching",
+  "教学",
+  "",
+  "mentoring courses 教学 指导 Computational Materials Science Teaching Assistant, Autumn 2018. Supported instruction in computational approaches for materials modelling and simulation. Finite Element Simulation Lecturer, Spring 2019. Delivered teaching related to finite-element methods and simulation workflows. Future Supervision Interests I am interested in mentoring students and collaborators working at the intersection of computational materials science, semiconductor physics, perovskite materials, and data-driven atomistic simulation. DFT and DFTBPerovskite stabilityMachine-learning potentialsHybrid semiconductorsPV and LED materials 计算材料科学 助教，2018 年秋季。 协助讲授材料建模与模拟所需的计算方法。 有限元仿真 主讲教师，2019 年春季。 讲授有限元方法和仿真流程。 研究指导方向 我希望指导在计算材料科学、半导体物理、钙钛矿材料和数据驱动的原子尺度模拟等交叉领域开展研究的学生及合作者。 DFT 与 DFTB钙钛矿稳定性机器学习势杂化半导体光伏与 LED 材料"
+ ],
+ [
+  "/#contact",
+  "Contact",
+  "联系",
+  "",
+  "collaborations email 邮箱 合作"
+ ],
+ [
+  "/news/chasam-school-2026/",
+  "CHASAM 2026: NEP and Machine-Learning Interatomic Potentials",
+  "CHASAM 2026：神经演化势与机器学习原子间势",
+  "October 2026",
+  "Attended CHASAM 2026, the Chalmers School on Atomic-scale Modeling in Gothenburg (28 September - 2 October), with hands-on training in neuroevolution potentials (NEP) and machine-learning interatomic potentials (MLIPs). 我在瑞典哥德堡参加了 CHASAM 2026（查尔姆斯原子尺度建模学校，9 月 28 日至 10 月 2 日），接受了神经演化势（NEP）和机器学习原子间势（MLIPs）的实操培训。",
+  "2026年10月"
+ ],
+ [
+  "/news/nano-letters-perovskite-heterojunctions-2026/",
+  "All-Perovskite Heterojunctions Published in Nano Letters",
+  "全钙钛矿异质结研究发表于 Nano Letters",
+  "September 2026",
+  "Our collaborative study on all-perovskite low-dimensional/quantum-dot heterojunctions is now published in Nano Letters. The work examines interface engineering to improve charge extraction and moisture stability in perovskite quantum-dot solar cells. 我与合作者开展的全钙钛矿低维材料与量子点异质结研究已发表于 Nano Letters。这项研究探讨了如何通过界面工程改善钙钛矿量子点太阳能电池的电荷提取和耐湿稳定性。",
+  "2026年9月"
+ ],
+ [
+  "/news/bromide-perovskite-dftb-parameters-2026/",
+  "Lead-Bromide Perovskite DFTB Parameters Published in JCP",
+  "铅溴钙钛矿 DFTB 参数研究发表于 JCP",
+  "July 2026",
+  "Our paper on DFTB parameters for lead-bromide perovskites, perovskitoids, and related structures is now published in The Journal of Chemical Physics. The study extends efficient electronic-structure modelling to bromide and mixed-halide systems. 我们开展的铅溴钙钛矿、类钙钛矿及相关结构的 DFTB 参数研究已发表于 The Journal of Chemical Physics。这项研究将高效电子结构模拟拓展至溴化物和混合卤化物体系。",
+  "2026年7月"
+ ],
+ [
+  "/news/mcc-summer-conference-2026/",
+  "MCC Summer Conference 2026 at Daresbury Laboratory",
+  "在达斯伯里实验室参加 2026 年 MCC 夏季会议",
+  "July 2026",
+  "Presented my research “DFTB Electronic Structure Modelling and MLIP-Based Exploration of Perovskite Grain Boundaries” at the Materials Chemistry Consortium (MCC) Summer Conference at STFC Daresbury Laboratory, held on 1-3 July 2026. 我以“DFTB 电子结构模拟与基于机器学习原子间势的钙钛矿晶界研究”为题，在材料化学联盟（MCC）夏季会议上作了报告。会议于 2026 年 7 月 1 日至 3 日在英国 STFC 达斯伯里实验室举行。",
+  "2026年7月"
+ ],
+ [
+  "/news/university-of-york-2026/",
+  "Research Associate at the University of York",
+  "入职英国约克大学，担任 Research Associate",
+  "March 2026",
+  "Joined the School of Physics, Engineering and Technology at the University of York as a Research Associate. 我加入了英国约克大学物理、工程与技术学院，担任 Research Associate。",
+  "2026年3月"
+ ],
+ [
+  "/news/acs-energy-letters-photostability-2026/",
+  "Quasi-2D Perovskite Photostability in ACS Energy Letters",
+  "准二维钙钛矿光稳定性研究发表于 ACS Energy Letters",
+  "2026",
+  "Co-first-author paper on device-operando photostability of quasi-2D Ruddlesden-Popper perovskites published in ACS Energy Letters. 我作为共同第一作者参与的准二维 Ruddlesden-Popper 钙钛矿在器件运行条件下的光稳定性研究已发表于 ACS Energy Letters。",
+  "2026"
+ ],
+ [
+  "/news/iodide-perovskite-dftb-parameters-2025/",
+  "Iodide Perovskite DFTB Parameters in Physical Review Materials",
+  "碘化物钙钛矿 DFTB 参数研究发表于 Physical Review Materials",
+  "2025",
+  "Published DFTB parameters for electronic-structure prediction of iodide perovskites and heterostructures in Physical Review Materials. 我参与的用于预测碘化物钙钛矿和异质结构电子结构的 DFTB 参数研究已发表于 Physical Review Materials。",
+  "2025"
+ ],
+ [
+  "/news/conference-presentations-2024-2025/",
+  "Conference Presentations: MATSUS, E-MRS, and French Meetings",
+  "会议报告：MATSUS、E-MRS 与法国全国性学术会议",
+  "2024-2025",
+  "Presented work at MATSUS, E-MRS, and French national meetings on metal-halide perovskites and nanomaterials for energy. 我在 MATSUS、E-MRS 和法国全国性学术会议上报告了金属卤化物钙钛矿及能源纳米材料方面的研究进展。",
+  "2024 至 2025 年"
+ ],
+ [
+  "/news/xian-visit-2024/",
+  "Visiting Prof. Xi in Xi'an",
+  "在西安拜访 Xi 教授",
+  "November 2024",
+  "In November 2024, I travelled to Xi'an to visit my friend Prof. Xi, who hosted me during my stay. We explored the culture of the ancient capital and enjoyed local Shaanxi dishes together. 2024 年 11 月，我前往西安拜访好友 Xi 教授。感谢他在当地的热情接待，我们一起感受了古都文化，品尝了陕西特色美食。",
+  "2024年11月"
+ ],
+ [
+  "/news/emrs-fall-meeting-warsaw-2023/",
+  "E-MRS Fall Meeting 2023 in Warsaw",
+  "在华沙参加 2023 年 E-MRS 秋季会议",
+  "September 2023",
+  "In September 2023, I presented my research at the E-MRS Fall Meeting in Warsaw, Poland. It was a pleasure to catch up with my PhD supervisor, Prof. Shuxia Tao. During the trip, we explored Warsaw's Old Town and visited the Palace of Culture and Science together. 2023 年 9 月，我在波兰华沙举行的 E-MRS 秋季会议上报告了自己的研究。很高兴与博士导师 Shuxia Tao 教授重聚，我们一起游览了华沙老城和科学文化宫。",
+  "2023年9月"
+ ],
+ [
+  "/publication/xu-2026-influence/",
+  "Influence of electron-phonon interactions on thermoelectric transport in γ-phase CuI at finite temperatures",
+  "",
+  "Physica B: Condensed Matter, 2026, 419609",
+  "Zeli Xu, Junke Jiang https://doi.org/10.1016/j.physb.2026.419609 09/11/2026 2026 Electronic Structure Electronic Structure Electron-Phonon Interactions Thermoelectric Transport Energy Materials Examines finite-temperature thermoelectric transport in γ-CuI by combining first-principles electron-phonon calculations with Boltzmann transport modelling and comparison with experiments. 电子结构 电子结构 电子-声子相互作用 热电输运 能源材料 结合第一性原理电子-声子相互作用计算、玻尔兹曼输运模型及与实验的对比，研究有限温度下 γ-CuI 的热电输运。"
+ ],
+ [
+  "/publication/abbas-2026-managing/",
+  "Managing the Spatial Interactions of Ligands on Perovskite Quantum Dot Films for Efficient Photovoltaic Devices",
+  "",
+  "Small, 2026, e76430",
+  "Shakeel Abbas, Wei Guo, Junke Jiang, Jinfei Dai, Xiaolong Yang, Zhaoxin Wu, Namyoung Ahn, Jun Xi https://doi.org/10.1002/smll.76430 28/10/2026 2026 Photovoltaics and Optoelectronics Perovskites Photovoltaics Optoelectronics Low-Dimensional Materials Examines how post-synthetic ligands control spatial interactions and packing in CsPbI3 quantum-dot films, linking surface binding to carrier dynamics, moisture stability, and photovoltaic performance. 光伏与光电子学 钙钛矿 光伏 光电子学 低维材料 研究合成后引入的配体如何调控 CsPbI3 量子点薄膜中的空间相互作用与堆积，并分析表面结合与载流子动力学、耐湿性及光伏性能之间的联系。"
+ ],
+ [
+  "/publication/dai-2026-all-perovskite/",
+  "All-Perovskite Low-Dimensional/Quantum Dot Heterojunctions for Long-Term Efficient Quantum Dot Solar Cells",
+  "",
+  "Nano Letters, 2026, 26(34), 11591-11598",
+  "Jinfei Dai, Wei Guo, Shakeel Abbas, Jianing Duan, Junke Jiang, Zhicheng Lu, Peter Reiss, Zhaoxin Wu, Namyoung Ahn, Kai Xi, Jun Xi https://doi.org/10.1021/acs.nanolett.6c03508 02/09/2026 2026 2D and Layered Perovskites Perovskites 2D Perovskites Interfaces Photovoltaics Low-Dimensional Materials An all-perovskite junction between low-dimensional layers and quantum dots improves charge extraction and resistance to humidity in quantum-dot solar cells. 二维与层状钙钛矿 钙钛矿 二维钙钛矿 界面 光伏 低维材料 由低维钙钛矿与量子点构成的全钙钛矿异质结，改善了量子点太阳能电池的电荷提取和耐湿性。"
+ ],
+ [
+  "/publication/chang-2026-exploiting/",
+  "Exploiting the interplay of H2O co-adsorption and O vacancies on a Zr2CO2 MXene for high sensitivity and real-time battery thermal runaway monitoring",
+  "",
+  "Physical Chemistry Chemical Physics, 2026, 28(33), 20382-20397",
+  "Yee Hui Robin Chang, Keat Hoe Yeoh, Chanhyeok Kim, Masato Yoshiya, Boon Tong Goh, Junke Jiang, Mohd Muzamir Mahat, Thong Leng Lim, Siow Hoo Leong, Moi Hua Tuh https://doi.org/10.1039/D6CP02376B 26/08/2026 2026 Grain Boundaries and Defects Low-Dimensional Materials Defects Electronic Structure Gas Sensing Investigates how water co-adsorption and oxygen vacancies affect gas sensing on Zr2CO2 MXene, with battery thermal-runaway detection as the target application. 晶界与缺陷 低维材料 缺陷 电子结构 气体传感 面向电池热失控检测，研究水的共吸附和氧空位对 Zr2CO2 MXene 气敏性能的影响。"
+ ],
+ [
+  "/publication/jiang-2026-constructing/",
+  "Constructing density functional tight-binding parameters for electronic structure modeling of lead-bromide perovskites, perovskitoids, and related structures",
+  "",
+  "The Journal of Chemical Physics, 2026, 165(2), 024117",
+  "Junke Jiang, Tammo van der Heide, Simon Thébaud, Carlos Raúl Lien-Medrano, Arnaud Fihey, Laurent Pedesseau, Claudio Quarti, Marios Zacharias, George Volonakis, Mikael Kepenekian, Bálint Aradi, Michael A. Sentef, Jacky Even, Claudine Katan https://doi.org/10.1063/5.0324424 14/07/2026 2026 DFTB and Method Development DFTB Method Development Bromide Perovskites Electronic Structure Low-Dimensional Perovskites Develops electronic DFTB parameters for lead-bromide perovskites and examines their transferability to mixed-halide compositions and structurally related low-dimensional materials. DFTB 与方法开发 方法开发 溴化物钙钛矿 电子结构 低维钙钛矿 开发了用于铅溴钙钛矿电子结构计算的 DFTB 参数，并检验其在混合卤化物及相关低维材料中的可迁移性。"
+ ],
+ [
+  "/publication/chang-2026-thickness/",
+  "Thickness-engineered GaN enables enhanced photovoltaic performance in Janus MoSSe/GaN heterostructure",
+  "",
+  "Surfaces and Interfaces, 2026, 89, 109169",
+  "Yee Hui Robin Chang, Keat Hoe Yeoh, Chanhyeok Kim, Masato Yoshiya, Wan Izhan Nawawi Wan Ismail, Yuto Yamada, Boon Tong Goh, Junke Jiang, Soo See Chai, Norhasnan Sahari, Moi Hua Tuh https://doi.org/10.1016/j.surfin.2026.109169 15/05/2026 2026 Interfaces and Heterostructures Interfaces Heterostructures Electronic Structure Photovoltaics Low-Dimensional Materials First-principles calculations and photovoltaic models examine how GaN layer thickness changes band alignment, interfacial polarization, and predicted solar-cell performance in Janus MoSSe/GaN heterostructures. 界面与异质结构 界面 异质结构 电子结构 光伏 低维材料 结合第一性原理计算与光伏模型，考察 GaN 层厚度如何影响 Janus MoSSe/GaN 异质结构的能带对齐、界面极化及预测的太阳能电池性能。"
+ ],
+ [
+  "/publication/chang-2026-inn-sip/",
+  "Structurally compatible InN/SiP vdW heterostructure with enhanced charge separation and stable H2O adsorption for efficient Z-scheme photocatalysis",
+  "",
+  "Surfaces and Interfaces, 2026, 86, 108728",
+  "Yee Hui Robin Chang, Keat Hoe Yeoh, Chanhyeok Kim, Masato Yoshiya, Wan Izhan Nawawi Wan Ismail, Boon Tong Goh, Junke Jiang, Moi Hua Tuh, Yuto Yamada https://doi.org/10.1016/j.surfin.2026.108728 01/04/2026 2026 Interfaces and Heterostructures Interfaces Heterostructures Electronic Structure Catalysis Low-Dimensional Materials First-principles calculations assess stacking stability, interfacial charge transfer, and water-splitting energetics in InN/SiP heterostructures proposed for Z-scheme photocatalysis. 界面与异质结构 界面 异质结构 电子结构 催化 低维材料 通过第一性原理计算评估用于 Z 型光催化的 InN/SiP 异质结构的堆叠稳定性、界面电荷转移和水分解能量学。"
+ ],
+ [
+  "/publication/duan-2026-photostability/",
+  "Structure and Device-Operando Photostability of Quasi-2D Ruddlesden–Popper Perovskites: Engineering the Spacer Cation Matters",
+  "",
+  "ACS Energy Letters, 2026, 11(2), 1714-1723",
+  "Jianing Duan, Junke Jiang, Unsoo Kim, Jong Woo Lee, Yingguo Yang, Mansoo Choi, Zhaoxin Wu, Jun Xi https://doi.org/10.1021/acsenergylett.5c03228 28/01/2026 2026 2D and Layered Perovskites 2D Perovskites Perovskites Photovoltaics Optoelectronics Studies layered or mixed-dimensional perovskites relevant to stability and optoelectronic performance. 二维与层状钙钛矿 二维钙钛矿 钙钛矿 光伏 光电子学 研究层状或混合维度钙钛矿的稳定性与光电性能。"
+ ],
+ [
+  "/publication/geng-2025-bidentate/",
+  "Bidentate Pyridine Passivators Attaching Trifluoromethyl Substitute Groups in Varied Positions for Efficient Carbon-Based Perovskite Solar Cells",
+  "",
+  "ACS Applied Materials & Interfaces, 2025, 17(47), 64645-64654",
+  "Mengqi Geng, Junke Jiang, Xinrui Ma, Jialiang Li, Ke Wang, Le Jiang, Dan Lu, Bin Li, Yu Gu, Tingting Xu https://doi.org/10.1021/acsami.5c18690 12/11/2025 2025 Grain Boundaries and Defects Perovskites Defects Interfaces Heterostructures Photovoltaics Investigates metal-halide perovskite materials for photovoltaic, light-emitting, or related optoelectronic applications. 晶界与缺陷 钙钛矿 缺陷 界面 异质结构 光伏 研究用于光伏、发光等光电领域的金属卤化物钙钛矿材料。"
+ ],
+ [
+  "/publication/chang-2025-reversible/",
+  "Reversible Hydrogen Storage via Na-Decorated Group III Nitride Naphthylene Analog: Toward Practical Desorption and Elemental Sustainability",
+  "",
+  "ACS Applied Energy Materials, 2025, 8(21), 16265-16276",
+  "Yee Hui Robin Chang, Chanhyeok Kim, Keat Hoe Yeoh, Masato Yoshiya, Wan Izhan Nawawi Wan Ismail, Junke Jiang, Boon Tong Goh, Heng Yen Khong, Siow Hoo Leong, Moi Hua Tuh https://doi.org/10.1021/acsaem.5c02798 10/11/2025 2025 Electronic Structure Low-Dimensional Materials Electronic Structure Hydrogen Storage First-principles and thermodynamic calculations assess hydrogen adsorption and release in sodium-decorated group-III nitride monolayers, considering storage density and operating conditions. 电子结构 低维材料 电子结构 储氢 通过第一性原理与热力学计算，研究钠修饰的 III 族氮化物单层对氢的吸附与释放，并考察储氢密度和工作条件。"
+ ],
+ [
+  "/publication/chang-2025-inn-as/",
+  "Unlocking a near 1 eV direct band gap, lattice-matched InN–As heterostructure with moist resistance for enhanced optoelectronic applications",
+  "",
+  "Physical Chemistry Chemical Physics, 2025, 27(32), 16842-16852",
+  "Yee Hui Robin Chang, Keat Hoe Yeoh, Junke Jiang, Moi Hua Tuh, Qiuhua Liang https://doi.org/10.1039/D5CP02275D 13/08/2025 2025 Interfaces and Heterostructures Interfaces Heterostructures Electronic Structure Optoelectronics Low-Dimensional Materials First-principles calculations explore stacking-dependent electronic structure, carrier transport, and light absorption in lattice-matched InN–arsenene heterostructures. 界面与异质结构 界面 异质结构 电子结构 光电子学 低维材料 通过第一性原理计算，研究晶格匹配的 InN 与砷烯异质结构中电子结构、载流子输运和光吸收对堆叠方式的依赖。"
+ ],
+ [
+  "/publication/chang-2025-evidence/",
+  "Evidence of the As/PtSe2 Heterostructure with a Robust Built-In Electric Field as a Competitive Z-Scheme Photocatalyst for Overall Water Splitting",
+  "",
+  "The Journal of Physical Chemistry C, 2025, 129(12), 6049-6058",
+  "Yee Hui Robin Chang, Masato Yoshiya, Keat Hoe Yeoh, Wan Izhan Nawawi Wan Ismail, Junke Jiang, Chanhyeok Kim, Kaiyuan Yao, Moi Hua Tuh https://doi.org/10.1021/acs.jpcc.5c00818 13/03/2025 2025 Interfaces and Heterostructures Interfaces Heterostructures Oxides Catalysis Explores how interfaces or heterostructures affect electronic, optical, or energy-conversion behavior. 界面与异质结构 界面 异质结构 氧化物 催化 探索界面或异质结构对电子性质、光学性质或能量转换的影响。"
+ ],
+ [
+  "/publication/jiang-2025-flexible/",
+  "Flexible and efficient semiempirical DFTB parameters for electronic structure prediction of 3D, 2D iodide perovskites and heterostructures",
+  "",
+  "Physical Review Materials, 2025, 9(2), 023803",
+  "Junke Jiang, Tammo van der Heide, Simon Thébaud, Carlos Raúl Lien-Medrano, Arnaud Fihey, Laurent Pedesseau, Claudio Quarti, Marios Zacharias, George Volonakis, Mikael Kepenekian, others https://doi.org/10.1103/PhysRevMaterials.9.023803 21/02/2025 2025 DFTB and Method Development DFTB Method Development 2D Perovskites Iodide Perovskite Interfaces Develops or applies efficient semiempirical electronic-structure methods for perovskite and heterostructure simulations. DFTB 与方法开发 方法开发 二维钙钛矿 碘化物钙钛矿 界面 为钙钛矿和异质结构模拟开发或应用高效的半经验电子结构方法。"
+ ],
+ [
+  "/publication/chang-2025-activating/",
+  "Activating the Screened Thermoelectric and Photocatalytic Water-Splitting Potential in Janus Sn2XY (X$ne$ Y= Te, Se, and S) Monolayers via Doping and Strain Engineering",
+  "",
+  "The Journal of Physical Chemistry C, 2025",
+  "Yee Hui Robin Chang, Keat Hoe Yeoh, Junke Jiang, Soo See Chai, Qiuhua Liang, Moi Hua Tuh, Siow Hoo Leong, Thong Leng Lim, Lay Chen Low, Yik Seng Yong https://doi.org/10.1021/acs.jpcc.4c06561 09/01/2025 2025 Grain Boundaries and Defects Defects Oxides Catalysis Low-Dimensional Materials Computationally studies catalyst or photocatalyst design for energy-related reactions. 晶界与缺陷 缺陷 氧化物 催化 低维材料 通过计算研究能源相关反应的催化剂或光催化剂设计。"
+ ],
+ [
+  "/publication/chang-2025-unlocking/",
+  "Unlocking the porous, anomalous narrow band gap inorganic graphenylene-like CuO monolayer with post oxidation advantage for thermophotovoltaic and solar cell",
+  "",
+  "Surfaces and Interfaces, 2025, 56, 105588",
+  "Yee Hui Robin Chang, Keat Hoe Yeoh, Junke Jiang, Ishak Annuar, Moi Hua Tuh, Siow Hoo Leong, Thong Leng Lim, Lay Chen Low, Yik Seng Yong https://doi.org/10.1016/j.surfin.2024.105588 09/12/2024 2025 Interfaces and Heterostructures Interfaces Heterostructures Electronic Structure Photovoltaics Optoelectronics Explores how interfaces or heterostructures affect electronic, optical, or energy-conversion behavior. 界面与异质结构 界面 异质结构 电子结构 光伏 光电子学 探索界面或异质结构对电子性质、光学性质或能量转换的影响。"
+ ],
+ [
+  "/publication/li-2024-electronic/",
+  "Electronic coupling between perovskite nanocrystal and fullerene modulates hot carrier capture",
+  "",
+  "Advanced Functional Materials, 2024, 2415735",
+  "Yusheng Li, Junke Jiang, Dandan Wang, Dong Liu, Shota Yajima, Hua Li, Akihito Fuchimoto, Hongshi Li, Guozheng Shi, Shuzi Hayase, others https://doi.org/10.1002/adfm.202415735 05/11/2024 2024 Interfaces and Heterostructures Perovskites Interfaces Heterostructures Electronic Structure Photovoltaics Investigates metal-halide perovskite materials for photovoltaic, light-emitting, or related optoelectronic applications. 界面与异质结构 钙钛矿 界面 异质结构 电子结构 光伏 研究用于光伏、发光等光电领域的金属卤化物钙钛矿材料。"
+ ],
+ [
+  "/publication/yang-2025-off/",
+  "On-Off Switching of Singlet Self-Trapped Exciton Emission Endows Antimony-Doped Indium Halides with Excitation-Wavelength-Dependent Luminescence",
+  "",
+  "Small, 2025, 21(1), 2407892",
+  "Xinyu Yang, Hongyuan Zhao, Ziying Wen, Yunfei Bai, Qichao Meng, Haibo Sun, Xihong Ding, Junke Jiang, Dan Huang, William W Yu, others https://doi.org/10.1002/smll.202407892 02/11/2024 2025 Photovoltaics and Optoelectronics Perovskites Photovoltaics Optoelectronics Investigates metal-halide perovskite materials for photovoltaic, light-emitting, or related optoelectronic applications. 光伏与光电子学 钙钛矿 光伏 光电子学 研究用于光伏、发光等光电领域的金属卤化物钙钛矿材料。"
+ ],
+ [
+  "/publication/meng-2024-organic/",
+  "Organic-Inorganic Hybrid Cuprous-Based Metal Halides with Unique Two-Dimensional Crystal Structure for White Light-Emitting Diodes",
+  "",
+  "Angewandte Chemie, 2024, e202411047",
+  "Xuan Meng, Junke Jiang, Xinyu Yang, Hongyuan Zhao, Qichao Meng, Yunfei Bai, Qiujie Wang, Jitao Song, Claudine Katan, Jacky Even, others https://doi.org/10.1002/anie.202411047 05/09/2024 2024 2D and Layered Perovskites 2D Perovskites Perovskites Photovoltaics Optoelectronics Studies layered or mixed-dimensional perovskites relevant to stability and optoelectronic performance. 二维与层状钙钛矿 二维钙钛矿 钙钛矿 光伏 光电子学 研究层状或混合维度钙钛矿的稳定性与光电性能。"
+ ],
+ [
+  "/publication/bai-2024-dopant/",
+  "From Dopant to Host: Solution Synthesis and Light-Emitting Applications of Organic-Inorganic Lanthanide-Based Metal Halides",
+  "",
+  "Small Structures, 2024, 5(7), 2400096",
+  "Tianxin Bai, Qiujie Wang, Yunfei Bai, Qichao Meng, Hongyuan Zhao, Ziying Wen, Haibo Sun, Li Huang, Junke Jiang, Dan Huang, others https://doi.org/10.1002/sstr.202400096 07/05/2024 2024 Grain Boundaries and Defects Perovskites Defects Photovoltaics Optoelectronics Investigates metal-halide perovskite materials for photovoltaic, light-emitting, or related optoelectronic applications. 晶界与缺陷 钙钛矿 缺陷 光伏 光电子学 研究用于光伏、发光等光电领域的金属卤化物钙钛矿材料。"
+ ],
+ [
+  "/publication/chang-2024-adsorption/",
+  "Adsorption and reversible detection of toxic halogens gases at room temperature by two-dimensional Al2SSe for occupational sustainability",
+  "",
+  "Materials Today Communications, 2024, 39, 108623",
+  "Yee Hui Robin Chang, Keat Hoe Yeoh, Junke Jiang, Hung Wei Yu, Edward Yi Chang, Chang Fu Dee, Moi Hua Tuh https://doi.org/10.1016/j.mtcomm.2024.108623 22/03/2024 2024 2D and Layered Perovskites 2D Perovskites Studies layered or mixed-dimensional perovskites relevant to stability and optoelectronic performance. 二维与层状钙钛矿 二维钙钛矿 研究层状或混合维度钙钛矿的稳定性与光电性能。"
+ ],
+ [
+  "/publication/ji-2024-highly/",
+  "Highly Luminescent Phase-Stable Hybrid Manganese Halides for Efficient X-ray Imaging",
+  "",
+  "Crystal Growth & Design, 2024, 24(5), 2094-2103",
+  "Sujun Ji, Yihang Liu, Yulong Wang, Hongyuan Zhao, Qiujie Wang, Qichao Meng, Yunfei Bai, Junke Jiang, Qing Shen, Feng Liu https://doi.org/10.1021/acs.cgd.3c01422 19/02/2024 2024 Photovoltaics and Optoelectronics Perovskites Photovoltaics Optoelectronics Investigates metal-halide perovskite materials for photovoltaic, light-emitting, or related optoelectronic applications. 光伏与光电子学 钙钛矿 光伏 光电子学 研究用于光伏、发光等光电领域的金属卤化物钙钛矿材料。"
+ ],
+ [
+  "/publication/yeoh-2024-computational/",
+  "Computational Screening of a Single-Atom Catalyst Supported by Monolayer Nb2S2C for Oxygen Reduction Reaction",
+  "",
+  "Langmuir, 2024, 40(7), 3569-3576",
+  "KH Yeoh, YHR Chang, K-H Chew, J Jiang, Tiem Leong Yoon, Duu Sheng Ong, BT Goh https://doi.org/10.1021/acs.langmuir.3c03188 08/02/2024 2024 Oxides and Catalysis Oxides Catalysis Low-Dimensional Materials Computationally studies catalyst or photocatalyst design for energy-related reactions. 氧化物与催化 氧化物 催化 低维材料 通过计算研究能源相关反应的催化剂或光催化剂设计。"
+ ],
+ [
+  "/publication/ramadan-2024-role/",
+  "The Role of the Organic Cation in Developing Efficient Green Perovskite LEDs Based on Quasi-2D Perovskite Heterostructures",
+  "",
+  "Advanced Functional Materials, 2024, 34(14), 2309653",
+  "Alexandra J Ramadan, Woo Hyeon Jeong, Robert DJ Oliver, Junke Jiang, Akash Dasgupta, Zhongcheng Yuan, Joel Smith, Jae Eun Lee, Silvia G Motti, Olivia Gough, others https://doi.org/10.1002/adfm.202309653 24/12/2023 2024 2D and Layered Perovskites 2D Perovskites Perovskites Interfaces Heterostructures Photovoltaics Studies layered or mixed-dimensional perovskites relevant to stability and optoelectronic performance. 二维与层状钙钛矿 二维钙钛矿 钙钛矿 界面 异质结构 光伏 研究层状或混合维度钙钛矿的稳定性与光电性能。"
+ ],
+ [
+  "/publication/jiang-2023-scale/",
+  "Scale-up Solutions of 2D Perovskite Photovoltaics: Insights of Multiscale Structures",
+  "",
+  "ACS Energy Letters, 2023, 9(1), 17-29",
+  "Junke Jiang, Jiaxue You, Shengzhong Frank Liu, Jun Xi https://doi.org/10.1021/acsenergylett.3c02009 30/11/2023 2023 2D and Layered Perovskites 2D Perovskites Perovskites Photovoltaics Optoelectronics Studies layered or mixed-dimensional perovskites relevant to stability and optoelectronic performance. 二维与层状钙钛矿 二维钙钛矿 钙钛矿 光伏 光电子学 研究层状或混合维度钙钛矿的稳定性与光电性能。"
+ ],
+ [
+  "/publication/zhao-2023-excitation/",
+  "Excitation Wavelength-Dependent Fluorescence of a Lanthanide Organic Metal Halide Cluster for Anti-Counterfeiting Applications",
+  "",
+  "Angewandte Chemie International Edition, 2023, 62(52), e202316336",
+  "Hongyuan Zhao, Qiujie Wang, Ziying Wen, Haibo Sun, Sujun Ji, Xuan Meng, Ruiling Zhang, Junke Jiang, Zhe Tang, Feng Liu https://doi.org/10.1002/anie.202316336 23/11/2023 2023 Metal-Halide Perovskites Perovskites Examines structure-property relationships in metal-halide perovskite materials. 金属卤化物钙钛矿 钙钛矿 探究金属卤化物钙钛矿材料的结构与性质之间的关系。"
+ ],
+ [
+  "/publication/tang-2023-moisture/",
+  "Moisture-Insensitive, Phase-Stable Indium-Based Metal Halides and Their Light-Emitting Applications",
+  "",
+  "Advanced Optical Materials, 2023, 2301282",
+  "Zhe Tang, Xuan Meng, Hongyuan Zhao, Sujun Ji, Qiujie Wang, Tianxin Bai, Ruiling Zhang, Junke Jiang, Claudine Katan, Jacky Even, others https://doi.org/10.1002/adom.202301282 11/10/2023 2023 Photovoltaics and Optoelectronics Perovskites Electronic Structure Photovoltaics Optoelectronics Investigates metal-halide perovskite materials for photovoltaic, light-emitting, or related optoelectronic applications. 光伏与光电子学 钙钛矿 电子结构 光伏 光电子学 研究用于光伏、发光等光电领域的金属卤化物钙钛矿材料。"
+ ],
+ [
+  "/publication/chang-2023-forecasting/",
+  "Forecasting the unrevealed surface-controlled photocatalytic water splitting in two-dimensional Ag 2 Se with ultrafast carrier mobility: a first-principles study",
+  "",
+  "Catalysis Science & Technology, 2023, 13(16), 4813-4822",
+  "Yee Hui Robin Chang, Keat Hoe Yeoh, Junke Jiang, Soo See Chai, Yusuf Zuntu Abdullahi, Heng Yen Khong, Thong Leng Lim, Moi Hua Tuh https://doi.org/10.1039/D3CY00628J 06/07/2023 2023 2D and Layered Perovskites 2D Perovskites Photovoltaics Optoelectronics Oxides Catalysis Studies layered or mixed-dimensional perovskites relevant to stability and optoelectronic performance. 二维与层状钙钛矿 二维钙钛矿 光伏 光电子学 氧化物 催化 研究层状或混合维度钙钛矿的稳定性与光电性能。"
+ ],
+ [
+  "/publication/xi-2023-mechanism/",
+  "On the mechanism of solvents catalyzed structural transformation in metal halide perovskites",
+  "",
+  "Advanced Materials, 2023, 35(33), 2302896",
+  "Jun Xi, Junke Jiang, Herman Duim, Lijun Chen, Jiaxue You, Giuseppe Portale, Shengzhong Liu, Shuxia Tao, Maria Antonietta Loi https://doi.org/10.1002/adma.202302896 02/07/2023 2023 Molecular Dynamics Perovskites Molecular Dynamics Uses atomistic simulation to examine formation, phase behavior, or solvent effects in metal-halide perovskites. 分子动力学 钙钛矿 分子动力学 通过原子尺度模拟研究金属卤化物钙钛矿的形成过程、相行为或溶剂效应。"
+ ],
+ [
+  "/publication/ren-2023-multifunctional/",
+  "Multifunctional Additive CdAc2 for Efficient Perovskite-Based Solar Cells",
+  "",
+  "Advanced Materials, 2023, 35(32), 2211806",
+  "Ningyu Ren, Pengyang Wang, Junke Jiang, Renjie Li, Wei Han, Jingjing Liu, Zhao Zhu, Bingbing Chen, Qiaojing Xu, Tiantian Li, others https://doi.org/10.1002/adma.202211806 29/06/2023 2023 Grain Boundaries and Defects Perovskites Defects Photovoltaics Optoelectronics Investigates metal-halide perovskite materials for photovoltaic, light-emitting, or related optoelectronic applications. 晶界与缺陷 钙钛矿 缺陷 光伏 光电子学 研究用于光伏、发光等光电领域的金属卤化物钙钛矿材料。"
+ ],
+ [
+  "/publication/chang-2023-strain/",
+  "Strain-Induced SiP--PtS2 Heterostructure with Fast Carrier Transport for Boosted Photocatalytic Hydrogen Conversion",
+  "",
+  "The Journal of Physical Chemistry C, 2023, 127(26), 12760-12769",
+  "Yee Hui Robin Chang, Kaiyuan Yao, Keat Hoe Yeoh, Masato Yoshiya, Junke Jiang, Moi Hua Tuh, Heng Yen Khong, Thong Leng Lim https://doi.org/10.1021/acs.jpcc.3c02431 23/06/2023 2023 Interfaces and Heterostructures Interfaces Heterostructures Electronic Structure Oxides Catalysis Explores how interfaces or heterostructures affect electronic, optical, or energy-conversion behavior. 界面与异质结构 界面 异质结构 电子结构 氧化物 催化 探索界面或异质结构对电子性质、光学性质或能量转换的影响。"
+ ],
+ [
+  "/publication/byeon-2023-structural/",
+  "Structural Isomer of Fluorinated Ruddlesden-Popper Perovskites Toward Efficient and Stable 2D/3D Perovskite Solar Cells",
+  "",
+  "ACS Applied Materials & Interfaces, 2023, 15(23), 27853-27864",
+  "Junseop Byeon, Seong Ho Cho, Junke Jiang, Jihun Jang, Claudine Katan, Jacky Even, Jun Xi, Mansoo Choi, Yun Seog Lee https://doi.org/10.1021/acsami.3c01754 05/06/2023 2023 2D and Layered Perovskites 2D Perovskites Perovskites Interfaces Heterostructures Photovoltaics Studies layered or mixed-dimensional perovskites relevant to stability and optoelectronic performance. 二维与层状钙钛矿 二维钙钛矿 钙钛矿 界面 异质结构 光伏 研究层状或混合维度钙钛矿的稳定性与光电性能。"
+ ],
+ [
+  "/publication/wang-2023-ultraviolet/",
+  "Ultraviolet Emission from Cerium-Based Organic-Inorganic Hybrid Halides and Their Abnormal Anti-Thermal Quenching Behavior",
+  "",
+  "Advanced Functional Materials, 2023, 33(34), 2303399",
+  "Qiujie Wang, Tianxin Bai, Sujun Ji, Hongyuan Zhao, Xuan Meng, Ruiling Zhang, Junke Jiang, Feng Liu https://doi.org/10.1002/adfm.202303399 28/04/2023 2023 Photovoltaics and Optoelectronics Perovskites Photovoltaics Optoelectronics Investigates metal-halide perovskite materials for photovoltaic, light-emitting, or related optoelectronic applications. 光伏与光电子学 钙钛矿 光伏 光电子学 研究用于光伏、发光等光电领域的金属卤化物钙钛矿材料。"
+ ],
+ [
+  "/publication/chang-2023-achieving/",
+  "Achieving type-II SnSSe/as van der waals heterostructure with satisfactory oxygen tolerance for optoelectronic and photovoltaic applications",
+  "",
+  "Journal of Solid State Chemistry, 2023, 321, 123925",
+  "Yee Hui Robin Chang, Junke Jiang, Keat Hoe Yeoh, Yusuf Zuntu Abdullahi, Heng Yen Khong, Moi Hua Tuh, Fui Kiew Liew, Yit Lian Liew https://doi.org/10.1016/j.jssc.2023.123925 22/02/2023 2023 Interfaces and Heterostructures Interfaces Heterostructures Electronic Structure Photovoltaics Optoelectronics Explores how interfaces or heterostructures affect electronic, optical, or energy-conversion behavior. 界面与异质结构 界面 异质结构 电子结构 光伏 光电子学 探索界面或异质结构对电子性质、光学性质或能量转换的影响。"
+ ],
+ [
+  "/publication/chang-2022-prediction/",
+  "Prediction of stable silver selenide-based energy materials sustained by rubidium selenide alloying",
+  "",
+  "New Journal of Chemistry, 2022, 46(46), 22050-22063",
+  "Yee Hui Robin Chang, Junke Jiang, Keat Hoe Yeoh, Moi Hua Tuh, Fei Ha Chiew https://doi.org/10.1039/D2NJ04421H 25/10/2022 2022 Low-Dimensional Materials Computational Materials Silver selenide (Ag 2 Se) is a ductile material with a low lattice thermal conductivity that can be a valuable substitute for both PbSe and Bi 2 Se 3 for Pb toxicity free and Bi scarcity. 低维材料 计算材料学 硒化银（Ag2Se）具有延展性和低晶格热导率，有望替代 PbSe 和 Bi2Se3，以应对铅的毒性及铋资源稀缺问题。"
+ ],
+ [
+  "/publication/ji-2022-colloidal/",
+  "Colloidal synthesis of size-confined CsAgCl 2 nanocrystals: Implications for electroluminescence applications",
+  "",
+  "Materials Chemistry Frontiers, 2022, 6(24), 3669-3677",
+  "Sujun Ji, Xuan Meng, Xiaochen Wang, Tianxin Bai, Ruiling Zhang, Bin Yang, Keli Han, Junke Jiang, Feng Liu https://doi.org/10.1039/D2QM00997H 25/10/2022 2022 Photovoltaics and Optoelectronics Photovoltaics Optoelectronics Low-Dimensional Materials A facile EuCl 3 -based route to CsAgCl 2 nanocrystals with tunable particle size was proposed. 光伏与光电子学 光伏 光电子学 低维材料 提出了一种基于 EuCl3 的简便合成方法，制备粒径可调的 CsAgCl2 纳米晶。"
+ ],
+ [
+  "/publication/chang-2022-boosting/",
+  "Boosting the solar conversion efficiency of MoSe2/PtX2 (X= O, S) vdW heterostructure by strain and electric field engineering",
+  "",
+  "Physica Scripta, 2022, 97(11), 115801",
+  "Yee Hui Robin Chang, Keat Hoe Yeoh, Junke Jiang, Heng Yen Khong, Mohd Muzamir Mahat, Soo See Chai, Fui Kiew Liew, Moi Hua Tuh https://doi.org/10.1088/1402-4896/ac9561 04/10/2022 2022 Interfaces and Heterostructures Interfaces Heterostructures Explores how interfaces or heterostructures affect electronic, optical, or energy-conversion behavior. 界面与异质结构 界面 异质结构 探索界面或异质结构对电子性质、光学性质或能量转换的影响。"
+ ],
+ [
+  "/publication/chang-2022-constructing/",
+  "Constructing trifunctional MoTe 2/As van der Waals heterostructures for versatile energy applications",
+  "",
+  "New Journal of Chemistry, 2022, 46(42), 20172-20181",
+  "Yee Hui Robin Chang, Keat Hoe Yeoh, Junke Jiang, Thong Leng Lim, Yik Seng Yong, Lay Chen Low, Moi Hua Tuh https://doi.org/10.1039/D2NJ04297E 27/09/2022 2022 Interfaces and Heterostructures Interfaces Heterostructures Explores how interfaces or heterostructures affect electronic, optical, or energy-conversion behavior. 界面与异质结构 界面 异质结构 探索界面或异质结构对电子性质、光学性质或能量转换的影响。"
+ ],
+ [
+  "/publication/wang-2022-filling/",
+  "Filling chlorine vacancy with bromine: A two-step hot-injection approach achieving defect-free hybrid halogen perovskite nanocrystals",
+  "",
+  "ACS Applied Materials & Interfaces, 2022, 14(41), 46857-46865",
+  "Xiaochen Wang, Tianxin Bai, Xuan Meng, Sujun Ji, Ruiling Zhang, Daoyuan Zheng, Bin Yang, Junke Jiang, Ke-li Han, Feng Liu https://doi.org/10.1021/acsami.2c12375 23/09/2022 2022 Grain Boundaries and Defects Perovskites Defects Interfaces Heterostructures Low-Dimensional Materials Examines structure-property relationships in metal-halide perovskite materials. 晶界与缺陷 钙钛矿 缺陷 界面 异质结构 低维材料 探究金属卤化物钙钛矿材料的结构与性质之间的关系。"
+ ],
+ [
+  "/publication/meng-2022-organic/",
+  "Organic--Inorganic Hybrid Cuprous-Based Metal Halides for Warm White Light-Emitting Diodes",
+  "",
+  "Advanced Science, 2022, 9(31), 2203596",
+  "Xuan Meng, Sujun Ji, Qiujie Wang, Xiaochen Wang, Tianxin Bai, Ruiling Zhang, Bin Yang, Yimeng Li, Zhipeng Shao, Junke Jiang, others https://doi.org/10.1002/advs.202203596 06/09/2022 2022 Photovoltaics and Optoelectronics Perovskites Photovoltaics Optoelectronics Investigates metal-halide perovskite materials for photovoltaic, light-emitting, or related optoelectronic applications. 光伏与光电子学 钙钛矿 光伏 光电子学 研究用于光伏、发光等光电领域的金属卤化物钙钛矿材料。"
+ ],
+ [
+  "/publication/chang-2022-improved/",
+  "Improved Thermoelectric--Photovoltaic Performance of Ag2Se Originating from a Halogenation-Induced Wider Band Gap and Low Crystal Symmetry",
+  "",
+  "ACS Applied Energy Materials, 2022, 5(5), 6019-6031",
+  "Yee Hui Robin Chang, Junke Jiang, Keat Hoe Yeoh, Heng Yen Khong, Mohd Muzamir Mahat, Soo See Chai, Ismail Saad, Moi Hua Tuh https://doi.org/10.1021/acsaem.2c00438 22/04/2022 2022 Photovoltaics and Optoelectronics Electronic Structure Photovoltaics Optoelectronics Analyzes electronic, optical, or band-structure properties using computational materials methods. 光伏与光电子学 电子结构 光伏 光电子学 利用计算材料学方法分析电子性质、光学性质或能带结构。"
+ ],
+ [
+  "/publication/wang-2022-germanium/",
+  "Germanium Halides Serving as Ideal Precursors: Designing a More Effective and Less Toxic Route to High-Optoelectronic-Quality Metal Halide Perovskite Nanocrystals",
+  "",
+  "Nano Letters, 2022, 22(2), 636-643",
+  "Xiaochen Wang, Tianxin Bai, Bin Yang, Ruiling Zhang, Daoyuan Zheng, Junke Jiang, Shuxia Tao, Feng Liu, Ke-li Han https://doi.org/10.1021/acs.nanolett.1c03527 12/01/2022 2022 Metal-Halide Perovskites Perovskites Electronic Structure Low-Dimensional Materials Examines structure-property relationships in metal-halide perovskite materials. 金属卤化物钙钛矿 钙钛矿 电子结构 低维材料 探究金属卤化物钙钛矿材料的结构与性质之间的关系。"
+ ],
+ [
+  "/publication/jiang-2022-role/",
+  "The role of solvents in the formation of methylammonium lead triiodide perovskite",
+  "",
+  "Journal of Energy Chemistry, 2022, 68, 393-400",
+  "Junke Jiang, José Manuel Vicent-Luna, Shuxia Tao https://doi.org/10.1016/j.jechem.2021.12.030 07/01/2022 2022 Molecular Dynamics Perovskites Molecular Dynamics Uses atomistic simulation to examine formation, phase behavior, or solvent effects in metal-halide perovskites. 分子动力学 钙钛矿 分子动力学 通过原子尺度模拟研究金属卤化物钙钛矿的形成过程、相行为或溶剂效应。"
+ ],
+ [
+  "/publication/jiang-2021-stabilizing/",
+  "Stabilizing metal halide perovskites by computational compositional engineering",
+  "",
+  "",
+  "Junke Jiang  14/10/2021 2021 Grain Boundaries and Defects Perovskites Defects Examines structure-property relationships in metal-halide perovskite materials. 晶界与缺陷 钙钛矿 缺陷 探究金属卤化物钙钛矿材料的结构与性质之间的关系。"
+ ],
+ [
+  "/publication/caiazzo-2021-effect/",
+  "Effect of Co-Solvents on the Crystallization and Phase Distribution of Mixed-Dimensional Perovskites (Adv. Energy Mater. 42/2021)",
+  "",
+  "Advanced Energy Materials, 2021, 11(42), 2170168",
+  "Alessandro Caiazzo, Kunal Datta, Junke Jiang, Marı́a C Gélvez-Rueda, Junyu Li, Riccardo Ollearo, José Manuel Vicent-Luna, Shuxia Tao, Ferdinand C Grozema, Martijn M Wienk, others https://doi.org/10.1002/aenm.202102144 05/10/2021 2021 2D and Layered Perovskites 2D Perovskites Perovskites Molecular Dynamics Uses atomistic simulation to examine formation, phase behavior, or solvent effects in metal-halide perovskites. 二维与层状钙钛矿 二维钙钛矿 钙钛矿 分子动力学 通过原子尺度模拟研究金属卤化物钙钛矿的形成过程、相行为或溶剂效应。"
+ ],
+ [
+  "/publication/zhang-2021-multifunctional/",
+  "Multifunctional molecule engineered SnO2 for perovskite solar cells with high efficiency and reduced lead leakage",
+  "",
+  "Solar RRL, 2021, 5(10), 2100464",
+  "Jiali Zhang, Renjie Li, Sofia Apergi, Pengyang Wang, Biao Shi, Junke Jiang, Ningyu Ren, Wei Han, Qian Huang, Geert Brocks, others https://doi.org/10.1002/solr.202100464 25/08/2021 2021 Photovoltaics and Optoelectronics Perovskites Photovoltaics Optoelectronics Investigates metal-halide perovskite materials for photovoltaic, light-emitting, or related optoelectronic applications. 光伏与光电子学 钙钛矿 光伏 光电子学 研究用于光伏、发光等光电领域的金属卤化物钙钛矿材料。"
+ ],
+ [
+  "/publication/robin-2021-stretchable/",
+  "Stretchable AgX (X= Se, Te) for Efficient Thermoelectrics and Photovoltaics",
+  "",
+  "ACS Applied Materials & Interfaces, 2021, 13(21), 25121-25136",
+  "Yee Hui Robin Chang, Junke Jiang, Heng Yen Khong, Ismail Saad, Soo See Chai, Mohd Muzamir Mahat, Shuxia Tao https://doi.org/10.1021/acsami.1c04759 19/05/2021 2021 Interfaces and Heterostructures Interfaces Heterostructures Photovoltaics Optoelectronics Explores how interfaces or heterostructures affect electronic, optical, or energy-conversion behavior. 界面与异质结构 界面 异质结构 光伏 光电子学 探索界面或异质结构对电子性质、光学性质或能量转换的影响。"
+ ],
+ [
+  "/publication/liu-2021-ultra/",
+  "Ultra-Halide-Rich Synthesis of Stable Pure Tin-Based Halide Perovskite Quantum Dots: Implications for Photovoltaics",
+  "",
+  "ACS Applied Nano Materials, 2021, 4(4), 3958-3968",
+  "Feng Liu, Junke Jiang, Taro Toyoda, Muhammad Akmal Kamarudin, Shuzi Hayase, Ruixiang Wang, Shuxia Tao, Qing Shen https://doi.org/10.1021/acsanm.1c00324 30/03/2021 2021 Photovoltaics and Optoelectronics Perovskites Photovoltaics Optoelectronics Low-Dimensional Materials Investigates metal-halide perovskite materials for photovoltaic, light-emitting, or related optoelectronic applications. 光伏与光电子学 钙钛矿 光伏 光电子学 低维材料 研究用于光伏、发光等光电领域的金属卤化物钙钛矿材料。"
+ ],
+ [
+  "/publication/jiang-2021-role/",
+  "The role of sodium in stabilizing tin-lead (Sn-Pb) alloyed perovskite quantum dots",
+  "",
+  "Journal of Materials Chemistry A, 2021, 9(20), 12087-12098",
+  "Junke Jiang, Feng Liu, Qing Shen, Shuxia Tao https://doi.org/10.1039/D1TA00955A 19/03/2021 2021 Grain Boundaries and Defects Perovskites Defects Low-Dimensional Materials Examines structure-property relationships in metal-halide perovskite materials. 晶界与缺陷 钙钛矿 缺陷 低维材料 探究金属卤化物钙钛矿材料的结构与性质之间的关系。"
+ ],
+ [
+  "/publication/jiang-2020-atomistic/",
+  "Atomistic and Electronic Origin of Phase Instability of Metal Halide Perovskites",
+  "",
+  "ACS Applied Energy Materials, 2020, 3(12), 11548-11558",
+  "Junke Jiang, Feng Liu, Ionut Tranca, Qing Shen, Shuxia Tao https://doi.org/10.1021/acsaem.0c00791 23/11/2020 2020 Grain Boundaries and Defects Perovskites Defects Electronic Structure Examines structure-property relationships in metal-halide perovskite materials. 晶界与缺陷 钙钛矿 缺陷 电子结构 探究金属卤化物钙钛矿材料的结构与性质之间的关系。"
+ ],
+ [
+  "/publication/cao-2020-alkali/",
+  "Alkali-cation-enhanced benzylammonium passivation for efficient and stable perovskite solar cells fabricated through sequential deposition",
+  "",
+  "Journal of Materials Chemistry A, 2020, 8(37), 19357-19366",
+  "Jie Cao, Junke Jiang, Nan Li, Yifan Dong, Yongheng Jia, Shuxia Tao, Ni Zhao https://doi.org/10.1039/D0TA04680A 11/08/2020 2020 Grain Boundaries and Defects Perovskites Defects Photovoltaics Optoelectronics Investigates metal-halide perovskite materials for photovoltaic, light-emitting, or related optoelectronic applications. 晶界与缺陷 钙钛矿 缺陷 光伏 光电子学 研究用于光伏、发光等光电领域的金属卤化物钙钛矿材料。"
+ ],
+ [
+  "/publication/li-2020-microscopic/",
+  "Microscopic Degradation in Formamidinium-Cesium Lead Iodide Perovskite Solar Cells under Operational Stressors",
+  "",
+  "Joule, 2020, 4(8), 1743-1758",
+  "Nengxu Li, Yanqi Luo, Zehua Chen, Xiuxiu Niu, Xiao Zhang, Jiuzhou Lu, Rishi Kumar, Junke Jiang, Huifen Liu, Xiao Guo, others https://doi.org/10.1016/j.joule.2020.06.005 10/07/2020 2020 Photovoltaics and Optoelectronics Perovskites Photovoltaics Optoelectronics Investigates metal-halide perovskite materials for photovoltaic, light-emitting, or related optoelectronic applications. 光伏与光电子学 钙钛矿 光伏 光电子学 研究用于光伏、发光等光电领域的金属卤化物钙钛矿材料。"
+ ],
+ [
+  "/publication/luo-2020-impacts/",
+  "The Impacts and Origins of A-site Instability in Formamidinium-Cesium Lead Iodide Perovskite Solar Cells Under Extended Operation",
+  "",
+  "2020 47th IEEE Photovoltaic Specialists Conference (PVSC), 0626-0628",
+  "Yanqi Luo, Nengxu Li, Zehua Chen, Xiuxiu Niu, Rishi E Kumar, Junke Jiang, Huifen Liu, Oi Chen, Barry Lai, Geert Brocks, others https://doi.org/10.1109/PVSC45281.2020.9300973 14/06/2020 2020 Grain Boundaries and Defects Perovskites Defects Photovoltaics Optoelectronics Investigates metal-halide perovskite materials for photovoltaic, light-emitting, or related optoelectronic applications. 晶界与缺陷 钙钛矿 缺陷 光伏 光电子学 研究用于光伏、发光等光电领域的金属卤化物钙钛矿材料。"
+ ],
+ [
+  "/publication/liu-2020-near/",
+  "Near-Infrared Emission from Tin--Lead (Sn--Pb) Alloyed Perovskite Quantum Dots by Sodium Doping",
+  "",
+  "Angewandte Chemie, 2020, 132(22), 8499-8502",
+  "Feng Liu, Junke Jiang, Yaohong Zhang, Chao Ding, Taro Toyoda, Shuzi Hayase, Ruixiang Wang, Shuxia Tao, Qing Shen https://doi.org/10.1002/anie.201916020 24/03/2020 2020 Grain Boundaries and Defects Perovskites Defects Photovoltaics Optoelectronics Low-Dimensional Materials Investigates metal-halide perovskite materials for photovoltaic, light-emitting, or related optoelectronic applications. 晶界与缺陷 钙钛矿 缺陷 光伏 光电子学 低维材料 研究用于光伏、发光等光电领域的金属卤化物钙钛矿材料。"
+ ],
+ [
+  "/publication/tao-2019-absolute/",
+  "Absolute energy level positions in tin-and lead-based halide perovskites",
+  "",
+  "",
+  "S Tao, I Schmidt, G Brocks, J Jiang, I Tranca, K Meerholz, S Olthof https://doi.org/10.1038/s41467-019-10468-7 12/06/2019 2019 Metal-Halide Perovskites Perovskites Electronic Structure Energy-Level Alignment Examines structure-property relationships in metal-halide perovskite materials. 金属卤化物钙钛矿 钙钛矿 电子结构 能级对齐 探究金属卤化物钙钛矿材料的结构与性质之间的关系。"
+ ],
+ [
+  "/publication/liu-2019-gei-2/",
+  "GeI2 Additive for High Optoelectronic Quality CsPbI3 Quantum Dots and Their Application in Photovoltaic Devices",
+  "",
+  "Chemistry of Materials, 2019, 31(3), 798-807",
+  "Feng Liu, Chao Ding, Yaohong Zhang, Taichi Kamisaka, Qian Zhao, Joseph M Luther, Taro Toyoda, Shuzi Hayase, Takashi Minemoto, Kenji Yoshino, others https://doi.org/10.1021/acs.chemmater.8b03871 14/01/2019 2019 Grain Boundaries and Defects Perovskites Defects Electronic Structure Photovoltaics Optoelectronics Investigates metal-halide perovskite materials for photovoltaic, light-emitting, or related optoelectronic applications. 晶界与缺陷 钙钛矿 缺陷 电子结构 光伏 光电子学 研究用于光伏、发光等光电领域的金属卤化物钙钛矿材料。"
+ ],
+ [
+  "/publication/bartesaghi-2018-partially/",
+  "Partially replacing Pb2+ by Mn2+ in hybrid metal halide perovskites: Structural and electronic properties",
+  "",
+  "APL Materials, 2018, 6(12), 121106",
+  "Davide Bartesaghi, Aniruddha Ray, Junke Jiang, Ricardo KM Bouwer, Shuxia Tao, Tom J Savenije https://doi.org/10.1063/1.5060953 13/12/2018 2018 Metal-Halide Perovskites Perovskites Electronic Structure Examines structure-property relationships in metal-halide perovskite materials. 金属卤化物钙钛矿 钙钛矿 电子结构 探究金属卤化物钙钛矿材料的结构与性质之间的关系。"
+ ],
+ [
+  "/publication/jiang-2018-stabilizing/",
+  "Stabilizing lead-free all-inorganic tin halide Perovskites by ion exchange",
+  "",
+  "The Journal of Physical Chemistry C, 2018, 122(31), 17660-17667",
+  "Junke Jiang, Chidozie K Onwudinanti, Ross A Hatton, Peter A Bobbert, Shuxia Tao https://doi.org/10.1021/acs.jpcc.8b04013 17/07/2018 2018 Grain Boundaries and Defects Perovskites Defects Examines structure-property relationships in metal-halide perovskite materials. 晶界与缺陷 钙钛矿 缺陷 探究金属卤化物钙钛矿材料的结构与性质之间的关系。"
+ ],
+ [
+  "/publication/zhang-2018-tunable/",
+  "Tunable electronic properties of silicene/GaP heterobilayer: Effects of electric field or biaxial tensile strain",
+  "",
+  "Chemical Physics Letters, 2018, 700, 114-121",
+  "Peng Zhang, Xibin Yang, Wei Wu, Lifen Tian, Heping Cui, Kai Zheng, Junke Jiang, Xianping Chen, Huaiyu Ye https://doi.org/10.1016/j.cplett.2018.03.019 25/04/2018 2018 Interfaces and Heterostructures Interfaces Heterostructures Electronic Structure Low-Dimensional Materials Explores how interfaces or heterostructures affect electronic, optical, or energy-conversion behavior. 界面与异质结构 界面 异质结构 电子结构 低维材料 探索界面或异质结构对电子性质、光学性质或能量转换的影响。"
+ ],
+ [
+  "/publication/meng-2018-novel/",
+  "Novel GaN-based nanocomposites: Effective band structure and optical property tuning by tensile strain or external field",
+  "",
+  "Applied Surface Science, 2018, 427, 554-562",
+  "Ruishen Meng, Xiang Sun, Junke Jiang, Qiuhua Liang, Qun Yang, Xianping Chen https://doi.org/10.1016/j.apsusc.2017.08.043 19/08/2017 2018 Electronic Structure Electronic Structure Low-Dimensional Materials Analyzes electronic, optical, or band-structure properties using computational materials methods. 电子结构 电子结构 低维材料 利用计算材料学方法分析电子性质、光学性质或能带结构。"
+ ],
+ [
+  "/publication/zheng-2017-first/",
+  "First principle design of CdS/germanene heterostructures with tunable electronic and transport properties",
+  "",
+  "2017 18th International Conference on Thermal, Mechanical and Multi-Physics Simulation and Experiments in Microelectronics and Microsystems (EuroSimE), 1-6",
+  "Kai Zheng, Huaiyu Ye, Guoqi Zhang, Yingying Zhang, Lian Liu, Junke Jiang, Qun Yang, Chunjian Tan, Xianping Chen https://doi.org/10.1109/EuroSimE.2017.7926284 15/05/2017 2017 Interfaces and Heterostructures Interfaces Heterostructures Electronic Structure Low-Dimensional Materials Explores how interfaces or heterostructures affect electronic, optical, or energy-conversion behavior. 界面与异质结构 界面 异质结构 电子结构 低维材料 探索界面或异质结构对电子性质、光学性质或能量转换的影响。"
+ ],
+ [
+  "/publication/zhang-2017-electrical/",
+  "Electrical and optical properties of NO and H 2 S adsorption on Arsenic Phosphorus",
+  "",
+  "2017 18th International Conference on Thermal, Mechanical and Multi-Physics Simulation and Experiments in Microelectronics and Microsystems (EuroSimE), 1-6",
+  "Yingying Zhang, Kai Zheng, Xianping Chen, Guoqi Zhang, Chunjian Tan, Qun Yang, Junke Jiang, Huaiyu Ye, others https://doi.org/10.1109/EuroSimE.2017.7926283 15/05/2017 2017 Electronic Structure Electronic Structure Uses atomistic modelling to examine adsorption or sensing behavior in low-dimensional materials. 电子结构 电子结构 通过原子尺度建模研究低维材料的吸附或传感行为。"
+ ],
+ [
+  "/publication/sun-2017-adsorption/",
+  "Adsorption of gas molecules on graphene-like InN monolayer: A first-principle study",
+  "",
+  "Applied Surface Science, 2017, 404, 291-299",
+  "Xiang Sun, Qun Yang, Ruishen Meng, Chunjian Tan, Qiuhua Liang, Junke Jiang, Huaiyu Ye, Xianping Chen https://doi.org/10.1016/j.apsusc.2017.01.264 09/02/2017 2017 Low-Dimensional Materials Low-Dimensional Materials Uses atomistic modelling to examine adsorption or sensing behavior in low-dimensional materials. 低维材料 低维材料 通过原子尺度建模研究低维材料的吸附或传感行为。"
+ ],
+ [
+  "/publication/yang-2017-first/",
+  "First-principles approach to design and evaluation of graphene as methane sensors",
+  "",
+  "Materials & Design, 2017, 119, 397-405",
+  "Daoguo Yang, Ning Yang, Jiaming Ni, Jing Xiao, Junke Jiang, Qiuhua Liang, Tianling Ren, Xianping Chen https://doi.org/10.1016/j.matdes.2017.01.087 03/02/2017 2017 Low-Dimensional Materials Low-Dimensional Materials Uses atomistic modelling to examine adsorption or sensing behavior in low-dimensional materials. 低维材料 低维材料 通过原子尺度建模研究低维材料的吸附或传感行为。"
+ ],
+ [
+  "/publication/jiang-2017-exploration/",
+  "Exploration of new ferromagnetic, semiconducting and biocompatible Nb 3 X 8 (X= Cl, Br or I) monolayers with considerable visible and infrared light absorption",
+  "",
+  "Nanoscale, 2017, 9(9), 2992-3001",
+  "Junke Jiang, Qiuhua Liang, Ruishen Meng, Qun Yang, Chunjian Tan, Xiang Sun, Xianping Chen https://doi.org/10.1039/C6NR07231C 26/12/2016 2017 Low-Dimensional Materials Low-Dimensional Materials  低维材料 低维材料"
+ ],
+ [
+  "/publication/yang-2017-intriguing/",
+  "The intriguing electronic and optical properties modulation of hydrogen and fluorine codecorated silicene layers",
+  "",
+  "Applied surface science, 2017, 398, 73-80",
+  "Qun Yang, Chunjian Tan, Ruishen Meng, Junke Jiang, Qiuhua Liang, Xiang Sun, Daoguo Yang, Xianping Chen https://doi.org/10.1016/j.apsusc.2016.11.226 11/12/2016 2017 Electronic Structure Electronic Structure Low-Dimensional Materials Analyzes electronic, optical, or band-structure properties using computational materials methods. 电子结构 电子结构 低维材料 利用计算材料学方法分析电子性质、光学性质或能带结构。"
+ ],
+ [
+  "/publication/meng-2016-first/",
+  "First principles investigation of small molecules adsorption on antimonene",
+  "",
+  "IEEE Electron Device Letters, 2017, 38(1), 134-137",
+  "Rui-Shen Meng, Miao Cai, Jun-Ke Jiang, Qiu-Hua Liang, Xiang Sun, Qun Yang, Chun-Jian Tan, Xian-Ping Chen https://doi.org/10.1109/LED.2016.2633569 01/12/2016 2017 Low-Dimensional Materials Low-Dimensional Materials Uses atomistic modelling to examine adsorption or sensing behavior in low-dimensional materials. 低维材料 低维材料 通过原子尺度建模研究低维材料的吸附或传感行为。"
+ ],
+ [
+  "/publication/yang-2016-aln/",
+  "AlN/BP heterostructure photocatalyst for water splitting",
+  "",
+  "IEEE Electron Device Letters, 2016, 38(1), 145-148",
+  "Qun Yang, Chun-Jian Tan, Rui-Shen Meng, Jun-Ke Jiang, Qiu-Hua Liang, Xiang Sun, Dao-Guo Yang, Xian-Ping Chen https://doi.org/10.1109/LED.2016.2633487 01/12/2016 2016 Interfaces and Heterostructures Interfaces Heterostructures Oxides Catalysis Explores how interfaces or heterostructures affect electronic, optical, or energy-conversion behavior. 界面与异质结构 界面 异质结构 氧化物 催化 探索界面或异质结构对电子性质、光学性质或能量转换的影响。"
+ ],
+ [
+  "/publication/meng-2016-design/",
+  "Design of graphene-like gallium nitride and WS 2/WSe 2 nanocomposites for photocatalyst applications",
+  "",
+  "Science China Materials, 2016, 59, 1027-1036",
+  "Ruishen Meng, Junke Jiang, Qiuhua Liang, Qun Yang, Chunjian Tan, Xiang Sun, Xianping Chen https://doi.org/10.1007/s40843-016-5122-3 09/11/2016 2016 Oxides and Catalysis Oxides Catalysis Low-Dimensional Materials Computationally studies catalyst or photocatalyst design for energy-related reactions. 氧化物与催化 氧化物 催化 低维材料 通过计算研究能源相关反应的催化剂或光催化剂设计。"
+ ],
+ [
+  "/publication/jiang-2016-graphane/",
+  "Graphane/fully hydrogenated h-BN bilayer: Marvellous dihydrogen bonding and effective band structure engineering",
+  "",
+  "2016 17th International Conference on Electronic Packaging Technology (ICEPT), 730-735",
+  "Junke Jiang, Qiuhua Liang, Xiang Sun, Xianping Chen https://doi.org/10.1109/ICEPT.2016.7583235 06/10/2016 2016 Interfaces and Heterostructures Interfaces Heterostructures Electronic Structure Low-Dimensional Materials Explores how interfaces or heterostructures affect electronic, optical, or energy-conversion behavior. 界面与异质结构 界面 异质结构 电子结构 低维材料 探索界面或异质结构对电子性质、光学性质或能量转换的影响。"
+ ],
+ [
+  "/publication/sun-2016-first/",
+  "First-principles study of gas adsorption on indium nitride monolayer as gas sensor applications",
+  "",
+  "2016 17th International Conference on Electronic Packaging Technology (ICEPT), 767-770",
+  "Xiang Sun, Yiping Huang, Junke Jiang, Qiuhua Liang, Ruishen Meng, Chunjian Tan, Qun Yang, Xanping Chen https://doi.org/10.1109/ICEPT.2016.7583243 06/10/2016 2016 Electronic Structure Electronic Structure Low-Dimensional Materials Uses atomistic modelling to examine adsorption or sensing behavior in low-dimensional materials. 电子结构 电子结构 低维材料 通过原子尺度建模研究低维材料的吸附或传感行为。"
+ ],
+ [
+  "/publication/liang-2016-electronic/",
+  "Electronic properties and work functions of silicane/fully hydrogenated h-BN and silicane/graphane nanosheets",
+  "",
+  "2016 17th International Conference on Electronic Packaging Technology (ICEPT), 636-641",
+  "Qiuhua Liang, Junke Jiang, Xiang Sun, Xianping Chen https://doi.org/10.1109/ICEPT.2016.7583214 06/10/2016 2016 Electronic Structure Electronic Structure Energy-Level Alignment Low-Dimensional Materials Analyzes electronic, optical, or band-structure properties using computational materials methods. 电子结构 电子结构 能级对齐 低维材料 利用计算材料学方法分析电子性质、光学性质或能带结构。"
+ ],
+ [
+  "/publication/chen-2016-sige/",
+  "SiGe/h-BN heterostructure with inspired electronic and optical properties: a first-principles study",
+  "",
+  "Journal of Materials Chemistry C, 2016, 4(42), 10082-10089",
+  "Xianping Chen, Xiang Sun, DG Yang, Ruishen Meng, Chunjian Tan, Qun Yang, Qiuhua Liang, Junke Jiang https://doi.org/10.1039/C6TC03838G 04/10/2016 2016 Interfaces and Heterostructures Interfaces Heterostructures Electronic Structure Explores how interfaces or heterostructures affect electronic, optical, or energy-conversion behavior. 界面与异质结构 界面 异质结构 电子结构 探索界面或异质结构对电子性质、光学性质或能量转换的影响。"
+ ],
+ [
+  "/publication/jiang-2016-influence/",
+  "The Influence of Tensile Stress on Polyaniline as Strain Sensor",
+  "",
+  "IEEE Electron Device Letters, 2016, 37(12), 1636-1638",
+  "Jun-Ke Jiang, Qiu-Hua Liang, Rui-Shen Meng, Qun Yang, Xiang Sun, Dao-Guo Yang, Guo-Qi Zhang, Xian-Ping Chen https://doi.org/10.1109/LED.2016.2614702 30/09/2016 2016 Low-Dimensional Materials Computational Materials Uses atomistic modelling to examine adsorption or sensing behavior in low-dimensional materials. 低维材料 计算材料学 通过原子尺度建模研究低维材料的吸附或传感行为。"
+ ],
+ [
+  "/publication/chen-2016-electrical/",
+  "Electrical and optical properties of germanene on single-layer BeO substrate",
+  "",
+  "The Journal of Physical Chemistry C, 2016, 120(36), 20350-20356",
+  "Xianping Chen, Xiang Sun, Junke Jiang, Qiuhua Liang, Qun Yang, Ruishen Meng https://doi.org/10.1021/acs.jpcc.6b06161 02/09/2016 2016 Interfaces and Heterostructures Interfaces Heterostructures Electronic Structure Low-Dimensional Materials Explores how interfaces or heterostructures affect electronic, optical, or energy-conversion behavior. 界面与异质结构 界面 异质结构 电子结构 低维材料 探索界面或异质结构对电子性质、光学性质或能量转换的影响。"
+ ],
+ [
+  "/publication/jiang-2016-tuning/",
+  "Tuning the electronic and optical properties of graphane/silicane and fhBN/silicane nanosheets via interfacial dihydrogen bonding and electrical field control",
+  "",
+  "Journal of Materials Chemistry C, 2016, 4(38), 8962-8972",
+  "Junke Jiang, Qiuhua Liang, Shengli Zhang, Ruishen Meng, Chunjian Tan, Qun Yang, Xiang Sun, Huaiyu Ye, Xianping Chen https://doi.org/10.1039/C6TC02343F 25/08/2016 2016 Electronic Structure Electronic Structure Low-Dimensional Materials Analyzes electronic, optical, or band-structure properties using computational materials methods. 电子结构 电子结构 低维材料 利用计算材料学方法分析电子性质、光学性质或能带结构。"
+ ],
+ [
+  "/publication/tan-2016-alas/",
+  "An AlAs/germanene heterostructure with tunable electronic and optical properties via external electric field and strain",
+  "",
+  "Journal of Materials Chemistry C, 2016",
+  "Chunjian Tan, Qun Yang, Ruishen Meng, Qiuhua Liang, Junke Jiang, Xiang Sun, Huaiyu Ye, Xianping Chen https://doi.org/10.1039/C6TC02951E 02/08/2016 2016 Interfaces and Heterostructures Interfaces Heterostructures Electronic Structure Low-Dimensional Materials Explores how interfaces or heterostructures affect electronic, optical, or energy-conversion behavior. 界面与异质结构 界面 异质结构 电子结构 低维材料 探索界面或异质结构对电子性质、光学性质或能量转换的影响。"
+ ],
+ [
+  "/publication/chen-2016-tunable/",
+  "Tunable electronic structure and enhanced optical properties in quasi-metallic hydrogenated/fluorinated SiC heterobilayer",
+  "",
+  "Journal of Materials Chemistry C, 2016, 4(31), 7406-7414",
+  "Xianping Chen, Junke Jiang, Qiuhua Liang, Ruishen Meng, Chunjian Tan, Qun Yang, Shengli Zhang, Haibo Zeng https://doi.org/10.1039/C6TC01988A 12/07/2016 2016 Interfaces and Heterostructures Interfaces Heterostructures Electronic Structure Explores how interfaces or heterostructures affect electronic, optical, or energy-conversion behavior. 界面与异质结构 界面 异质结构 电子结构 探索界面或异质结构对电子性质、光学性质或能量转换的影响。"
+ ],
+ [
+  "/publication/chen-2016-electronic/",
+  "The electronic and optical properties of silicene/g-ZnS heterobilayers: a theoretical study",
+  "",
+  "Journal of Materials Chemistry C, 2016, 4(29), 7004-7012",
+  "Xianping Chen, Junke Jiang, Qiuhua Liang, Ruishen Meng, Chunjian Tan, Qun Yang, Xiang Sun https://doi.org/10.1039/C6TC01468B 28/06/2016 2016 Interfaces and Heterostructures Interfaces Heterostructures Electronic Structure Low-Dimensional Materials Explores how interfaces or heterostructures affect electronic, optical, or energy-conversion behavior. 界面与异质结构 界面 异质结构 电子结构 低维材料 探索界面或异质结构对电子性质、光学性质或能量转换的影响。"
+ ],
+ [
+  "/publication/chen-2016-ab/",
+  "Ab initio study of the adsorption of small molecules on stanene",
+  "",
+  "The Journal of Physical Chemistry C, 2016, 120(26), 13987-13994",
+  "Xianping Chen, Chunjian Tan, Qun Yang, Ruishen Meng, Qiuhua Liang, Miao Cai, Shengli Zhang, Junke Jiang https://doi.org/10.1021/acs.jpcc.6b04481 24/06/2016 2016 Low-Dimensional Materials Low-Dimensional Materials Uses atomistic modelling to examine adsorption or sensing behavior in low-dimensional materials. 低维材料 低维材料 通过原子尺度建模研究低维材料的吸附或传感行为。"
+ ],
+ [
+  "/publication/liang-2016-tuning/",
+  "Tuning the electronic properties and work functions of graphane/fully hydrogenated h-BN heterobilayers via heteronuclear dihydrogen bonding and electric field control",
+  "",
+  "Physical Chemistry Chemical Physics, 2016, 18(24), 16386-16395",
+  "Qiuhua Liang, Junke Jiang, Ruishen Meng, Huaiyu Ye, Chunjian Tan, Qun Yang, Xiang Sun, Daoguo Yang, Xianping Chen https://doi.org/10.1039/C6CP01541G 24/05/2016 2016 Interfaces and Heterostructures Interfaces Heterostructures Electronic Structure Energy-Level Alignment Low-Dimensional Materials Explores how interfaces or heterostructures affect electronic, optical, or energy-conversion behavior. 界面与异质结构 界面 异质结构 电子结构 能级对齐 低维材料 探索界面或异质结构对电子性质、光学性质或能量转换的影响。"
+ ],
+ [
+  "/publication/chen-2016-effect/",
+  "Effect of multilayer structure, stacking order and external electric field on the electrical properties of few-layer boron-phosphide",
+  "",
+  "Physical Chemistry Chemical Physics, 2016, 18(24), 16229-16236",
+  "Xianping Chen, Chunjian Tan, Qun Yang, Ruishen Meng, Qiuhua Liang, Junke Jiang, Xiang Sun, DQ Yang, Tianling Ren https://doi.org/10.1039/C6CP01083K 18/05/2016 2016 Low-Dimensional Materials Computational Materials Development of nanoelectronics requires two-dimensional (2D) systems with both direct-bandgap and tunable electronic properties as they act in response to the external electric field ( E -field). 低维材料 计算材料学 纳米电子学的发展需要兼具直接带隙和外电场可调电子性质的二维体系。"
+ ],
+ [
+  "/publication/liang-2016-sorption/",
+  "Sorption and diffusion of water vapor and carbon dioxide in sulfonated polyaniline as chemical sensing materials",
+  "",
+  "Sensors, 2016, 16(5), 606",
+  "Qiuhua Liang, Junke Jiang, Huaiyu Ye, Ning Yang, Miao Cai, Jing Xiao, Xianping Chen https://doi.org/10.3390/s16050606 27/04/2016 2016 Molecular Dynamics Molecular Dynamics Oxides Catalysis Computationally studies catalyst or photocatalyst design for energy-related reactions. 分子动力学 分子动力学 氧化物 催化 通过计算研究能源相关反应的催化剂或光催化剂设计。"
+ ],
+ [
+  "/publication/yang-2016-first/",
+  "First-principles study of sulfur dioxide sensor based on phosphorenes",
+  "",
+  "IEEE Electron Device Letters, 2016, 37(5), 660-662",
+  "Qun Yang, Rui-Shen Meng, Jun-Ke Jiang, Qiu-Hua Liang, Chun-Jian Tan, Miao Cai, Xiang Sun, Dao-Guo Yang, Tian-Ling Ren, Xian-Ping Chen https://doi.org/10.1109/LED.2016.2543243 18/03/2016 2016 Oxides and Catalysis Oxides Catalysis Low-Dimensional Materials Computationally studies catalyst or photocatalyst design for energy-related reactions. 氧化物与催化 氧化物 催化 低维材料 通过计算研究能源相关反应的催化剂或光催化剂设计。"
+ ],
+ [
+  "/publication/chen-2016-functionalization/",
+  "Functionalization-induced changes in the structural and physical properties of amorphous polyaniline: a first-principles and molecular dynamics study",
+  "",
+  "Scientific reports, 2016, 6, 20621",
+  "XP Chen, QH Liang, JK Jiang, Cell KY Wong, Stanley YY Leung, HY Ye, DG Yang, TL Ren https://doi.org/10.1038/srep20621 09/02/2016 2016 Molecular Dynamics Molecular Dynamics Models structure-property relationships in polyaniline and related sensing materials. 分子动力学 分子动力学 模拟聚苯胺及相关传感材料的结构与性质之间的关系。"
+ ],
+ [
+  "/publication/chen-2015-first/",
+  "First-principles study of the effect of functional groups on polyaniline backbone",
+  "",
+  "Scientific reports, 2015, 5, 16907",
+  "XP Chen, JK Jiang, QH Liang, N Yang, HY Ye, M Cai, L Shen, DG Yang, TL Ren https://doi.org/10.1038/srep16907 20/11/2015 2015 Low-Dimensional Materials Computational Materials Models structure-property relationships in polyaniline and related sensing materials. 低维材料 计算材料学 模拟聚苯胺及相关传感材料的结构与性质之间的关系。"
+ ],
+ [
+  "/publication/liang-2015-molecular/",
+  "Molecular modeling design of polyaniline as carbon dioxide sensor",
+  "",
+  "2015 16th International Conference on Electronic Packaging Technology (ICEPT), 148-152",
+  "Qiuhua Liang, Junke Jiang, Xiang Sun, Miao Cai, Yiping Huang, Daoguo Yang, Xianping Chen, Tianling Ren https://doi.org/10.1109/ICEPT.2015.7236563 03/09/2015 2015 Oxides and Catalysis Electronic Structure Oxides Catalysis Computationally studies catalyst or photocatalyst design for energy-related reactions. 氧化物与催化 电子结构 氧化物 催化 通过计算研究能源相关反应的催化剂或光催化剂设计。"
+ ],
+ [
+  "/publication/ni-2015-gas/",
+  "Gas adsorption on graphene with different layers: A first-principles study",
+  "",
+  "2015 16th International Conference on Electronic Packaging Technology (ICEPT), 989-993",
+  "Jiaming Ni, Ning Yang, Qiuhua Liang, Junke Jiang, Ruishen Meng, Yiping Huang, Xianping Chen https://doi.org/10.1109/ICEPT.2015.7236745 03/09/2015 2015 Electronic Structure Electronic Structure Low-Dimensional Materials Uses atomistic modelling to examine adsorption or sensing behavior in low-dimensional materials. 电子结构 电子结构 低维材料 通过原子尺度建模研究低维材料的吸附或传感行为。"
+ ],
+ [
+  "/publication/jiang-2015-ab/",
+  "Ab initio studies of the differences in the chemical reactivity and electronic properties of polyaniline and its derivatives",
+  "",
+  "2015 16th International Conference on Electronic Packaging Technology (ICEPT), 964-968",
+  "Junke Jiang, Qiuhua Liang, Chunjian Tan, Miao Cai, Yiping Huang, Daoguo Yang, Xianping Chen, Tianling Ren https://doi.org/10.1109/ICEPT.2015.7236739 03/09/2015 2015 Electronic Structure Electronic Structure Models structure-property relationships in polyaniline and related sensing materials. 电子结构 电子结构 模拟聚苯胺及相关传感材料的结构与性质之间的关系。"
+ ],
+ [
+  "/publication/chen-2015-ab/",
+  "Ab InitioStudy of Temperature, Humidity, and Covalent Functionalization-Induced Bandgap Change of Single-Walled Carbon Nanotubes",
+  "",
+  "IEEE Electron Device Letters, 2015, 36(6), 606-608",
+  "Xian-Ping Chen, Ning Yang, Jun-Ke Jiang, Qiu-Hua Liang, Dao-Guo Yang, Guo-Qi Zhang, Tian-Ling Ren https://doi.org/10.1109/LED.2015.2425046 21/04/2015 2015 Photovoltaics and Optoelectronics Electronic Structure Photovoltaics Optoelectronics Analyzes electronic, optical, or band-structure properties using computational materials methods. 光伏与光电子学 电子结构 光伏 光电子学 利用计算材料学方法分析电子性质、光学性质或能带结构。"
+ ],
+ [
+  "/publication/chen-2015-molecular/",
+  "Molecular Modeling of pH-Dependent Properties of Emeraldine Base Polyaniline for pH-Based Chemical Sensors",
+  "",
+  "Molecular Modeling and Multiscaling Issues for Electronic Material Applications: Volume 2, 2015, 1-18",
+  "Xianping Chen, Cell KY Wong, Tianling Ren, Daoguo Yang, Junke Jiang, Qiuhua Liang, Guoqi Zhang https://doi.org/10.1007/978-3-319-12862-7_1 07/11/2014 2015 Electronic Structure Electronic Structure Uses atomistic modelling to examine adsorption or sensing behavior in low-dimensional materials. 电子结构 电子结构 通过原子尺度建模研究低维材料的吸附或传感行为。"
+ ]
+]

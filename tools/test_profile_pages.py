@@ -1,0 +1,182 @@
+"""Regression checks for the generated bilingual, static public profile."""
+
+import json
+import re
+import unittest
+from collections import Counter
+from html.parser import HTMLParser
+from urllib.parse import unquote, urljoin, urlsplit
+from xml.etree import ElementTree
+
+import profile_pages as profile
+import update_academic_site as site
+
+
+class Page(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.ids = Counter()
+        self.refs = []
+        self.alternates = {}
+        self.images = []
+        self.language = ""
+        self.switch = ""
+        self.canonical = ""
+        self.source = path.read_text(encoding="utf-8")
+        self.feed(self.source)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        if values.get("id"):
+            self.ids[values["id"]] += 1
+        if tag == "html":
+            self.language = values["lang"]
+        if tag == "link" and values.get("rel") == "canonical":
+            self.canonical = values["href"]
+        if tag == "link" and "hreflang" in values:
+            self.alternates[values["hreflang"]] = values["href"]
+        if tag == "a" and values.get("class") == "jp-language":
+            self.switch = values["href"]
+        if tag == "img":
+            self.images.append(values["src"])
+        for attr in ("href", "src"):
+            if values.get(attr):
+                self.refs.append(values[attr])
+
+
+class ProfileTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.pubs = site.publication_records(include_selected=True)
+        cls.news = site.news_records()
+        cls.urls = ["/", "/research/", "/projects/", "/news/", "/publication/", "/experience/", "/teaching/"]
+        cls.urls += [row["href"] for row in cls.pubs]
+        cls.urls += [f'/news/{row["slug"]}/' for row in cls.news]
+        cls.pages = {url: Page(site.ROOT / url.lstrip("/") / "index.html")
+                     for original in cls.urls for url in (original, "/zh" + original)}
+        cls.words = json.loads(site.read("tools/profile_zh.json"))
+
+    def test_pairs_and_canonical_addresses(self):
+        for url in self.urls:
+            with self.subTest(url=url):
+                en, zh = self.pages[url], self.pages["/zh" + url]
+                canonical = "/research/" if url == "/projects/" else url
+                self.assertEqual((en.language, zh.language), ("en-us", "zh-Hans"))
+                self.assertEqual((en.switch, zh.switch), ("/zh" + url, url))
+                self.assertEqual(en.canonical, site.SITE_URL + canonical)
+                self.assertEqual(zh.canonical, site.SITE_URL + "/zh" + canonical)
+                self.assertEqual(en.alternates, zh.alternates)
+                self.assertEqual(en.alternates["zh-Hans"], zh.canonical)
+                self.assertEqual(en.alternates["en-us"], en.canonical)
+                self.assertEqual(en.images, zh.images)
+                for page in (en, zh):
+                    self.assertEqual(page.source.count("<main"), 1)
+                    self.assertEqual(page.source.split("<main", 1)[1].split("</main>")[0].count("<h1"), 1)
+                    for href in page.refs:
+                        if "junkejiang.com%2F" in href:
+                            self.assertIn(page.canonical, unquote(href))
+                self.assertIn(profile.CHINESE_NAME, zh.source)
+                self.assertNotIn(profile.CHINESE_NAME, en.source)
+
+    def test_internal_links_assets_and_fragments(self):
+        symbols = {item.get("id") for item in ElementTree.parse(site.ROOT / "media/profile-icons.svg").iter()}
+        for url, page in self.pages.items():
+            with self.subTest(url=url):
+                self.assertFalse([key for key, n in page.ids.items() if n > 1])
+                self.assertEqual(page.ids["nav-menu"], 1)
+                self.assertEqual(page.ids["content"], 1)
+                for ref in page.refs:
+                    dest = urlsplit(urljoin(site.SITE_URL + url, ref))
+                    if dest.netloc != urlsplit(site.SITE_URL).netloc:
+                        continue
+                    target = unquote(dest.path)
+                    self.assertFalse(target.endswith((".bib", "publication.zip")), (url, ref))
+                    if target.endswith("/"):
+                        self.assertIn(target, self.pages, (url, ref))
+                        if dest.fragment:
+                            self.assertIn(unquote(dest.fragment), self.pages[target].ids, (url, ref))
+                        if ref != page.switch and not ref.startswith("https:"):
+                            self.assertEqual(url.startswith("/zh/"), target.startswith("/zh/"), (url, ref))
+                    else:
+                        self.assertTrue((site.ROOT / target.lstrip("/")).is_file(), (url, ref))
+                        if target == "/media/profile-icons.svg":
+                            self.assertIn(dest.fragment, symbols)
+
+    def test_chinese_content_and_citations(self):
+        for item in self.news:
+            self.assertIn(item["title"], self.words)
+            article = self.pages[f'/zh/news/{item["slug"]}/'].source
+            self.assertIn(self.words[item["title"]], article)
+        for record in self.pubs:
+            with self.subTest(slug=record["slug"]):
+                if record["summary"]:
+                    self.assertIn(record["summary"], self.words)
+                for tag in [record["topic"], *record["tags"]]:
+                    self.assertTrue(tag in self.words or tag == "DFTB", tag)
+                english = self.pages[record["href"]].source
+                chinese = self.pages["/zh" + record["href"]].source
+                if record["doi"]:
+                    self.assertIn(record["doi"], english)
+                    self.assertIn(record["doi"], chinese)
+                if record["abstract"]:
+                    paragraphs = r'publication-abstract-heading">[^<]*</h2>(.*?)</section>'
+                    self.assertEqual(re.search(paragraphs, english, re.S)[1],
+                                     re.search(paragraphs, chinese, re.S)[1])
+
+    def test_publication_filters_follow_archive_date_and_order(self):
+        for url in ("/publication/", "/zh/publication/"):
+            cards = re.findall(r'id="pub-([^"]+)" data-topic="[^"]+" data-year="(\d+)"', self.pages[url].source)
+            expected = [(p["slug"], str(site.publication_sort_key(p)[0])) for p in self.pubs]
+            self.assertCountEqual(cards, expected)
+            self.assertEqual([x for x in cards if x[0] not in site.THESIS_SLUGS],
+                             [x for x in expected if x[0] not in site.THESIS_SLUGS])
+
+    def test_tag_filters_count_archive_cards_only(self):
+        expected = Counter(site.anchor_id(tag) for row in self.pubs if not site.is_thesis_record(row)
+                           for tag in set(row["tags"]))
+        for url in ("/publication/", "/zh/publication/"):
+            with self.subTest(url=url):
+                source = self.pages[url].source
+                chips = re.findall(r'<a class="jp-tag" data-tag="([^"]+)"[^>]*>[^<]*<span>(\d+)</span>', source)
+                self.assertCountEqual([(tag, int(count)) for tag, count in chips], expected.items())
+                archive = source.split('id="publication-archive"', 1)[1]
+                self.assertEqual(Counter(re.findall(r'<span class="jp-tag" data-tag="([^"]+)"', archive)), expected)
+
+    def test_profile_and_research_illustrations(self):
+        images = [item["image"] for item in site.RESEARCH_DIRECTIONS]
+        for prefix in ("", "/zh"):
+            hero = self.pages[prefix + "/"].source.split('class="jp-hero jp-profile"', 1)[1].split("</section>", 1)[0]
+            self.assertIn(site.CURRENT_TITLE, hero)
+            self.assertIn('href="#contact"', hero)
+            self.assertNotIn(site.CURRENT_EMAIL, hero)
+            for url in ("/", "/research/", "/projects/"):
+                with self.subTest(url=prefix + url):
+                    actual = self.pages[prefix + url].images
+                    self.assertEqual([src for src in actual if src.startswith("/media/research/")], images)
+
+    def test_search_and_sitemap(self):
+        search = json.loads(site.read("profile-search.json"))
+        indexed = [row[0] for row in search]
+        self.assertCountEqual(indexed, [url for url in self.urls if url != "/projects/"] + ["/#contact"])
+        matches = {row[0]: row[4] for row in search}
+        self.assertIn("晶界", matches["/research/"])
+        self.assertIn("Eindhoven", matches["/experience/"])
+        self.assertIn("晶界", matches["/experience/"])
+        self.assertIn("有限元", matches["/teaching/"])
+        self.assertFalse([row[0] for row in search if "@" in " ".join(row)])
+        root = ElementTree.parse(site.ROOT / "sitemap.xml")
+        urls = Counter(node.text for node in root.findall(".//{*}loc"))
+        for page in self.pages.values():
+            self.assertEqual(urls[page.canonical], 1, page.canonical)
+        self.assertEqual(sum(n for u, n in urls.items() if u.startswith(site.SITE_URL + "/zh/")), len(self.urls) - 1)
+
+    def test_article_layout_is_repeatable(self):
+        for i, paper in enumerate(self.pubs):
+            original = profile.page_body(self.pages[paper["href"]].source)
+            updated = profile.article_layout(original, self.pubs, i)
+            self.assertEqual(updated, profile.article_layout(updated, self.pubs, i))
+
+
+if __name__ == "__main__":
+    unittest.main()

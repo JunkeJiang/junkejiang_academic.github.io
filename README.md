@@ -2,10 +2,10 @@
 
 A personal academic website for Junke Jiang. The site is based on the [theme-academic-cv theme](https://github.com/HugoBlox/theme-academic-cv) and was published with Hugo Blox Builder.
 
-This repository currently contains the generated static site rather than the Hugo source tree. The main manually edited pages are:
+This repository contains the generated static site rather than the Hugo source tree. Its main pages are:
 
 - `index.html` — homepage, research vision, selected publications, and contact.
-- `research/index.html` — research themes and future group/lab directions.
+- `research/index.html` — four research directions and methods, mirrored at `projects/index.html`.
 - `news/index.html` and `news/*/index.html` — news archive and individual news pages.
 - `publication/index.html` — selected publications plus the existing generated publication archive.
 - `experience/index.html` — academic CV content adapted from the latest Chinese CV.
@@ -14,6 +14,22 @@ This repository currently contains the generated static site rather than the Hug
 - `tools/update_academic_site.py` — helper script used to apply the current static-page updates.
 
 If the Hugo source files are restored later, prefer editing the source content and regenerating the site instead of editing the generated HTML directly.
+
+## Bilingual Profile
+
+The original paths are English. Each profile, news and reviewed publication page has a Simplified Chinese counterpart under `/zh/`. The language link works without JavaScript. With JavaScript enabled, it also carries over the current fragment and publication filters.
+
+1. Edit the English source in `tools/update_academic_site.py`, `tools/news.json` or the reviewed publication sources below. Do not edit the generated Chinese HTML or `profile-search.json` by hand.
+2. Add translations to `tools/profile_zh.json` using exact English text nodes as keys, including punctuation. For linked news prose, translate the text before, inside and after the link separately. The generator derives the Chinese archive excerpt from those same translations. Preserve citation titles, authors, journal names and original abstracts.
+3. Regenerate and test from the repository root, then preview `/` and `/zh/` on the local server:
+
+```sh
+python3 tools/update_academic_site.py
+python3 -m unittest discover -s tools -p 'test_*.py'
+python3 -m http.server 8765 --bind 127.0.0.1
+```
+
+`tools/profile_pages.py` builds the common page layout, language links, Chinese mirrors, sitemap entries and local search index. `js/profile.js` adds search, publication filters and theme switching. The local Source Serif 4 font and Lucide icons are distributed with their licences in `dist/font/` and `media/`. The decorative homepage background is separate from the original figures in `media/research/`.
 
 ## News Updates
 

@@ -11,6 +11,11 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote, quote_plus, urlsplit
 
+if __package__:
+    from . import profile_pages
+else:
+    import profile_pages
+
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE_URL = "https://junkejiang.com"
@@ -24,8 +29,7 @@ PUBLICATION_REVIEW_CSV = ROOT / "tools" / "publication_date_review.csv"
 PUBLICATION_ASSETS_REVIEW_CSV = ROOT / "tools" / "publication_assets_review.csv"
 PUBLICATION_FALLBACK_THUMB = "/media/publications/fallback/publication-thumbnail.svg"
 SITE_ICON = "/media/icon_hu_645fa481986063ef.png"
-PROFILE_STYLESHEET = "/css/profile-polish.css?v=news-1"
-PUBLICATION_ARCHIVE_STYLESHEET = "/css/profile-polish.css?v=publication-mobile-3"
+PROFILE_STYLESHEET = "/css/profile-polish.css?v=profile-2"
 NEWS_DATA_JSON = ROOT / "tools" / "news.json"
 DFTB_GITHUB_RELEASES = "https://github.com/dftbparams/perov/releases"
 DFTB_ZENODO_RECORD = "https://zenodo.org/records/14778741"
@@ -88,17 +92,13 @@ def nav_html(path: str) -> str:
     items = []
     for label, href in NAV_ITEMS:
         klass = "nav-link active" if active_for(path, href) else "nav-link"
-        items.append(f'<li class=nav-item><a class="{klass}" href={href}>{label}</a></li>')
-    return (
-        '<ul id=nav-menu class="navbar-nav order-3 hidden lg:flex w-full pb-6 '
-        'lg:order-1 lg:w-auto lg:space-x-2 lg:pb-0 xl:space-x-8 justify-left">'
-        + "".join(items)
-        + "</ul>"
-    )
+        current = 'aria-current="page" ' if active_for(path, href) else ""
+        items.append(f'<li class=nav-item><a {current}class="{klass}" href={href}>{label}</a></li>')
+    return '<ul id=nav-menu>' + "".join(items) + "</ul>"
 
 
 def update_nav_and_shared_head(s: str, path: str) -> str:
-    stylesheet = PUBLICATION_ARCHIVE_STYLESHEET if path == "publication/index.html" else PROFILE_STYLESHEET
+    stylesheet = PROFILE_STYLESHEET
     s = re.sub(r"<ul id=nav-menu\b.*?</ul>", nav_html(path), s, count=1, flags=re.S)
     if "/css/profile-polish.css" not in s:
         s = s.replace("</head>", "<link rel=stylesheet href=/css/profile-polish.css></head>", 1)
@@ -177,14 +177,16 @@ def update_meta(s: str, title: str, description: str, url_path: str) -> str:
 
 
 def replace_body(s: str, body: str) -> str:
-    pattern = re.compile(r'<div class=(?:"page-body[^"]*"|page-body)>.*?(?=<div class=page-footer>)', re.S)
+    pattern = re.compile(r'<div class=(?:"page-body[^"]*"|page-body)[^>]*>.*?(?=<div class=page-footer>)', re.S)
     if not pattern.search(s):
         raise ValueError("Could not find page body")
     return pattern.sub(body, s, count=1)
 
 
-def publication_html(pub: dict[str, str]) -> str:
+def publication_html(pub: dict[str, object]) -> str:
     title = html.escape(pub["title"])
+    if pub.get("href"):
+        title = f'<a href="{html.escape(pub["href"])}">{title}</a>'
     authors = html.escape(pub["authors"])
     venue = html.escape(pub["venue"])
     note = html.escape(pub.get("note", ""))
@@ -192,11 +194,12 @@ def publication_html(pub: dict[str, str]) -> str:
     link = f'<a href="{doi}" target="_blank" rel="noopener">DOI</a>' if doi else ""
     note_html = f"<p>{note}</p>" if note else ""
     return (
-        '<div class="jp-publication">'
+        '<article class="jp-publication">'
+        f'{publication_thumbnail(pub)}<div>'
         f"<h3>{title}</h3>"
         f"<p>{authors}</p>"
         f"<p><em>{venue}</em>{(' · ' + link) if link else ''}</p>"
-        f"{note_html}</div>"
+        f"{note_html}</div></article>"
     )
 
 
@@ -275,8 +278,7 @@ SELECTED_PUBLICATIONS = [
 
 
 def selected_publications(limit: int | None = None) -> str:
-    pubs = SELECTED_PUBLICATIONS[:limit] if limit else SELECTED_PUBLICATIONS
-    return "".join(publication_html(pub) for pub in pubs)
+    return "".join(publication_html(record) for record in selected_publication_records()[:limit])
 
 
 TOPIC_ORDER = [
@@ -722,6 +724,7 @@ def selected_publication_records() -> list[dict[str, object]]:
                 "date_precision": metadata.get("date_precision", "year"),
                 "date_source": metadata.get("date_source", ""),
                 "abstract": metadata.get("abstract", ""),
+                "note": pub.get("note", ""),
                 "summary": pub.get("note") or conservative_summary(pub["title"], tags),
                 "tags": tags,
                 "topic": primary_topic(tags),
@@ -976,14 +979,11 @@ def archive_items() -> list[dict[str, object]]:
     excluded_slugs = {"conference-paper", "journal-article", "preprint", "jiangsupplementary", "wangsupporting"}
     metadata_by_slug = publication_metadata_by_slug()
     assets_by_slug = publication_assets_by_slug()
-    allowed_slugs = allowed_publication_slugs()
-    for bib_path in sorted((ROOT / "publication").glob("*/" + "cite" + ".bib")):
-        slug = bib_path.parent.name
+    # Only open citations for reviewed records, even if a stale folder remains on disk.
+    for slug, metadata in sorted(metadata_by_slug.items()):
         if slug in excluded_slugs:
             continue
-        if allowed_slugs and slug not in allowed_slugs:
-            continue
-        metadata = metadata_by_slug.get(slug, {})
+        bib_path = ROOT / "publication" / slug / "cite.bib"
         text = bib_path.read_text(encoding="utf-8", errors="ignore")
         title = metadata.get("title") or bib_field(text, "title")
         year = metadata.get("displayed_publication_year") or bib_field(text, "year")
@@ -1083,11 +1083,11 @@ def publication_links_html(pub: dict[str, object]) -> str:
 
 def publication_tags_html(tags: list[str]) -> str:
     return '<div class="jp-tag-row jp-pub-tags">' + "".join(
-        f'<span class="jp-tag">{html.escape(tag)}</span>' for tag in tags
+        f'<span class="jp-tag" data-tag="{anchor_id(tag)}">{html.escape(tag)}</span>' for tag in tags
     ) + "</div>"
 
 
-def publication_card(pub: dict[str, object], featured: bool = False) -> str:
+def publication_card(pub: dict[str, object], featured: bool = False, *, related: bool = False) -> str:
     tags = list(pub.get("tags", []))
     title = html.escape(str(pub["title"]))
     title_url = str(pub.get("href") or pub.get("doi") or "#")
@@ -1104,8 +1104,11 @@ def publication_card(pub: dict[str, object], featured: bool = False) -> str:
     selected_badge = '<span class="jp-pub-badge">Selected</span>' if featured else ""
     type_badge = '<span class="jp-pub-badge jp-pub-badge--thesis">Thesis</span>' if is_thesis_record(pub) else ""
     display_date = publication_date_display(pub) or "Year TBC"
+    slug = html.escape(str(pub.get("slug") or anchor_id(str(pub["title"]))))
+    prefix = "selected-" if featured else "related-" if related else ""
     return (
-        f'<article class="jp-pub-card{" jp-pub-card--featured" if featured else ""}" id="pub-{html.escape(str(pub.get("slug") or anchor_id(str(pub["title"]))))}">'
+        f'<article class="jp-pub-card{" jp-pub-card--featured" if featured else ""}" id="{prefix}pub-{slug}" '
+        f'data-topic="{anchor_id(str(pub.get("topic", "")))}" data-year="{publication_sort_key(pub)[0]}">'
         f'{publication_thumbnail(pub)}'
         '<div class="jp-pub-content">'
         f'<div class="jp-pub-meta"><span>{html.escape(display_date)}</span>{selected_badge}{type_badge}</div>'
@@ -1175,7 +1178,7 @@ def publications_sidebar(records: list[dict[str, object]], has_theses: bool = Fa
         for label, links in groups
     )
     mobile_groups = "".join(
-        f'<details><summary>{label}</summary><div>{links}</div></details>'
+        f'<details name="pub-nav"><summary>{label}</summary><div>{links}</div></details>'
         for label, links in (("Page Sections", section_links), *groups)
     )
     return (
@@ -1213,7 +1216,7 @@ def tag_cloud_html(records: list[dict[str, object]]) -> str:
     for tag, count in tag_counts(records).items():
         topic = TAG_TO_TOPIC.get(tag)
         href = f"#topic-{anchor_id(topic)}" if topic else "#publication-archive"
-        chips.append(f'<a class="jp-tag" href="{href}">{html.escape(tag)} <span>{count}</span></a>')
+        chips.append(f'<a class="jp-tag" data-tag="{anchor_id(tag)}" href="{href}">{html.escape(tag)} <span>{count}</span></a>')
     return '<div class="jp-tag-cloud">' + "".join(chips) + "</div>"
 
 
@@ -1292,7 +1295,8 @@ def abstract_block(pub: dict[str, object]) -> str:
     paragraphs = [part.strip() for part in re.split(r"\n\s*\n", abstract) if part.strip()]
     if not paragraphs:
         paragraphs = [re.sub(r"\s+", " ", abstract)]
-    rendered = "".join(f"<p>{html.escape(paragraph)}</p>" for paragraph in paragraphs)
+    original = ' lang="en" translate="no"' if heading == "Abstract" else ""
+    rendered = "".join(f"<p{original}>{html.escape(paragraph)}</p>" for paragraph in paragraphs)
     return (
         '<section class="jp-publication-abstract" aria-labelledby="publication-abstract-heading">'
         f'<h2 id="publication-abstract-heading">{heading}</h2>'
@@ -1418,7 +1422,7 @@ def social_links_html() -> str:
         (
             "ORCID",
             "https://orcid.org/0000-0003-2962-766X",
-            '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"></circle><text x="12" y="15" text-anchor="middle" font-size="8" fill="white" font-family="Arial, sans-serif">iD</text></svg>',
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"></circle><g fill="var(--paper)"><circle cx="7.5" cy="7" r="1.15"></circle><path d="M6.6 9h1.8v9H6.6zm4-3h3a6 6 0 0 1 0 12h-3zm1.8 1.8v8.4h1.2a4.2 4.2 0 1 0 0-8.4z" fill-rule="evenodd"></path></g></svg>',
         ),
         (
             "Google Scholar",
@@ -1436,8 +1440,8 @@ def social_links_html() -> str:
             '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 3H3.55A1.55 1.55 0 0 0 2 4.55v14.9A1.55 1.55 0 0 0 3.55 21h16.9A1.55 1.55 0 0 0 22 19.45V4.55A1.55 1.55 0 0 0 20.45 3ZM8.15 18.2H5.5V9.75h2.65v8.45ZM6.82 8.58a1.54 1.54 0 1 1 0-3.08 1.54 1.54 0 0 1 0 3.08Zm11.88 9.62h-2.65v-4.11c0-.98-.02-2.24-1.37-2.24-1.37 0-1.58 1.07-1.58 2.17v4.18h-2.64V9.75h2.53v1.15h.04c.35-.66 1.21-1.36 2.5-1.36 2.67 0 3.17 1.76 3.17 4.05v4.61Z"></path></svg>',
         ),
     ]
-    return '<div class="jp-social-links" aria-label="Academic profiles">' + "".join(
-        f'<a class="jp-social-link" href="{url}" target="_blank" rel="noopener" aria-label="{label} profile">{icon}<span>{label}</span></a>'
+    return '<div class="jp-social-links" role="group" aria-label="Academic profiles">' + "".join(
+        f'<a class="jp-social-link" href="{url}" target="_blank" rel="noopener" title="{label} profile">{icon}<span>{label}</span></a>'
         for label, url, icon in links
     ) + "</div>"
 
@@ -1474,14 +1478,19 @@ RESEARCH_DIRECTIONS = [
 ]
 
 
-def research_direction_cards() -> str:
+def research_direction_cards(*, overview: bool = False) -> str:
     cards = []
+    heading = "h3" if overview else "h2"
     for direction in RESEARCH_DIRECTIONS:
         tag_html = "".join(f'<span class="jp-tag">{html.escape(tag)}</span>' for tag in direction["tags"])
+        key = anchor_id(direction["title"])
+        title = html.escape(direction["title"])
+        if overview:
+            title = f'<a href="/research/#{key}">{title}</a>'
         cards.append(
-            '<article class="jp-card jp-research-card">'
-            f'<img src="{html.escape(direction["image"])}" alt="{html.escape(direction["alt"])}">'
-            f'<h3>{html.escape(direction["title"])}</h3>'
+            f'<article class="jp-card jp-research-card" id="{key}">'
+            f'<img src="{html.escape(direction["image"])}" alt="{html.escape(direction["alt"])}" width="1000" height="500" loading="lazy" decoding="async">'
+            f'<{heading}>{title}</{heading}>'
             f'<p>{html.escape(direction["description"])}</p>'
             f'<div class="jp-tag-row">{tag_html}</div>'
             "</article>"
@@ -1557,7 +1566,7 @@ def news_body() -> str:
         summary = html.escape(news_plain_text(record["body_html"]))
         items.append(
             '<article class="jp-news-row">'
-            f'<a class="jp-news-row-link" href="/news/{slug}/" aria-labelledby="news-title-{slug}">'
+            f'<a class="jp-news-row-link" href="/news/{slug}/">'
             f'<div class="jp-news-date">{news_date_html(record)}</div>'
             f'<div class="jp-news-row-content"><h2 id="news-title-{slug}">{title}</h2>'
             f'<p>{summary}</p><span class="jp-news-read">Read news <span aria-hidden="true">&rarr;</span></span>'
@@ -1653,68 +1662,68 @@ def sync_news_sitemap_entries() -> None:
 
 
 def home_body() -> str:
-    return f'''<div class="page-body jp-page">
-<section class="jp-hero">
+    return f'''<div class="page-body jp-page jp-home">
+<main>
+<section class="jp-hero jp-profile">
   <div class="jp-container jp-hero-grid">
-    <div>
-      <p class="jp-kicker">Computational materials science · Hybrid semiconductors</p>
+    <div class="jp-intro">
+      <p class="jp-kicker">Computational materials science<span class="jp-divider"> · </span><span>Hybrid semiconductors</span></p>
       <h1 class="jp-title">Junke Jiang</h1>
+      <div class="jp-affiliation">
+        <p><strong>{CURRENT_TITLE}</strong><span class="jp-divider"> · </span><span>University of York, United Kingdom</span></p>
+        <a href="https://www.york.ac.uk/physics-engineering-technology/" target="_blank" rel="noopener">School of Physics, Engineering and Technology</a>
+      </div>
       <p class="jp-subtitle">I develop quantum-mechanical and data-driven simulations to understand defects, phase stability, crystallization, and optoelectronic response in hybrid semiconductors and metal-halide perovskites.</p>
-      <div class="jp-actions">
-        <a class="jp-button" href="/research/">Research</a>
-        <a class="jp-button jp-button--ghost" href="/publication/">Publications</a>
-        <a class="jp-button jp-button--ghost" href="/experience/">CV</a>
-        <a class="jp-button jp-button--ghost" href="#contact">Contact</a>
-      </div>
-      {social_links_html()}
-    </div>
-    <aside class="jp-profile-card">
-      <img src="/author/junke-jiang/avatar_hu_fcf3637ab42ba40b.jpg" alt="Junke Jiang">
-      <h2>{CURRENT_TITLE}</h2>
-      <p><a href="https://www.york.ac.uk/physics-engineering-technology/" target="_blank" rel="noopener">School of Physics, Engineering and Technology</a><br>University of York, United Kingdom</p>
-      {social_links_html()}
-      <ul class="jp-meta-list">
-        <li>Current project: grain-boundary defect dynamics and machine-learning force-field development for hybrid semiconductors.</li>
-        <li>Methods: DFT, DFTB, ab initio molecular dynamics, molecular dynamics, Python, Bash.</li>
-      </ul>
-    </aside>
-  </div>
-</section>
-<section class="jp-section">
-  <div class="jp-container jp-grid jp-grid--two">
-    <div>
-      <h2 class="jp-heading">Research Vision</h2>
-      <p class="jp-lead">My research connects atomic-scale mechanisms to materials and device performance. I use first-principles theory, semiempirical electronic-structure methods, molecular dynamics, and emerging machine-learning potentials to model hybrid semiconductor materials across length and time scales that are difficult to access experimentally.</p>
-    </div>
-    <div class="jp-card">
-      <h3>Current Direction</h3>
-      <p>At York, I am focusing on defect dynamics at grain boundaries in hybrid semiconductors and on developing machine-learning force fields that can extend accurate simulations to larger, more realistic structures.</p>
-      <div class="jp-tag-row">
-        <span class="jp-tag">Hybrid semiconductors</span><span class="jp-tag">Defect dynamics</span><span class="jp-tag">ML force fields</span>
+      <div class="jp-intro-links">
+        {social_links_html()}
+        <div class="jp-profile-links">
+          <a class="jp-more" href="/experience/">{profile_pages.icon("file-text")}CV</a>
+          <span class="jp-contact-link">{profile_pages.icon("mail")}<a href="#contact">Contact</a></span>
+        </div>
       </div>
     </div>
+    <img class="jp-portrait" src="/author/junke-jiang/avatar.jpg" alt="Junke Jiang" width="684" height="685" fetchpriority="high">
   </div>
 </section>
-<section class="jp-section jp-section--soft">
+<section class="jp-section" id="directions">
   <div class="jp-container">
-    <h2 class="jp-heading">Research Directions</h2>
+    <div class="jp-heading-row">
+      <h2 class="jp-heading">Research Directions</h2>
+      <a class="jp-more" href="/research/">Explore research {profile_pages.icon("arrow-right")}</a>
+    </div>
     <p class="jp-lead">My work combines electronic-structure theory, atomistic dynamics, and data-driven simulation to understand hybrid semiconductors and metal-halide perovskites across structure, stability, and optoelectronic response.</p>
-    <div class="jp-grid jp-grid--two">
-      {research_direction_cards()}
+    <div class="jp-grid jp-overview-grid">
+      {research_direction_cards(overview=True)}
     </div>
-    <div class="jp-link-list">
-      <a class="jp-button" href="/research/">Explore research</a>
-    </div>
+    <details class="jp-vision">
+      <summary>Research Vision</summary>
+      <div class="jp-grid jp-grid--two">
+        <div>
+          <p>My research connects atomic-scale mechanisms to materials and device performance. I use first-principles theory, semiempirical electronic-structure methods, molecular dynamics, and emerging machine-learning potentials to model hybrid semiconductor materials across length and time scales that are difficult to access experimentally.</p>
+          <p>Methods: DFT, DFTB, ab initio molecular dynamics, molecular dynamics, Python, Bash.</p>
+        </div>
+        <div>
+          <h3>Current Direction</h3>
+          <p>At York, I am focusing on defect dynamics at grain boundaries in hybrid semiconductors and on developing machine-learning force fields that can extend accurate simulations to larger, more realistic structures.</p>
+          <p>Current project: grain-boundary defect dynamics and machine-learning force-field development for hybrid semiconductors.</p>
+          <div class="jp-tag-row">
+            <span class="jp-tag">Hybrid semiconductors</span><span class="jp-tag">Defect dynamics</span><span class="jp-tag">ML force fields</span>
+          </div>
+        </div>
+      </div>
+    </details>
   </div>
 </section>
-<section class="jp-section" id="papers">
+<section class="jp-section jp-section--soft" id="papers">
   <div class="jp-container">
-    <h2 class="jp-heading">Selected Publications</h2>
+    <div class="jp-heading-row">
+      <h2 class="jp-heading">Selected Publications</h2>
+      <a class="jp-more" href="/publication/">All publications {profile_pages.icon("arrow-right")}</a>
+    </div>
     <p class="jp-lead">Representative publications are shown below. For the complete and most current publication record, please see the publications page and Google Scholar.</p>
     {selected_publications(5)}
     <div class="jp-link-list">
-      <a class="jp-button" href="/publication/">All publications</a>
-      <a class="jp-button jp-button--ghost" href="https://scholar.google.com/citations?user=PoVXBKUAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+      <a class="jp-more" href="https://scholar.google.com/citations?user=PoVXBKUAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar {profile_pages.icon("arrow-up-right")}</a>
     </div>
     <p class="jp-note"># Equal contribution. Citation counts and indices are intentionally not repeated here so they remain current through Google Scholar.</p>
   </div>
@@ -1733,6 +1742,7 @@ def home_body() -> str:
     </div>
   </div>
 </section>
+</main>
 </div>'''
 
 
@@ -1770,7 +1780,7 @@ def cv_body() -> str:
     <p class="jp-kicker">Academic CV</p>
     <h1 class="jp-title">Experience, Education, and Service</h1>
     <p class="jp-subtitle">Selected CV details are adapted into concise English for an international academic audience. Dates and roles are preserved from the latest source CV.</p>
-    <div class="jp-actions"><a class="jp-button" href="/uploads/resume.pdf" target="_blank" rel="noopener">PDF CV (2026)</a><a class="jp-button jp-button--ghost" href="/#contact">Contact</a></div>
+    <div class="jp-actions"><a class="jp-button" href="/uploads/resume.pdf" target="_blank" rel="noopener">{profile_pages.icon("download")}PDF CV (2026)</a><a class="jp-button jp-button--ghost" href="/#contact">Contact</a></div>
     {social_links_html()}
     <p class="jp-hero-contact">Email: <a href="mailto:{CURRENT_EMAIL}">{CURRENT_EMAIL}</a></p>
   </div>
@@ -1848,12 +1858,12 @@ def teaching_body() -> str:
 <section class="jp-section">
   <div class="jp-container jp-grid jp-grid--two">
     <article class="jp-card">
-      <h3>Computational Materials Science</h3>
+      <h2>Computational Materials Science</h2>
       <p>Teaching Assistant, Autumn 2018.</p>
       <p>Supported instruction in computational approaches for materials modelling and simulation.</p>
     </article>
     <article class="jp-card">
-      <h3>Finite Element Simulation</h3>
+      <h2>Finite Element Simulation</h2>
       <p>Lecturer, Spring 2019.</p>
       <p>Delivered teaching related to finite-element methods and simulation workflows.</p>
     </article>
@@ -1939,22 +1949,37 @@ def publication_body() -> str:
     sidebar = publications_sidebar(archive, has_theses=bool(theses))
     topic_html = topic_overview_html(archive)
     tag_html = tag_cloud_html(archive)
-    related_html = "".join(publication_card(record) for record in method_development_publications(archive))
-    return f'''<div class="page-body jp-page">
-<section class="jp-hero">
+    related_html = "".join(publication_card(record, related=True) for record in method_development_publications(archive))
+    years = sorted({publication_sort_key(item)[0] for item in all_records} - {0}, reverse=True)
+    year_options = "".join(f'<option value="{year}">{year}</option>' for year in years)
+    topic_options = "".join(
+        f'<option value="{anchor_id(topic)}">{html.escape(topic)}</option>'
+        for topic in topic_counts(all_records)
+    )
+    return f'''<div class="page-body jp-page jp-papers">
+<main>
+<section class="jp-hero" aria-label="Publications">
   <div class="jp-container">
-    <p class="jp-kicker">Publications</p>
-    <h1 class="jp-title">Selected and complete publication record</h1>
+    <div class="jp-heading-row">
+      <h1 class="jp-title">Publications</h1>
+      <a class="jp-more" href="https://scholar.google.com/citations?user=PoVXBKUAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar {profile_pages.icon("arrow-up-right")}</a>
+    </div>
     <p class="jp-subtitle">A browsable research portfolio organized by selected papers, publication year, and research theme, with DOI and local resource links where available.</p>
-    <div class="jp-actions"><a class="jp-button" href="https://scholar.google.com/citations?user=PoVXBKUAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></div>
+    <form class="jp-filters" role="search" aria-label="Search publications" hidden>
+      <label>{profile_pages.icon("search")}<input type="search" name="q" aria-label="Search publications" placeholder="Title, author, journal, DOI or keyword"></label>
+      <select name="year" aria-label="By Year"><option value="">All years</option>{year_options}</select>
+      <select name="topic" aria-label="By Topic"><option value="">All topics</option>{topic_options}</select>
+      <button type="reset" disabled>Reset</button>
+    </form>
+    <p class="jp-results" role="status"></p>
   </div>
 </section>
-<section class="jp-section" id="overview">
+<div class="jp-section" id="overview">
   <div class="jp-container jp-publications-layout">
     {sidebar}
-    <main class="jp-publications-main">
-      <section class="jp-pub-overview">
-        <h2 class="jp-heading">Overview</h2>
+    <div class="jp-publications-main">
+      <section class="jp-pub-overview" aria-label="Overview">
+        <h2 class="jp-sr-only">Selected and complete publication record</h2>
         <p class="jp-lead">This portfolio spans metal-halide perovskites, electronic-structure methods, interfaces, defects, low-dimensional materials, and optoelectronic applications.</p>
         <div class="jp-pub-stat-grid">
           <div><strong>{len(all_records)}</strong><span>publication records</span></div>
@@ -1999,9 +2024,10 @@ def publication_body() -> str:
         <p class="jp-lead">Publications are listed newest first by their recorded publication date, with venue citations, research tags, and available resources.</p>
         {archive_html}
       </section>
-    </main>
+    </div>
   </div>
-</section>
+</div>
+</main>
 </div>'''
 
 
@@ -2038,9 +2064,11 @@ def update_sitemap() -> None:
 
 
 def cleanup_generated_outputs() -> None:
-    text_suffixes = {".html", ".xml", ".md"}
+    text_suffixes = {".html", ".xml"}
     for path in ROOT.rglob("*"):
         if not path.is_file() or path.suffix.lower() not in text_suffixes:
+            continue
+        if path.relative_to(ROOT).parts[0] == "zh":
             continue
         s = path.read_text(encoding="utf-8", errors="ignore")
         s = remove_public_citation_links(s)
@@ -2227,7 +2255,7 @@ def filter_publication_sitemap(s: str) -> str:
 
     def keep_or_drop(match: re.Match[str]) -> str:
         url = match.group(0)
-        slug_match = re.search(r"https://junkejiang\.com/publication/([^/]+)/", url)
+        slug_match = re.search(r"https://junkejiang\.com/publication/([^/<]+)/", url)
         if not slug_match:
             return url
         return url if slug_match.group(1) in allowed else ""
@@ -2240,8 +2268,10 @@ def sync_publication_sitemap_entries() -> None:
     if not path.exists():
         return
     s = filter_publication_sitemap(path.read_text(encoding="utf-8"))
-    existing = set(re.findall(r"<loc>(https://junkejiang\.com/publication/[^<]+)</loc>", s))
+    existing = set(re.findall(r"<loc>(https://junkejiang\.com/publication/[^<]*)</loc>", s))
     entries = []
+    if f"{SITE_URL}/publication/" not in existing:
+        entries.append(f"<url><loc>{SITE_URL}/publication/</loc></url>")
     for pub in publication_records(include_selected=True):
         if not publication_page_exists(pub):
             continue
@@ -2282,18 +2312,14 @@ def remove_publication_last_updated_block(s: str) -> str:
 def enrich_publication_detail_pages() -> None:
     records = publication_records(include_selected=True)
     by_slug = {str(record["slug"]): record for record in records if record.get("slug")}
-    for path in (ROOT / "publication").glob("*/index.html"):
+    for slug, record in by_slug.items():
+        path = ROOT / "publication" / slug / "index.html"
         if not path.exists():
             continue
         s = path.read_text(encoding="utf-8", errors="ignore")
         s = re.sub(r'\s*<section class="jp-related-pubs".*?</section>', "", s, flags=re.S)
         s = re.sub(r'\s*<section class="jp-publication-detail-card".*?</section>', "", s, flags=re.S)
         s = re.sub(r'\s*<section class="jp-publication-abstract".*?</section>', "", s, flags=re.S)
-        slug = path.parent.name
-        record = by_slug.get(slug)
-        if not record:
-            path.write_text(s, encoding="utf-8")
-            continue
         s = remove_article_page_buttons(s)
         s = apply_publication_detail_date(s, record)
         s = apply_publication_detail_type(s, record)
@@ -2309,12 +2335,6 @@ def enrich_publication_detail_pages() -> None:
 
 
 def main() -> None:
-    for html_path in ROOT.rglob("*.html"):
-        rel = html_path.relative_to(ROOT).as_posix()
-        s = html_path.read_text(encoding="utf-8")
-        s = update_nav_and_shared_head(s, rel)
-        html_path.write_text(s, encoding="utf-8")
-
     update_page(
         "index.html",
         "Junke Jiang | Computational Materials Scientist",
@@ -2367,6 +2387,10 @@ def main() -> None:
     update_sitemap()
     sync_publication_xml_outputs()
     sync_news_sitemap_entries()
+    profile_pages.generate(
+        ROOT, SITE_URL, PROFILE_STYLESHEET, nav_html, news_records(), news_plain_text,
+        publication_records(include_selected=True),
+    )
 
 
 if __name__ == "__main__":
