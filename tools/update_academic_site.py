@@ -1774,7 +1774,7 @@ def home_body() -> str:
     <div class="jp-grid jp-overview-grid">
       {research_direction_cards(overview=True)}
     </div>
-    <details class="jp-vision">
+    <details class="jp-vision" open>
       <summary>Research Vision</summary>
       <div class="jp-grid jp-grid--two">
         <div>
