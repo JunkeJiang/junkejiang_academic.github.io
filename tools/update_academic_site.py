@@ -187,7 +187,7 @@ def publication_html(pub: dict[str, object]) -> str:
     title = html.escape(pub["title"])
     if pub.get("href"):
         title = f'<a href="{html.escape(pub["href"])}">{title}</a>'
-    authors = html.escape(pub["authors"])
+    authors = publication_authors_html(pub)
     venue = html.escape(pub["venue"])
     note = html.escape(pub.get("note", ""))
     doi = pub.get("doi", "")
@@ -234,31 +234,31 @@ SELECTED_PUBLICATIONS = [
     },
     {
         "title": "Scale-up solutions of 2D perovskite photovoltaics: insights of multiscale structures",
-        "authors": "J. Jiang#, J. You#, S. (Frank) Liu, J. Xi",
+        "authors": "J. Jiang, J. You, S. (Frank) Liu, J. Xi",
         "venue": "ACS Energy Letters, 2024, 9, 17-29",
         "doi": "https://doi.org/10.1021/acsenergylett.3c02009",
     },
     {
         "title": "On the mechanism of solvents catalyzed structural transformation in metal halide perovskites",
-        "authors": "J. Xi#, J. Jiang#, H. Duim, L. Chen, J. You, G. Portale, S. (Frank) Liu, S. Tao, M. A. Loi",
+        "authors": "J. Xi, J. Jiang, H. Duim, L. Chen, J. You, G. Portale, S. (Frank) Liu, S. Tao, M. A. Loi",
         "venue": "Advanced Materials, 2023, 35, 2302896",
         "doi": "https://doi.org/10.1002/adma.202302896",
     },
     {
         "title": "Electronic coupling between perovskite nanocrystal and fullerene modulates hot carrier capture",
-        "authors": "Y. Li#, J. Jiang#, D. Wang#, D. Liu, S. Yajima, H. Li, A. Fuchimoto, H. Li, G. Shi, S. Hayase, S. Tao, J. Shi, Q. Meng, C. Ding, Q. Shen",
+        "authors": "Y. Li, J. Jiang, D. Wang, D. Liu, S. Yajima, H. Li, A. Fuchimoto, H. Li, G. Shi, S. Hayase, S. Tao, J. Shi, Q. Meng, C. Ding, Q. Shen",
         "venue": "Advanced Functional Materials, 2024, 2415735",
         "doi": "https://doi.org/10.1002/adfm.202415735",
     },
     {
         "title": "Multifunctional additive CdAc2 for efficient perovskite-based solar cells",
-        "authors": "N. Ren#, P. Wang#, J. Jiang#, R. Li, W. Han, J. Liu, Z. Zhu, B. Chen, Q. Xu, T. Li, B. Shi, Q. Huang, D. Zhang, S. Apergi, G. Brocks, C. Zhu, S. Tao, Y. Zhao, X. Zhang",
+        "authors": "N. Ren, P. Wang, J. Jiang, R. Li, W. Han, J. Liu, Z. Zhu, B. Chen, Q. Xu, T. Li, B. Shi, Q. Huang, D. Zhang, S. Apergi, G. Brocks, C. Zhu, S. Tao, Y. Zhao, X. Zhang",
         "venue": "Advanced Materials, 2023, 35, 2211806",
         "doi": "https://doi.org/10.1002/adma.202211806",
     },
     {
         "title": "Colloidal synthesis of size-confined CsAgCl2 nanocrystals: implications for electroluminescence applications",
-        "authors": "S. Ji, X. Meng, X. Wang, T. Bai, R. Zhang, B. Yang, K. Han, J. Jiang*, F. Liu",
+        "authors": "S. Ji, X. Meng, X. Wang, T. Bai, R. Zhang, B. Yang, K. Han, J. Jiang, F. Liu",
         "venue": "Materials Chemistry Frontiers, 2022, 6, 3669-3677",
         "doi": "https://doi.org/10.1039/D2QM00997H",
     },
@@ -704,6 +704,25 @@ def abstract_excerpt(abstract: str, max_chars: int = 260) -> str:
     return sentence[: max_chars - 1].rsplit(" ", 1)[0] + "..."
 
 
+AUTHOR_ROLES = (
+    ("equal_contributors", "#", "Equal contribution"),
+    ("corresponding_authors", "*", "Corresponding author"),
+)
+
+
+def publication_author_fields(text: str) -> dict[str, object]:
+    authors = format_authors(bib_field(text, "author"))
+    byline = authors.split(", ")
+    fields: dict[str, object] = {"authors": authors}
+    for key, _, _ in AUTHOR_ROLES:
+        names = [name.strip() for name in bib_field(text, key).split(";") if name.strip()]
+        for name in names:
+            if name.casefold() == "others" or byline.count(name) != 1:
+                raise ValueError(f"{key}: expected one occurrence of {name!r} in {authors}")
+        fields[key] = names
+    return fields
+
+
 def selected_publication_records() -> list[dict[str, object]]:
     records = []
     metadata_by_doi = publication_metadata_by_doi()
@@ -716,12 +735,23 @@ def selected_publication_records() -> list[dict[str, object]]:
         metadata = metadata_by_doi.get(doi.lower(), {})
         slug = metadata.get("slug", "")
         href = f"/publication/{slug}/" if slug else ""
+        byline = (publication_author_fields(read(f"publication/{slug}/cite.bib"))
+                  if slug else {"authors": pub["authors"]})
+        # Keep the curated abbreviations, but assign roles using the full names in citation order.
+        names = str(byline["authors"]).split(", ")
+        labels = pub["authors"].split(", ")
+        if len(names) != len(labels) or any(
+            full[0] != short[0] or full.split()[-1] != short.split()[-1]
+            for full, short in zip(names, labels)
+        ):
+            raise ValueError(f"Selected author list does not match the citation for {slug}")
         record = (
             {
                 "slug": slug,
                 "href": href,
                 "title": pub["title"],
-                "authors": pub["authors"],
+                **byline,
+                "author_labels": labels,
                 "venue": venue,
                 "year": metadata.get("displayed_publication_year") or (year_match.group(1) if year_match else ""),
                 "doi": doi,
@@ -745,31 +775,32 @@ def selected_publication_records() -> list[dict[str, object]]:
     return records
 
 
-def publication_authors_display(pub: dict[str, object]) -> str:
-    authors = str(pub.get("authors") or "")
-    corresponding = set(pub.get("corresponding_authors") or [])
-    equal = set(pub.get("equal_contributors") or [])
-    if not corresponding and not equal:
-        return authors
-    return ", ".join(
-        name + ("#" if name in equal else "") + ("*" if name in corresponding else "")
-        for name in (part.strip() for part in authors.split(",")) if name
-    )
+def author_marker(symbol: str, meaning: str) -> str:
+    return f'<sup class="jp-author-role" title="{meaning}" aria-label="{meaning}">{symbol}</sup>'
 
 
-def publication_detail_authors_html(authors: str) -> str:
-    names = [name.strip() for name in authors.split(",") if name.strip()]
-    if not names:
-        return ""
+def author_legend() -> str:
+    return " ".join(f"{author_marker(symbol, meaning)} {meaning}." for _, symbol, meaning in AUTHOR_ROLES)
+
+
+def publication_authors_html(pub: dict[str, object], *, detail: bool = False) -> str:
+    names = [name.strip() for name in str(pub.get("authors") or "").split(",") if name.strip()]
+    labels = pub.get("author_labels") or names
     rendered = []
-    for index, name in enumerate(names):
-        rendered.append(
-            '<div class="group inline-flex items-center text-current gap-x-1.5 mx-1">'
-            f"<div>{html.escape(name)}</div></div>"
+    for name, label in zip(names, labels):
+        markers = "".join(
+            author_marker(symbol, meaning) for key, symbol, meaning in AUTHOR_ROLES
+            if name in (pub.get(key) or [])
         )
-        if index < len(names) - 1:
-            rendered.append("<span class=mr-1>,</span>")
-    return "".join(rendered)
+        author = html.escape(label) + markers
+        if detail:
+            author = (
+                '<div class="group inline-flex items-center text-current gap-x-1.5 mx-1">'
+                f"<div>{author}</div></div>"
+            )
+        rendered.append(author)
+    separator = "<span class=mr-1>,</span>" if detail else ", "
+    return separator.join(rendered)
 
 
 def publication_detail_top_links(pub: dict[str, object]) -> str:
@@ -906,13 +937,12 @@ def publication_detail_body(pub: dict[str, object]) -> str:
     """Build a Hugo/Blox-compatible detail page for metadata-only publication records."""
     title = str(pub.get("title") or "Publication")
     venue = str(pub.get("venue") or "").strip()
-    authors = publication_authors_display(pub).strip()
     display_date = publication_date_display(pub) or str(pub.get("year") or "")
     iso = publication_date_iso(pub)
     datetime_attr = f' datetime={iso}T00:00:00.000Z' if iso else ""
     year_or_date = display_date or str(pub.get("year") or "")
     venue_value = venue or "Publication venue TBC"
-    authors_html = publication_detail_authors_html(authors)
+    authors_html = publication_authors_html(pub, detail=True)
     authors_block = f'<span class=mx-1>·</span>{authors_html}' if authors_html else ""
     return (
         '<div class="page-body my-10"><div class="mx-auto flex max-w-screen-xl">'
@@ -996,7 +1026,6 @@ def archive_items() -> list[dict[str, object]]:
         if not title or title.lower().startswith("an example"):
             continue
         venue = publication_venue_from_bib(text, metadata)
-        authors = format_authors(bib_field(text, "author"))
         metadata_url = normalize_resource_url(metadata.get("doi_found_in_page", ""))
         bib_doi = normalize_resource_url(bib_field(text, "doi"))
         page_doi = normalize_resource_url(publication_doi_from_page(slug))
@@ -1013,9 +1042,7 @@ def archive_items() -> list[dict[str, object]]:
                 "slug": slug,
                 "href": f"/publication/{slug}/",
                 "title": title,
-                "authors": authors,
-                "corresponding_authors": [name.strip() for name in bib_field(text, "corresponding_authors").split(";") if name.strip()],
-                "equal_contributors": [name.strip() for name in bib_field(text, "equal_contributors").split(";") if name.strip()],
+                **publication_author_fields(text),
                 "venue": venue,
                 "year": year or "",
                 "doi": doi,
@@ -1119,7 +1146,7 @@ def publication_card(pub: dict[str, object], featured: bool = False, *, related:
         '<div class="jp-pub-content">'
         f'<div class="jp-pub-meta"><span>{html.escape(display_date)}</span>{selected_badge}{type_badge}</div>'
         f'<h3>{title_link}</h3>'
-        f'<p class="jp-pub-authors">{html.escape(publication_authors_display(pub))}</p>'
+        f'<p class="jp-pub-authors">{publication_authors_html(pub)}</p>'
         f'<p class="jp-pub-venue">{html.escape(venue_line)}</p>'
         f'{summary_html}'
         f'{publication_tags_html(tags)}'
@@ -1319,11 +1346,14 @@ def publication_detail_enrichment_block(pub: dict[str, object]) -> str:
         date_note = f'<p class="jp-detail-date-note">Date source: {html.escape(str(pub["date_source"]))}.</p>'
     abstract_html = abstract_block(pub)
     author_notes = []
-    if pub.get("corresponding_authors"):
-        author_notes.append("* Corresponding authors: " + ", ".join(pub["corresponding_authors"]) + ".")
-    if pub.get("equal_contributors"):
-        author_notes.append("# Equal contribution: " + ", ".join(pub["equal_contributors"]) + ".")
-    author_note_html = f'<p class="jp-note">{html.escape(" ".join(author_notes))}</p>' if author_notes else ""
+    for key, symbol, meaning in AUTHOR_ROLES:
+        names = pub.get(key)
+        if names:
+            label = "Corresponding authors" if symbol == "*" and len(names) > 1 else meaning
+            author_notes.append(
+                f'<p class="jp-note">{author_marker(symbol, meaning)} {label}: {html.escape(", ".join(names))}.</p>'
+            )
+    author_note_html = "".join(author_notes)
     image_credit = ""
     if pub.get("thumbnail_status") == "real" and pub.get("image_credit"):
         image_credit = f'<p class="jp-note">{html.escape(str(pub["image_credit"]))}'
@@ -1337,6 +1367,23 @@ def publication_detail_enrichment_block(pub: dict[str, object]) -> str:
         f'{date_note}{author_note_html}{links}{image_credit}</div></section>'
         f'{abstract_html}'
     )
+
+
+def apply_publication_detail_authors(s: str, pub: dict[str, object]) -> str:
+    # Existing Hugo pages keep their original body. Only replace the byline between its two separators.
+    if not any(pub.get(key) for key, _, _ in AUTHOR_ROLES) and 'class="jp-author-role"' not in s:
+        return s
+    byline = re.compile(
+        r'(<span class=mx-1>·</span>)<div class="group inline-flex [^"]+">.*?(?=<span class=mx-1>·</span>)',
+        re.S,
+    )
+    authors = publication_authors_html(pub, detail=True)
+    if not authors:
+        return s
+    result, count = byline.subn(lambda match: match[1] + authors, s, count=1)
+    if not count:
+        raise ValueError(f"Cannot locate publication byline for {pub['slug']}")
+    return result
 
 
 def apply_publication_detail_date(s: str, pub: dict[str, object]) -> str:
@@ -1749,11 +1796,11 @@ def home_body() -> str:
       <a class="jp-more" href="/publication/">All publications {profile_pages.icon("arrow-right")}</a>
     </div>
     <p class="jp-lead">These studies span electronic-structure model development, solvent-driven phase transformations, photostability and light emission from nanocrystals.</p>
+    <p class="jp-note">{author_legend()}</p>
     {home_publications()}
     <div class="jp-link-list">
       <a class="jp-more" href="https://scholar.google.com/citations?user=PoVXBKUAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar {profile_pages.icon("arrow-up-right")}</a>
     </div>
-    <p class="jp-note"># Equal contribution. * Corresponding author.</p>
   </div>
 </section>
 <section class="jp-section" id="contact">
@@ -1890,7 +1937,10 @@ def cv_body() -> str:
     <div>
       <h2 class="jp-heading">Projects and Service</h2>
       <ul class="jp-list">
-        <li><h3>Collaborative projects</h3><p>Contributed to Horizon 2020 PeroCUBE, Horizon 2020 POLLOC, M-ERA.NET PHANTASTIC, and NWO CSER projects; led a Guangxi graduate innovation project.</p></li>
+        <li><h3>Collaborative projects</h3>
+          <p>Currently contributing to an EPSRC-funded research project.</p>
+          <p>Contributed to Horizon 2020 PeroCUBE, Horizon 2020 POLLOC, M-ERA.NET PHANTASTIC, and NWO CSER projects; led a Guangxi graduate innovation project.</p>
+        </li>
         <li><h3>Editorial and reviewing</h3><p>Young Editorial Board Member for <em>Nanomaterials</em>; Guest Editor for <em>Nanomaterials</em> and <em>Micromachines</em>; reviewer for more than 40 journals, including <em>Advanced Materials</em>, <em>Physical Review Letters</em>, and <em>Nano Letters</em>.</p></li>
       </ul>
     </div>
@@ -2043,8 +2093,9 @@ def publication_body() -> str:
       </section>
       <section id="selected-publications" class="jp-pub-section">
         <h2 class="jp-heading">Selected Publications</h2>
+        <p class="jp-note">{author_legend()}</p>
         <div class="jp-pub-card-list jp-pub-card-list--selected">{selected_html}</div>
-        <p class="jp-note"># Equal contribution. * Corresponding author. For current citation metrics, please consult Google Scholar.</p>
+        <p class="jp-note">For current citation metrics, please consult Google Scholar.</p>
       </section>
       <section id="thesis" class="jp-pub-section">
         <h2 class="jp-heading">Thesis</h2>
@@ -2075,6 +2126,7 @@ def publication_body() -> str:
       <section id="publication-archive" class="jp-pub-section">
         <h2 class="jp-heading">Publication Archive</h2>
         <p class="jp-lead">Publications are listed newest first by their recorded publication date, with venue citations, research tags, and available resources.</p>
+        <p class="jp-note">{author_legend()}</p>
         {archive_html}
       </section>
     </div>
@@ -2374,6 +2426,7 @@ def enrich_publication_detail_pages() -> None:
         s = re.sub(r'\s*<section class="jp-publication-detail-card".*?</section>', "", s, flags=re.S)
         s = re.sub(r'\s*<section class="jp-publication-abstract".*?</section>', "", s, flags=re.S)
         s = remove_article_page_buttons(s)
+        s = apply_publication_detail_authors(s, record)
         s = apply_publication_detail_date(s, record)
         s = apply_publication_detail_type(s, record)
         s = apply_publication_detail_venue(s, record)

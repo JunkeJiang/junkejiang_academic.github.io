@@ -17,9 +17,37 @@ class PublicationUpdateTests(unittest.TestCase):
             "corresponding_authors": ["Junke Jiang"],
             "equal_contributors": ["Shakeel Abbas", "Wei Guo"],
         }
-        self.assertEqual(site.publication_authors_display(record), "Shakeel Abbas#, Wei Guo#, Junke Jiang*, Jinfei Dai")
+        rendered = site.publication_authors_html(record)
+        self.assertIn('Shakeel Abbas<sup class="jp-author-role"', rendered)
+        self.assertIn('Junke Jiang<sup class="jp-author-role"', rendered)
+        self.assertEqual(rendered.count(">#</sup>"), 2)
+        self.assertEqual(rendered.count(">*</sup>"), 1)
         self.assertEqual(record["authors"], "Shakeel Abbas, Wei Guo, Junke Jiang, Jinfei Dai")
-        self.assertEqual(site.publication_authors_display({"authors": "Existing Author*, Another Author#"}), "Existing Author*, Another Author#")
+        self.assertEqual(site.publication_authors_html({"authors": "A & B, C <D>"}), "A &amp; B, C &lt;D&gt;")
+
+    def test_roles_follow_full_names_even_with_identical_initials_and_dual_roles(self):
+        record = site.publication_author_fields(
+            "author = {Li, Hua and Li, Hongshi and Jiang, Junke}, "
+            "corresponding_authors = {Hongshi Li}, equal_contributors = {Hongshi Li; Junke Jiang}"
+        )
+        record["author_labels"] = ["H. Li", "H. Li", "J. Jiang"]
+        html = site.publication_authors_html(record)
+        self.assertRegex(html, r"^H\. Li, H\. Li<sup [^>]+>#</sup><sup [^>]+>\*</sup>, J\. Jiang<sup [^>]+>#</sup>$")
+        for author in ("Somebody Else", "others", "Junke Jiang"):
+            with self.assertRaises(ValueError):
+                site.publication_author_fields(
+                    "author = {Jiang, Junke and Jiang, Junke and others}, corresponding_authors = {" + author + "}"
+                )
+
+    def test_rebuild_updates_and_can_remove_marks_on_imported_hugo_detail_pages(self):
+        record = {"slug": "example", "authors": "First Author, Second Author"}
+        original = site.publication_detail_body(record)
+        record["corresponding_authors"] = ["Second Author"]
+        updated = site.apply_publication_detail_authors(original, record)
+        self.assertIn("Second Author<sup ", updated)
+        self.assertEqual(site.apply_publication_detail_authors(updated, record), updated)
+        record["corresponding_authors"] = []
+        self.assertEqual(site.apply_publication_detail_authors(updated, record), original)
 
     def test_small_paper_is_chronological_archive_only_with_verified_roles(self):
         records = site.archive_items()
@@ -37,12 +65,14 @@ class PublicationUpdateTests(unittest.TestCase):
         card = site.publication_card(record)
         detail = site.publication_detail_body(record)
         resources = site.publication_detail_enrichment_block(record)
-        self.assertIn("Junke Jiang*", card)
-        self.assertIn("Junke Jiang*", detail)
+        for page in (card, detail):
+            self.assertRegex(page, r'Junke Jiang<sup [^>]+>\*</sup>')
+            self.assertRegex(page, r'Shakeel Abbas<sup [^>]+>#</sup>')
+            self.assertNotIn("Junke Jiang*", page)
         self.assertNotIn("jp-pub-card--featured", card)
         self.assertNotIn(">Selected</span>", card)
-        self.assertIn("* Corresponding authors: Junke Jiang, Xiaolong Yang, Namyoung Ahn, Jun Xi.", resources)
-        self.assertIn("# Equal contribution: Shakeel Abbas, Wei Guo.", resources)
+        self.assertIn(">*</sup> Corresponding authors: Junke Jiang, Xiaolong Yang, Namyoung Ahn, Jun Xi.", resources)
+        self.assertIn(">#</sup> Equal contribution: Shakeel Abbas, Wei Guo.", resources)
         self.assertIn(">Summary</h2>", resources)
         self.assertNotIn(">Abstract</h2>", resources)
         self.assertNotIn("Article Page", card + detail + resources)

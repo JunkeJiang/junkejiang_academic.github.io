@@ -174,8 +174,9 @@ def translate(text: str, words: dict[str, str]) -> str:
     if text.startswith("Suggested from shared publication tags: "):
         tags = text.split(": ", 1)[1].rstrip(".").split(", ")
         return "共同标签：" + "、".join(words.get(t, t) for t in tags) + "。"
-    if text.startswith(("* Corresponding authors: ", "# Equal contribution: ")):
-        return text.replace("* Corresponding authors: ", "* 通讯作者：").replace("# Equal contribution: ", "# 共同贡献：")
+    for label in ("Corresponding authors", "Corresponding author", "Equal contribution"):
+        if text.startswith(label + ": "):
+            return words[label] + "：" + text.removeprefix(label + ": ").removesuffix(".") + "。"
     if text.startswith("Publication thumbnail for "):
         return "论文配图：" + text.removeprefix("Publication thumbnail for ")
     if text.endswith(" visual marker"):

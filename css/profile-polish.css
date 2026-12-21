@@ -331,6 +331,15 @@ html { scroll-padding-top: calc(var(--header) + 22px); }
 .jp-vision .jp-grid { padding: 8px 0 26px; }
 .jp-vision .jp-grid > div > :first-child { margin-top: 0; }
 .jp-note { font-size: .87rem; line-height: 1.6; color: var(--muted); margin-top: 12px; }
+.jp-author-role {
+  position: static;
+  vertical-align: super;
+  font-size: .77em;
+  font-weight: 650;
+  line-height: 0;
+  color: var(--accent);
+}
+.jp-author-role::before { content: "\2060"; }
 .jp-publication { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 26px; padding: 25px 0; border-bottom: 1px solid var(--rule); }
 .jp-publication h3 { font: 580 1.27rem/1.35 var(--serif); }
 .jp-publication h3 a { color: var(--ink); }

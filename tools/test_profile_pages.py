@@ -1,5 +1,6 @@
 """Regression checks for the generated bilingual, static public profile."""
 
+import html
 import json
 import re
 import unittest
@@ -131,6 +132,50 @@ class ProfileTests(unittest.TestCase):
             self.assertCountEqual(cards, expected)
             self.assertEqual([x for x in cards if x[0] not in site.THESIS_SLUGS],
                              [x for x in expected if x[0] not in site.THESIS_SLUGS])
+
+    def test_author_superscripts_follow_citations_in_both_languages(self):
+        archive = {p["slug"]: p for p in self.pubs}
+        selected = {p["slug"]: p for p in site.selected_publication_records()}
+
+        def byline(markup):
+            without_roles = re.sub(r'<sup class="jp-author-role" [^>]+>([#*])</sup>', r"\1", markup)
+            self.assertNotRegex(without_roles, r"</?sup\b")
+            return html.unescape(re.sub(r"<[^>]+>", "", without_roles)).replace(", ", ",").split(",")
+
+        for prefix in ("", "/zh"):
+            listing = self.pages[prefix + "/publication/"].source
+            home = self.pages[prefix + "/"].source
+            cards = dict(re.findall(r'<article [^>]*id="([^"]+)"[^>]*>.*?<p class="jp-pub-authors">(.*?)</p>',
+                                    listing, re.S))
+            for label in ("Equal contribution", "Corresponding author"):
+                explanation = self.words[label] if prefix else label
+                self.assertIn(f'aria-label="{explanation}"', listing)
+                self.assertIn(f'aria-label="{explanation}"', home)
+            for slug, pub in archive.items():
+                with self.subTest(slug=slug, prefix=prefix):
+                    names = pub["authors"].split(", ")
+                    marks = [("#" if n in pub["equal_contributors"] else "") +
+                             ("*" if n in pub["corresponding_authors"] else "") for n in names]
+                    expected = [n + mark for n, mark in zip(names, marks)]
+                    detail = self.pages[prefix + pub["href"]].source.split("</h1>", 1)[1].split("·</span>", 2)[1]
+                    self.assertEqual(byline(detail.replace(">Others<", ">others<")), expected)
+                    self.assertEqual(byline(cards["pub-" + slug]), expected)
+                    if "related-pub-" + slug in cards:
+                        self.assertEqual(byline(cards["related-pub-" + slug]), expected)
+                    if slug in selected:
+                        labels = selected[slug]["author_labels"]
+                        short = [n + mark for n, mark in zip(labels, marks)]
+                        self.assertEqual(byline(cards["selected-pub-" + slug]), short)
+                        if prefix + pub["href"] in self.pages[prefix + "/"].refs:
+                            authors = home.split(f'href="{prefix}{pub["href"]}"', 1)[1].split("<p>", 1)[1].split("</p>", 1)[0]
+                            self.assertEqual(byline(authors), short)
+
+    def test_epsrc_participation_is_in_the_bilingual_cv(self):
+        line = "Currently contributing to an EPSRC-funded research project."
+        for prefix, copy in (("", line), ("/zh", "目前参与 EPSRC 资助的科研项目。")):
+            page = self.pages[prefix + "/experience/"].source
+            self.assertEqual(page.count("EPSRC"), 1)
+            self.assertIn(f"<p>{copy}</p>", page)
 
     def test_tag_filters_count_archive_cards_only(self):
         expected = Counter(site.anchor_id(tag) for row in self.pubs if not site.is_thesis_record(row)
