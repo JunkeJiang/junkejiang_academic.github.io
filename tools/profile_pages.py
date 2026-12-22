@@ -106,7 +106,7 @@ def page_head(page, url, domain, stylesheet):
     if url == "/":
         head += '<link rel=preload as=image href=/media/crystal-lattice.png data-profile>'
     visitor_css = '<link rel=stylesheet href="/css/visitors.css">' if url in {"/", "/visitors/"} else ""
-    script_version = "visitors-1" if visitor_css else "profile-2"
+    script_version = "visitors-2" if visitor_css else "profile-2"
     return (
         head
         + f'<link rel=canonical href={domain}{canonical}>'

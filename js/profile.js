@@ -48,6 +48,13 @@
       try {
         const module = await import("/js/visitors.js");
         await module.showVisitors(panel, {preview, api: production ? visitorApi : "", recorded, lang});
+        // The browser may have scrolled to the shorter, still-loading footer.
+        if (disclosure?.open && location.hash === "#visitor-map") {
+          const {top, bottom} = disclosure.getBoundingClientRect();
+          if (top >= 0 && top < innerHeight && bottom > innerHeight) {
+            disclosure.scrollIntoView({block: "start"});
+          }
+        }
       } catch {
         status.textContent = lang("Visitor statistics are temporarily unavailable.", "访问统计暂时不可用。");
         retry.hidden = false;
