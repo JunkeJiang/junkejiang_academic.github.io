@@ -38,7 +38,7 @@ Preview `/#visitor-map`, `/visitors/` and their `/zh/` equivalents. Only loopbac
 
 ## News Updates
 
-`tools/news.json` stores the reviewed news items in display order. Each item has a stable `slug`, a `title`, the original `date_label`, an optional ISO `date` at the known precision, and `body_html`. Preserve the existing text until the author supplies expanded copy and media. Leave `date` empty for a date range; a month or year is never converted to a fabricated day.
+`tools/news.json` stores reviewed news in display order. Each item has a stable `slug`, a `title`, an ISO `date` and `body_html`. Use `YYYY-MM` for the archive month, or `YYYY-MM-DD` if the news publication day is known. The archive, detail heading and search results all display the month and year. Put confirmed event dates or ranges in the opening sentence, not in a separate date label. Never invent a day.
 
 `python3 tools/update_academic_site.py` builds `/news/` and every `/news/<slug>/` detail page using the existing site header and footer, adds News between Research and Publications throughout the site, and registers the pages in the sitemap. The full news list is no longer part of the homepage. Each list item opens its local detail page, which has an archive link and older/newer navigation. New pages do not inherit the template's old CV/article dates or structured metadata.
 

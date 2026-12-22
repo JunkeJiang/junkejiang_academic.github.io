@@ -32,6 +32,7 @@ PUBLICATION_FALLBACK_THUMB = "/media/publications/fallback/publication-thumbnail
 SITE_ICON = "/media/icon_hu_645fa481986063ef.png"
 PROFILE_STYLESHEET = "/css/profile-polish.css?v=profile-2"
 NEWS_DATA_JSON = ROOT / "tools" / "news.json"
+RETIRED_NEWS_SLUG = "conference-presentations-2024-2025"
 DFTB_GITHUB_RELEASES = "https://github.com/dftbparams/perov/releases"
 DFTB_ZENODO_RECORD = "https://zenodo.org/records/14778741"
 DFTB_BROMIDE_REPOSITORY = "https://github.com/JunkeJiang/perov"
@@ -1591,7 +1592,7 @@ def research_direction_cards(*, overview: bool = False) -> str:
 
 
 def news_records() -> list[dict[str, str]]:
-    """Preserve the reviewed order and the date precision supplied by the author."""
+    """Keep the reviewed order and derive one monthly label for all news views."""
     records = json.loads(NEWS_DATA_JSON.read_text(encoding="utf-8"))
     if not isinstance(records, list):
         raise ValueError("News metadata must be a list")
@@ -1599,21 +1600,18 @@ def news_records() -> list[dict[str, str]]:
     for record in records:
         if not isinstance(record, dict) or any(
             not isinstance(record.get(field), str) or not record[field].strip()
-            for field in ("slug", "title", "date_label", "body_html")
+            for field in ("slug", "title", "date", "body_html")
         ):
-            raise ValueError("Every news item needs a slug, title, date label, and body")
+            raise ValueError("Every news item needs a slug, title, date, and body")
         slug = record["slug"]
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug) or slug in slugs:
             raise ValueError(f"Invalid or duplicate news slug: {slug}")
         slugs.add(slug)
-        value = record.get("date", "")
-        if not isinstance(value, str):
+        value = record["date"]
+        if not re.fullmatch(r"\d{4}-\d{2}(?:-\d{2})?", value):
             raise ValueError(f"Invalid news date: {slug}")
-        if value:
-            if not re.fullmatch(r"\d{4}(?:-\d{2}(?:-\d{2})?)?", value):
-                raise ValueError(f"Invalid news date: {slug}")
-            date_format = {4: "%Y", 7: "%Y-%m", 10: "%Y-%m-%d"}[len(value)]
-            datetime.strptime(value, date_format)
+        date = datetime.strptime(value, "%Y-%m-%d" if len(value) == 10 else "%Y-%m")
+        record["date_label"] = date.strftime("%B %Y")
     return records
 
 
@@ -1645,9 +1643,7 @@ def news_plain_text(body_html: str) -> str:
 
 
 def news_date_html(record: dict[str, str]) -> str:
-    label = html.escape(record["date_label"])
-    value = record.get("date")
-    return f'<time datetime="{html.escape(value)}">{label}</time>' if value else f"<span>{label}</span>"
+    return f'<time datetime="{record["date"][:7]}">{record["date_label"]}</time>'
 
 
 def news_body() -> str:
@@ -1738,18 +1734,31 @@ def generate_news_pages() -> None:
         )
         write(output, news_page_metadata(read(output), record))
 
+    # The former round-up now spans three reports. Open the archive at the newest one.
+    for prefix, lang, label in (("", "en-us", "News"), ("zh/", "zh-Hans", "动态")):
+        archive = f"/{prefix}news/"
+        target = archive + "#news-title-emrs-spring-meeting-strasbourg-2025"
+        write(
+            f"{prefix}news/{RETIRED_NEWS_SLUG}/index.html",
+            f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8">'
+            f'<title>{label} | Junke Jiang</title><link rel="canonical" href="{SITE_URL}{archive}">'
+            f'<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={target}">'
+            f'</head><body><a href="{target}">{label}</a></body></html>\n',
+        )
+
 
 def sync_news_sitemap_entries() -> None:
     path = ROOT / "sitemap.xml"
     if not path.exists():
         return
-    s = path.read_text(encoding="utf-8")
+    original = path.read_text(encoding="utf-8")
+    s = original.replace(f"<url><loc>{SITE_URL}/news/{RETIRED_NEWS_SLUG}/</loc></url>", "")
     root = ET.fromstring(s)
     namespace = root.tag.split("}")[0] + "}" if root.tag.startswith("{") else ""
     existing = {item.text for item in root.findall(f"{namespace}url/{namespace}loc")}
     urls = [f"{SITE_URL}/news/"] + [f'{SITE_URL}/news/{record["slug"]}/' for record in news_records()]
     entries = "".join(f"<url><loc>{html.escape(url)}</loc></url>" for url in urls if url not in existing)
-    if entries:
+    if entries or s != original:
         path.write_text(s.replace("</urlset>", entries + "</urlset>", 1), encoding="utf-8")
 
 

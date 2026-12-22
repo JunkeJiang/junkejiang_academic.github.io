@@ -4,6 +4,7 @@ import json
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
+from datetime import datetime
 from html.parser import HTMLParser
 from pathlib import Path
 from unittest.mock import patch
@@ -70,14 +71,41 @@ class NewsUpdateTests(unittest.TestCase):
             self.assertEqual("Newer news" in body, index > 0)
             self.assertEqual("Older news" in body, index + 1 < len(records))
 
-    def test_dates_keep_day_month_year_and_range_precision(self):
+    def test_monthly_labels_match_in_archive_detail_and_search(self):
+        search = {row[0]: row for row in json.loads(site.read("profile-search.json"))}
         records = site.news_records()
-        dates = {record["slug"]: site.news_date_html(record) for record in records}
-        self.assertEqual(dates["christmas-dinner-2026"], '<time datetime="2026-12-13">Dec 13, 2026</time>')
-        self.assertEqual(dates["chasam-school-2026"], '<time datetime="2026-10">October 2026</time>')
-        self.assertEqual(dates["acs-energy-letters-photostability-2026"], '<time datetime="2026">2026</time>')
-        self.assertEqual(dates["conference-presentations-2024-2025"], '<span>2024-2025</span>')
-        self.assertEqual(dates["xian-visit-2024"], '<time datetime="2024-11">November 2024</time>')
+        for prefix, column in (("", 3), ("zh/", 5)):
+            archive = site.read(prefix + "news/index.html")
+            self.assertNotIn(site.RETIRED_NEWS_SLUG, archive)
+            for record in records:
+                slug = record["slug"]
+                month = record["date"][:7]
+                day = datetime.strptime(month, "%Y-%m")
+                label = f"{day.year}年{day.month}月" if prefix else day.strftime("%B %Y")
+                url = f"/news/{slug}/"
+                with self.subTest(prefix=prefix, slug=slug):
+                    markup = f'<time datetime="{month}">{label}</time>'
+                    self.assertIn(markup, archive.split(f'href="/{prefix}news/{slug}/"', 1)[1].split("</a>", 1)[0])
+                    self.assertIn(markup, site.read(prefix + url.lstrip("/") + "index.html"))
+                    self.assertEqual(search[url][column], label)
+
+    def test_dates_and_nobel_credit_in_news_copy(self):
+        news = {row["slug"]: row for row in site.news_records()}
+        self.assertEqual(news["christmas-dinner-2026"]["date"], "2026-12-13")
+        self.assertEqual(news["acs-energy-letters-photostability-2026"]["date"], "2026-01")
+        self.assertEqual(news["iodide-perovskite-dftb-parameters-2025"]["date"], "2025-02")
+        for slug, start in (
+            ("christmas-dinner-2026", "On 13 December 2026"),
+            ("emrs-spring-meeting-strasbourg-2025", "From 26 to 30 May 2025"),
+            ("matsus-barcelona-2024", "From 4 to 8 March 2024"),
+            ("gdr-name-rennes-2023", "From 8 to 10 November 2023"),
+        ):
+            self.assertTrue(site.news_plain_text(news[slug]["body_html"]).startswith(start), slug)
+        for prefix, award in (("", "2023 Nobel Prize in Chemistry"), ("zh/", "2023 年诺贝尔化学奖")):
+            page = site.read(prefix + "news/matsus-barcelona-2024/index.html")
+            caption = page.split("<figcaption", 1)[1].split("</figcaption>", 1)[0]
+            self.assertIn("Moungi G. Bawendi", caption)
+            self.assertIn(award, caption)
 
     def test_plain_text_preview_preserves_link_and_emphasis_spacing(self):
         self.assertEqual(site.news_plain_text('<p>Published in <em>Nano Letters</em>.</p><p>Read <a href="/">more</a>.</p>'), "Published in Nano Letters. Read more.")
@@ -92,8 +120,9 @@ class NewsUpdateTests(unittest.TestCase):
         self.assertNotIn(caption, site.news_body())
 
     def test_invalid_or_duplicate_records_fail_before_writing_pages(self):
-        item = {"slug": "valid-news", "title": "Title", "date_label": "2026", "date": "2026", "body_html": "<p>News.</p>"}
-        cases = [[item, item], [{**item, "slug": "../outside"}], [{**item, "date": "2026-13"}], [{**item, "body_html": ""}]]
+        item = {"slug": "valid-news", "title": "Title", "date": "2026-01", "body_html": "<p>News.</p>"}
+        cases = [[item, item], [{**item, "slug": "../outside"}], [{**item, "body_html": ""}]]
+        cases.extend([[{**item, "date": value}] for value in ("", "2026", "2026-13", "2026-02-29")])
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "news.json"
             with patch.object(site, "NEWS_DATA_JSON", path):
@@ -127,8 +156,15 @@ class NewsUpdateTests(unittest.TestCase):
             with patch.object(site, "ROOT", root):
                 site.generate_news_pages()
                 first = {path: path.read_bytes() for path in (root / "news").rglob("index.html")}
-                self.assertEqual(len(first), 1 + len(site.news_records()))
+                retired = root / "news" / site.RETIRED_NEWS_SLUG / "index.html"
+                self.assertEqual(len(first), 2 + len(site.news_records()))
+                for prefix in ("", "zh/"):
+                    redirect = (root / prefix / retired.relative_to(root)).read_text()
+                    self.assertIn('content="noindex"', redirect)
+                    self.assertIn(f'url=/{prefix}news/#news-title-emrs-spring-meeting-strasbourg-2025"', redirect)
                 for path in first:
+                    if path == retired:
+                        continue
                     text = path.read_text()
                     self.assertIn("Shared footer", text)
                     self.assertIn('class="nav-link active" href=/news/>News</a>', text)
@@ -143,7 +179,8 @@ class NewsUpdateTests(unittest.TestCase):
             root = Path(directory)
             sitemap = root / "sitemap.xml"
             original = '<url><loc>https://junkejiang.com/</loc><lastmod>2026-05-03</lastmod></url>'
-            sitemap.write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + original + '</urlset>')
+            retired = f"<url><loc>{site.SITE_URL}/news/{site.RETIRED_NEWS_SLUG}/</loc></url>"
+            sitemap.write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + original + retired + '</urlset>')
             with patch.object(site, "ROOT", root):
                 site.sync_news_sitemap_entries()
                 first = sitemap.read_bytes()
@@ -173,6 +210,12 @@ class NewsUpdateTests(unittest.TestCase):
             "christmas-dinner-2026": [("/media/news/christmas-dinner-2026/christmas-lights.jpg", "1706", "1280")],
             "chasam-school-2026": [("/media/news/chasam-school-2026/group-photo.jpg", "1600", "1200")],
             "university-of-york-2026": [("/media/news/university-of-york-2026/lakeside-view.jpg", "1919", "1080")],
+            "matsus-barcelona-2024": [
+                ("/media/news/matsus-barcelona-2024/bawendi-quantum-dots.jpg", "2275", "1280"),
+                ("/media/news/matsus-barcelona-2024/herz-energy-materials.jpg", "2275", "1280"),
+                ("/media/news/matsus-barcelona-2024/barcelona-harbour.jpg", "2275", "1280"),
+            ],
+            "gdr-name-rennes-2023": [("/media/news/gdr-name-rennes-2023/rennes-talk.png", "1280", "960")],
             "xian-visit-2024": [
                 ("/media/news/xian-visit-2024/xian-at-night.png", "685", "735"),
                 ("/media/news/xian-visit-2024/shaanxi-dinner.jpg", "1706", "1280"),

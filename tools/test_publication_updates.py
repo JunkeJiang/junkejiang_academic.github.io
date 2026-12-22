@@ -361,13 +361,13 @@ class PublicationUpdateTests(unittest.TestCase):
         records = site.news_records()
         news = "".join(record["body_html"] for record in records)
         self.assertIn('href="https://chasam.materialsmodeling.org/"', news)
-        self.assertIn("28 September - 2 October", news)
+        self.assertIn("From 28 September to 2 October 2026", news)
         self.assertIn("neuroevolution potentials (NEP)", news)
         self.assertIn("machine-learning interatomic potentials (MLIPs)", news)
         self.assertIn('href="https://www.sc.stfc.ac.uk/events/mcc-conference-2026/"', news)
-        self.assertIn("Presented my research", news)
+        self.assertIn("DFTB Electronic Structure Modelling and MLIP-Based Exploration of Perovskite Grain Boundaries", news)
         self.assertIn("STFC Daresbury Laboratory", news)
-        self.assertIn("1-3 July 2026", news)
+        self.assertIn("From 1 to 3 July 2026", news)
 
 
 if __name__ == "__main__":
