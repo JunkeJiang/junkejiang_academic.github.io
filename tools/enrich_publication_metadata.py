@@ -138,7 +138,8 @@ def best_crossref_date(message: dict) -> tuple[str, str, str]:
 def fetch_crossref(doi_url: str) -> dict:
     doi = normalize_doi(doi_url).split("doi.org/", 1)[1]
     url = f"https://api.crossref.org/works/{quote(doi, safe='')}"
-    request = Request(url, headers={"User-Agent": "junkejiang-academic-site-metadata/1.0 (mailto:junke.jiang@york.ac.uk)"})
+    contact = "junke.jiang" + "@" + "york.ac.uk"
+    request = Request(url, headers={"User-Agent": f"junkejiang-academic-site-metadata/1.0 (mailto:{contact})"})
     cafile = "/etc/ssl/cert.pem" if Path("/etc/ssl/cert.pem").exists() else None
     context = ssl.create_default_context(cafile=cafile)
     with urlopen(request, timeout=20, context=context) as response:

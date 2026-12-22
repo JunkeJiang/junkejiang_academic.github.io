@@ -21,7 +21,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE_URL = "https://junkejiang.com"
 TODAY = "2026-05-03"
 CURRENT_TITLE = "Research Associate"
-CURRENT_EMAIL = "junke.jiang@york.ac.uk"
+CURRENT_EMAIL = "junke.jiang" + "@" + "york.ac.uk"
+PUBLIC_EMAIL = CURRENT_EMAIL.replace("@", " [at] ")
 OLD_EMAIL = "junke.jiang@" + "insa-rennes.fr"
 OLD_TITLE = "Associate " + "Research " + "Fellow"
 PUBLICATION_METADATA_CSV = ROOT / "tools" / "publication_metadata_enriched.csv"
@@ -97,6 +98,18 @@ def nav_html(path: str) -> str:
     return '<ul id=nav-menu>' + "".join(items) + "</ul>"
 
 
+def mask_contact_email(s: str) -> str:
+    """Point legacy email icons to Contact without changing recipient-free share links."""
+    s = s.replace(OLD_EMAIL, CURRENT_EMAIL)
+    if CURRENT_EMAIL not in s:
+        return s
+    s = s.replace(f"mailto:{CURRENT_EMAIL}", "/#contact")
+    s = s.replace('aria-label="at-symbol"', 'aria-label="Contact"')
+    s = s.replace('aria-label=At-Symbol', 'aria-label=Contact')
+    s = s.replace('title="E-mail Me"', 'title="Contact"')
+    return s.replace(CURRENT_EMAIL, PUBLIC_EMAIL)
+
+
 def update_nav_and_shared_head(s: str, path: str) -> str:
     stylesheet = PROFILE_STYLESHEET
     s = re.sub(r"<ul id=nav-menu\b.*?</ul>", nav_html(path), s, count=1, flags=re.S)
@@ -109,7 +122,7 @@ def update_nav_and_shared_head(s: str, path: str) -> str:
     s = s.replace('@GetResearchDev', '@junke_jiang')
     s = s.replace("© 2025 Junke Jiang", "© 2026 Junke Jiang")
     s = s.replace(OLD_TITLE, CURRENT_TITLE)
-    s = s.replace(OLD_EMAIL, CURRENT_EMAIL)
+    s = mask_contact_email(s)
     s = remove_public_citation_links(s)
     s = normalize_site_icons(s)
     return s
@@ -1872,7 +1885,7 @@ def home_body() -> str:
     <div class="jp-card">
       <h3>Junke Jiang</h3>
       <p>School of Physics, Engineering and Technology<br>University of York, Heslington, York YO10 5DD, United Kingdom</p>
-      <p>Work email: <a href="mailto:{CURRENT_EMAIL}">{CURRENT_EMAIL}</a></p>
+      <p>Work email: <span>{PUBLIC_EMAIL}</span></p>
       {social_links_html()}
     </div>
   </div>
@@ -1937,7 +1950,7 @@ def cv_body() -> str:
     <p class="jp-subtitle">{CURRENT_TITLE} · University of York</p>
     <div class="jp-actions"><a class="jp-button" href="/uploads/resume.pdf" target="_blank" rel="noopener">{profile_pages.icon("download")}PDF CV (2026)</a><a class="jp-button jp-button--ghost" href="/#contact">Contact</a></div>
     {social_links_html()}
-    <p class="jp-hero-contact">Email: <a href="mailto:{CURRENT_EMAIL}">{CURRENT_EMAIL}</a></p>
+    <p class="jp-hero-contact">Email: <span>{PUBLIC_EMAIL}</span></p>
   </div>
 </section>
 <section class="jp-section" id="research-profile">
@@ -2249,7 +2262,7 @@ def cleanup_generated_outputs() -> None:
         s = re.sub(r'<script src="/livereload\.js\?[^"]*"[^>]*></script>\s*', "", s)
         s = s.replace('href="/uploads/resume.pdf"', 'href="/uploads/resume.pdf"')
         s = s.replace(OLD_TITLE, CURRENT_TITLE)
-        s = s.replace(OLD_EMAIL, CURRENT_EMAIL)
+        s = mask_contact_email(s)
         s = s.replace("https://junkejiang.github.io/", "https://junkejiang.com/")
         s = re.sub(
             r'(<div class="text-sm font-bold text-neutral-700 dark:text-neutral-300">)Postdoctoral Researcher(</div>)',
