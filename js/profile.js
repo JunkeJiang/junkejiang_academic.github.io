@@ -6,6 +6,62 @@
   const lang = (en, cn) => zh ? cn : en;
   const one = (selector, node = document) => node.querySelector(selector);
   const all = (selector, node = document) => [...node.querySelectorAll(selector)];
+  // Set to the deployed Worker origin. An empty value never sends a request.
+  const visitorApi = "https://junkejiang-visitors.junkejiang-academic-github-io.workers.dev";
+  const production = ["https://junkejiang.com", "https://www.junkejiang.com"].includes(location.origin);
+  const preview = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+  function sourceCategory() {
+    if (!document.referrer) return "direct";
+    const host = new URL(document.referrer).hostname;
+    if (/(^|\.)(scholar\.google\.[a-z.]+|researchgate\.net|orcid\.org|semanticscholar\.org|arxiv\.org|ac\.uk|edu|edu\.cn)$/.test(host)) return "academic";
+    if (/(^|\.)(google\.[a-z.]+|baidu\.com|bing\.com|duckduckgo\.com|yahoo\.com)$/.test(host)) return "search";
+    if (/(^|\.)(linkedin\.com|x\.com|t\.co|facebook\.com|wechat\.com|weixin\.qq\.com|bsky\.app)$/.test(host)) return "social";
+    return "other";
+  }
+  async function recordVisit() {
+    if (!production || !visitorApi || navigator.doNotTrack === "1" || navigator.globalPrivacyControl) return;
+    const key = "jp-visit";
+    try {
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, "1");
+    } catch { return; }
+    try {
+      const response = await fetch(visitorApi + "/visit?source=" + sourceCategory(), {
+        method: "POST", credentials: "omit", referrerPolicy: "no-referrer", keepalive: true,
+        signal: AbortSignal.timeout(6000),
+      });
+      if (!response.ok) sessionStorage.removeItem(key);
+    } catch { /* Do not retry an uncertain write or disrupt the page. */ }
+  }
+  const recorded = recordVisit();
+  const panel = one(".jp-visitor-panel");
+  if (panel) {
+    const disclosure = panel.closest("details");
+    const status = one(".jp-map-status", panel);
+    const retry = one(".jp-map-retry", panel);
+    let started = false;
+    async function showMap() {
+      if (started || (disclosure && !disclosure.open)) return;
+      started = true;
+      retry.hidden = true;
+      status.textContent = lang("Loading map…", "正在载入地图…");
+      try {
+        const module = await import("/js/visitors.js");
+        await module.showVisitors(panel, {preview, api: production ? visitorApi : "", recorded, lang});
+      } catch {
+        status.textContent = lang("Visitor statistics are temporarily unavailable.", "访问统计暂时不可用。");
+        retry.hidden = false;
+      }
+    }
+    retry.addEventListener("click", () => { started = false; showMap(); });
+    if (disclosure) {
+      const reveal = () => { if (location.hash === "#visitor-map") disclosure.open = true; };
+      disclosure.addEventListener("toggle", showMap);
+      window.addEventListener("hashchange", reveal);
+      reveal();
+    }
+    showMap();
+  }
   const language = one(".jp-language");
   const targetPath = language.pathname;
   function syncLanguage() {

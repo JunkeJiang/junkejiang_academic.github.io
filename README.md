@@ -10,6 +10,7 @@ This repository contains the generated static site rather than the Hugo source t
 - `publication/index.html` — selected publications plus the existing generated publication archive.
 - `experience/index.html` — academic CV content adapted from the latest Chinese CV.
 - `teaching/index.html` — teaching and future supervision interests.
+- `visitors/index.html` — aggregate visitor geography and activity, linked from the homepage below Contact.
 - `css/profile-polish.css` — site-specific layout and typography refinements layered on top of Hugo Blox.
 - `tools/update_academic_site.py` — helper script used to apply the current static-page updates.
 
@@ -30,6 +31,10 @@ python3 -m http.server 8765 --bind 127.0.0.1
 ```
 
 `tools/profile_pages.py` builds the common page layout, language links, Chinese mirrors, sitemap entries and local search index. `js/profile.js` adds search, publication filters and theme switching. The local Source Serif 4 font and Lucide icons are distributed with their licences in `dist/font/` and `media/`. The decorative homepage background is separate from the original figures in `media/research/`.
+
+## Visitor Map
+
+Preview `/#visitor-map`, `/visitors/` and their `/zh/` equivalents. Only loopback hosts use labelled sample data. The homepage loads the atlas when expanded. Only the production site uses the Cloudflare Worker configured in `js/profile.js`. See [setup, tests and data retention](tools/visitor-worker/README.md).
 
 ## News Updates
 

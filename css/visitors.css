@@ -1,0 +1,149 @@
+/* The compact disclosure sits between Contact and the existing footer. */
+.jp-visitor-link { position: relative; border-top: 1px solid var(--rule); }
+.jp-visitor-link summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  min-height: 68px;
+  color: var(--ink);
+  font-weight: 570;
+  list-style: none;
+}
+.jp-visitor-link summary:hover, .jp-visitor-link .icon-earth { color: var(--accent); }
+.jp-visitor-link .icon-chevron-down { width: 16px; height: 16px; }
+.jp-visitor-link details[open] .icon-chevron-down { transform: rotate(180deg); }
+.jp-visitor-link > .jp-more { position: absolute; right: 0; top: 16px; }
+.jp-visitors main { padding: 26px 0 46px; }
+.jp-visitors .jp-title { margin-top: 12px; }
+.jp-visitor-panel {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 50px;
+  padding: 12px 0 30px;
+}
+.jp-visitor-link .jp-visitor-panel { padding-top: 0; }
+.jp-visitor-panel:has(.jp-map-controls[hidden]) { display: block; }
+.jp-atlas:has(.jp-map-controls[hidden]) { display: none; }
+.jp-atlas {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.jp-world {
+  display: block;
+  width: 100%;
+  max-height: 446px;
+  aspect-ratio: 1;
+  height: auto;
+  cursor: grab;
+  min-width: 0;
+  touch-action: pan-y pinch-zoom;
+}
+.jp-visitor-link .jp-world { max-height: 318px; }
+.jp-atlas:not(.flat) .jp-world:active { cursor: grabbing; }
+.jp-atlas.flat .jp-world { cursor: default; }
+.jp-atlas.flat [data-rotate] { visibility: hidden; }
+.jp-map-label {
+  position: absolute;
+  bottom: 56px;
+  max-width: 96%;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 4px 11px;
+  border-radius: 4px;
+  font-size: .86rem;
+  text-align: center;
+  pointer-events: none;
+}
+.jp-map-controls, .jp-map-controls [role="group"] { display: flex; align-items: center; gap: 4px; }
+.jp-map-controls { gap: 12px; }
+.jp-map-controls [role="group"] { border: 1px solid var(--rule); border-radius: 6px; padding: 2px; }
+.jp-map-controls button { display: grid; place-items: center; width: 42px; height: 38px; border-radius: 4px; }
+.jp-map-controls button[aria-pressed="true"], .jp-map-controls button:hover {
+  background: var(--tint);
+  color: var(--accent);
+}
+.jp-map-controls .paused .icon-pause, .jp-map-controls button:not(.paused) .icon-play { display: none; }
+.jp-visit-overview { min-width: 0; }
+.jp-demo, .jp-map-status, .jp-axis { font-size: .84rem; color: var(--muted); }
+.jp-demo { margin-bottom: 12px; font-weight: 540; }
+.jp-map-status:empty { display: none; }
+.jp-visit-summary { color: var(--ink); font: 560 1.8rem/1.26 var(--serif); text-wrap: balance; }
+.jp-visit-counts {
+  margin: 24px 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.jp-visit-counts > div { padding-left: 14px; border-left: 2px solid var(--rule); }
+.jp-visit-counts dt { font-size: .87rem; color: var(--muted); }
+.jp-visit-counts dd { margin: 3px 0 0; color: var(--accent); font: 570 2.1rem/1.1 var(--serif); }
+.jp-visit-history { margin-top: 32px; border-top: 1px solid var(--rule); padding-top: 20px; }
+.jp-visit-history figcaption, .jp-axis { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px; }
+.jp-visit-history h2 { font-size: 1rem; }
+.jp-visit-history output, .jp-axis { font-variant-numeric: tabular-nums; font-size: .8rem; }
+.jp-days { display: flex; height: 104px; margin: 17px 0 5px; border-bottom: 1px solid var(--rule); }
+.jp-days button { flex: 1; display: flex; align-items: flex-end; justify-content: center; min-width: 0; padding: 0; }
+.jp-days button::after {
+  content: "";
+  width: 72%;
+  height: max(2px, var(--bar));
+  border-radius: 2px 2px 0 0;
+  background: var(--accent);
+  opacity: .53;
+}
+.jp-days .current::after { opacity: 1; }
+.jp-breakdowns {
+  display: grid;
+  align-items: start;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 36px;
+  border-block: 1px solid var(--rule);
+  padding: 30px 0;
+  margin: 0 0 20px;
+}
+.jp-breakdowns h2 { font: 580 1.38rem/1.3 var(--serif); }
+.jp-breakdowns ol { list-style: none; margin-top: 15px; }
+.jp-breakdowns li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr) minmax(4ch, auto);
+  align-items: center;
+  gap: 12px;
+  min-height: 39px;
+  font-size: .91rem;
+  font-variant-numeric: tabular-nums;
+}
+.jp-breakdowns li > :last-child { text-align: right; color: var(--ink); }
+.jp-breakdowns button { text-align: left; color: var(--accent); min-height: 39px; }
+.jp-region-toggle { margin-top: 5px; }
+.jp-region-toggle[aria-expanded="true"] .jp-icon { transform: rotate(180deg); }
+.jp-breakdowns button:hover { text-decoration: underline; text-underline-offset: .21em; }
+.jp-share { height: 5px; background: var(--soft); border-radius: 2px; }
+.jp-share::before { content: ""; display: block; width: max(2px, var(--share)); height: 100%; background: var(--accent); border-radius: inherit; }
+@media (max-width: 960px) {
+  .jp-visitor-panel, .jp-breakdowns { gap: 22px; }
+  .jp-visit-counts { gap: 8px; }
+  .jp-visit-counts > div { padding-left: 9px; }
+  .jp-visit-counts dt { font-size: .8rem; }
+  .jp-visit-counts dd { font-size: 1.75rem; }
+  .jp-breakdowns li { gap: 6px; }
+}
+@media (max-width: 740px) {
+  .jp-visitors main { padding-top: 16px; }
+  .jp-visitor-panel, .jp-breakdowns { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .jp-world { max-height: 344px; }
+  .jp-visitor-link .jp-world { max-height: 255px; }
+  .jp-visit-summary { font-size: 1.45rem; }
+  .jp-visit-history { margin-top: 20px; }
+  .jp-visit-counts { margin-top: 16px; }
+  .jp-visit-counts dd { font-size: 1.5rem; }
+  .jp-breakdowns li { gap: 12px; min-height: 42px; }
+  .jp-breakdowns button { min-height: 42px; }
+  .jp-visitor-link summary { font-size: .94rem; gap: 6px; }
+  .jp-visitor-link > .jp-more { font-size: .84rem; gap: 4px; }
+}

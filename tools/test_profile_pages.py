@@ -51,7 +51,7 @@ class ProfileTests(unittest.TestCase):
     def setUpClass(cls):
         cls.pubs = site.publication_records(include_selected=True)
         cls.news = site.news_records()
-        cls.urls = ["/", "/research/", "/projects/", "/news/", "/publication/", "/experience/", "/teaching/"]
+        cls.urls = ["/", "/research/", "/projects/", "/news/", "/publication/", "/experience/", "/teaching/", "/visitors/"]
         cls.urls += [row["href"] for row in cls.pubs]
         cls.urls += [f'/news/{row["slug"]}/' for row in cls.news]
         cls.pages = {url: Page(site.ROOT / url.lstrip("/") / "index.html")
@@ -232,6 +232,37 @@ class ProfileTests(unittest.TestCase):
             self.assertEqual(papers[:2], [prefix + "/publication/jiang-2026-constructing/",
                                           prefix + "/publication/jiang-2025-flexible/"])
             self.assertEqual(len(set(papers)), 5)
+
+    def test_visitor_map_is_bilingual_and_local_to_the_two_views(self):
+        for prefix, title in (("", "Visitor Map"), ("/zh", "访客地图")):
+            home = self.pages[prefix + "/"]
+            detail = self.pages[prefix + "/visitors/"]
+            self.assertIn(prefix + "/visitors/", home.refs)
+            self.assertIn(prefix + "/#visitor-map", detail.refs)
+            self.assertIn('<details class="jp-vision" open>', home.source)
+            self.assertIn('<h1 class="jp-title">' + title + '</h1>', detail.source)
+            self.assertNotIn('property="article:', detail.source)
+            self.assertNotIn('class="jp-days"', home.source)
+            self.assertIn('class="jp-days"', detail.source)
+            for view in (home, detail):
+                self.assertEqual(view.refs.count("/css/visitors.css"), 1)
+                self.assertEqual(view.source.count('class="jp-world"'), 1)
+                self.assertIn('class="jp-visit-data" hidden', view.source)
+                self.assertNotIn("/media/visitor-atlas.json", view.refs)
+            self.assertNotIn("/css/visitors.css", self.pages[prefix + "/publication/"].refs)
+
+    def test_visitor_atlas_has_valid_land_and_region_coordinates(self):
+        atlas = json.loads(site.read("media/visitor-atlas.json"))
+        self.assertTrue({"GB", "CN", "US", "NL", "DE", "FR"} <= atlas["regions"].keys())
+        self.assertNotIn("ZZ", atlas["regions"])
+        self.assertEqual(len(atlas["regions"]), 250)
+        for key, (x, y) in atlas["regions"].items():
+            self.assertRegex(key, "^[A-Z]{2}$")
+            self.assertTrue(-180 <= x <= 180 and -90 <= y <= 90)
+        for row in atlas["rows"]:
+            self.assertEqual(len(row), 2 * len(atlas["rows"]))
+            self.assertFalse(set(row) - {" ", "."})
+        self.assertIn(".", "".join(atlas["rows"]))
 
     def test_search_and_sitemap(self):
         search = json.loads(site.read("profile-search.json"))

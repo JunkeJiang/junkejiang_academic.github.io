@@ -99,12 +99,14 @@ def page_head(page, url, domain, stylesheet):
     # Hugo's old Pagefind index isn't deployed. Load the local search instead.
     head = re.sub(r'<link type=text/css rel=stylesheet href=/dist/pagefind/.*?</script><script async defer src=https://buttons.github.io/buttons.js></script>', '', head, flags=re.S)
     head = re.sub(r'<link rel=(?:alternate hreflang=[^ >]+|canonical) href=[^>]+>', '', head)
-    head = re.sub(r'<link rel=stylesheet href="/css/profile-polish\.css[^"]*">|<script defer src="/js/profile\.js[^"]*"></script>', '', head)
+    head = re.sub(r'<link rel=stylesheet href="/css/(?:profile-polish|visitors)\.css[^"]*">|<script defer src="/js/profile\.js[^"]*"></script>', '', head)
     head = re.sub(r'<link rel=preload [^>]+data-profile>', '', head)
     head = re.sub(r'<script>document.addEventListener\("DOMContentLoaded",function\(\)\{let e=document.querySelectorAll\("li input.*?</script>', '', head, flags=re.S)
     head = re.sub(r'<style>@font-face\{font-family:inter var;.*?</style>', '', head)
     if url == "/":
         head += '<link rel=preload as=image href=/media/crystal-lattice.png data-profile>'
+    visitor_css = '<link rel=stylesheet href="/css/visitors.css">' if url in {"/", "/visitors/"} else ""
+    script_version = "visitors-1" if visitor_css else "profile-2"
     return (
         head
         + f'<link rel=canonical href={domain}{canonical}>'
@@ -112,7 +114,8 @@ def page_head(page, url, domain, stylesheet):
         + f'<link rel=alternate hreflang=zh-Hans href={domain}/zh{canonical}>'
         + f'<link rel=alternate hreflang=x-default href={domain}{canonical}>'
         + f'<link rel=stylesheet href="{stylesheet}">'
-        + '<script defer src="/js/profile.js?v=profile-2"></script></head>'
+        + visitor_css
+        + f'<script defer src="/js/profile.js?v={script_version}"></script></head>'
     )
 
 
@@ -261,6 +264,7 @@ def site_index(root, records, news, words, plain_text):
         ("/experience/", "CV", "experience education appointments awards 简历 学历 工作经历"),
         ("/teaching/", "Teaching", "mentoring courses 教学 指导"),
         ("/#contact", "Contact", "collaborations email 邮箱 合作"),
+        ("/visitors/", "Visitor Map", "visits countries regions statistics 访问统计 国家 地区"),
     ]
     for url, title, keywords in sections:
         if url in {"/research/", "/experience/", "/teaching/"}:
@@ -286,7 +290,7 @@ def site_index(root, records, news, words, plain_text):
 
 def generate(root: Path, domain: str, stylesheet: str, navigation, news, plain_text, records):
     words = json.loads((root / "tools/profile_zh.json").read_text(encoding="utf-8"))
-    pages = ["/", "/research/", "/projects/", "/news/", "/publication/", "/experience/", "/teaching/"]
+    pages = ["/", "/research/", "/projects/", "/news/", "/publication/", "/experience/", "/teaching/", "/visitors/"]
     stories = {f'/news/{item["slug"]}/': item for item in news}
     publications = {item["href"]: i for i, item in enumerate(records) if item.get("href")}
     urls = dict.fromkeys([*pages, *stories, *publications])
@@ -332,5 +336,7 @@ def generate(root: Path, domain: str, stylesheet: str, navigation, news, plain_t
     if sitemap.is_file():
         source = sitemap.read_text(encoding="utf-8")
         source = re.sub(rf'<url><loc>{re.escape(domain)}/zh/[^<]*</loc></url>', "", source)
-        entries = "".join(f"<url><loc>{domain}/zh{url}</loc></url>" for url in urls if url != "/projects/")
+        entries = "".join(f"<url><loc>{domain}{url}</loc></url>" for url in pages
+                          if url != "/projects/" and f"<loc>{domain}{url}</loc>" not in source)
+        entries += "".join(f"<url><loc>{domain}/zh{url}</loc></url>" for url in urls if url != "/projects/")
         write_if_changed(sitemap, source.replace("</urlset>", entries + "</urlset>"))

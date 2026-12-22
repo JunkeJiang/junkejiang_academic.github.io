@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+.wrangler/
+tools/visitor-worker/.dev.vars*
+tools/visitor-worker/.env*

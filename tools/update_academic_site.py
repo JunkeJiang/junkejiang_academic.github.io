@@ -1740,6 +1740,66 @@ def sync_news_sitemap_entries() -> None:
         path.write_text(s.replace("</urlset>", entries + "</urlset>", 1), encoding="utf-8")
 
 
+def visitor_panel(*, full: bool) -> str:
+    icon = profile_pages.icon
+    controls = f'''<div class="jp-map-controls" hidden>
+        <div role="group" aria-label="Map view">
+          <button type="button" data-view="globe" aria-pressed="true" title="Globe" aria-label="Globe">{icon("earth")}</button>
+          <button type="button" data-view="flat" aria-pressed="false" title="World map" aria-label="World map">{icon("map")}</button>
+        </div>
+        <button type="button" data-rotate title="Pause rotation" aria-label="Pause rotation">{icon("pause")}{icon("play")}</button>
+      </div>'''
+    chart = '''
+      <figure class="jp-visit-history">
+        <figcaption><h2>Daily visits</h2><output></output></figcaption>
+        <div class="jp-days" role="group" aria-label="Daily visits over the last 30 days"></div>
+        <div class="jp-axis"><time></time><span>UTC</span><time></time></div>
+      </figure>''' if full else ""
+    return f'''<div class="jp-visitor-panel">
+    <figure class="jp-atlas">
+      <canvas class="jp-world" role="img" aria-label="Visits by country or region" width="460" height="420"></canvas>
+      {controls}
+      <figcaption class="jp-map-label" aria-live="polite" hidden></figcaption>
+    </figure>
+    <div class="jp-visit-overview">
+      <p class="jp-demo" hidden>Preview only · Sample data</p>
+      <p class="jp-map-status" role="status"></p>
+      <noscript>JavaScript is required to display the visitor map.</noscript>
+      <button type="button" class="jp-more jp-map-retry" hidden>{icon("refresh-cw")}Try again</button>
+      <div class="jp-visit-data" hidden>
+        <p class="jp-visit-summary"></p>
+        <dl class="jp-visit-counts">
+          <div><dt>Today</dt><dd data-count="today"></dd></div>
+          <div><dt>Last 30 days</dt><dd data-count="month"></dd></div>
+          <div><dt>All time</dt><dd data-count="total"></dd></div>
+        </dl>{chart}
+      </div>
+    </div>
+  </div>'''
+
+
+def visitors_body() -> str:
+    return f'''<div class="page-body jp-page jp-visitors">
+<main class="jp-container">
+  <a class="jp-back" href="/#visitor-map">{profile_pages.icon("arrow-left")}Back to home</a>
+  <h1 class="jp-title">Visitor Map</h1>
+  {visitor_panel(full=True)}
+  <div class="jp-breakdowns" hidden>
+    <section>
+      <h2>Countries and regions</h2>
+      <ol data-ranking="countries" id="visitor-regions"></ol>
+      <button type="button" class="jp-more jp-region-toggle" aria-expanded="false" aria-controls="visitor-regions" hidden>
+        <span>Show all regions</span>{profile_pages.icon("chevron-down")}
+      </button>
+    </section>
+    <section><h2>Traffic sources</h2><ol data-ranking="sources"></ol></section>
+    <section><h2>Devices</h2><ol data-ranking="devices"></ol></section>
+  </div>
+  <p class="jp-note">Visits are counted once per browser tab, not per person. Locations are approximate. Only aggregate counts are saved, without IP addresses or precise locations.</p>
+</main>
+</div>'''
+
+
 def home_body() -> str:
     return f'''<div class="page-body jp-page jp-home">
 <main>
@@ -1817,6 +1877,13 @@ def home_body() -> str:
     </div>
   </div>
 </section>
+<div class="jp-container jp-visitor-link" id="visitor-map">
+  <details>
+    <summary>{profile_pages.icon("earth")}Visitor Map{profile_pages.icon("chevron-down")}</summary>
+    {visitor_panel(full=False)}
+  </details>
+  <a class="jp-more" href="/visitors/">View statistics {profile_pages.icon("arrow-right")}</a>
+</div>
 </main>
 </div>'''
 
@@ -2479,6 +2546,11 @@ def main() -> None:
         teaching_body(),
     )
     generate_news_pages()
+    make_page_from_template(
+        "experience/index.html", "visitors/index.html", "Visitor Map | Junke Jiang",
+        "Visits to Junke Jiang’s academic website by country or region.", "/visitors/", visitors_body(),
+    )
+    write("visitors/index.html", re.sub(r'<meta property="article:[^>]+>', "", read("visitors/index.html")))
     ensure_publication_detail_pages()
     normalize_curated_local_publication_detail_pages()
     update_page(
