@@ -2037,7 +2037,7 @@ def cv_body() -> str:
             <a href="https://www.mdpi.com/journal/nanomaterials/special_issues/15IH9N0SF9" target="_blank" rel="noopener">Special issue: Low-Dimensional Perovskite Materials and Devices</a></p>
           <p><a href="/news/micromachines-special-issue-2023/"><em>Micromachines</em> · Guest Editor</a><br>
             <a href="https://www.mdpi.com/journal/micromachines/special_issues/01NCLZ4C0A" target="_blank" rel="noopener">Special issue: Perovskite and Perovskite-Like Materials and Devices</a></p>
-          <p>Reviewer for more than 40 journals, including <em>Advanced Materials</em>, <em>Physical Review Letters</em>, and <em>Nano Letters</em>.</p>
+          <p>Reviewer for more than 50 journals, including <em>Advanced Materials</em>, <em>Physical Review Letters</em>, and <em>Nano Letters</em>.</p>
         </li>
       </ul>
     </div>

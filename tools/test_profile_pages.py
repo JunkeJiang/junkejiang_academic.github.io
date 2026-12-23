@@ -177,6 +177,15 @@ class ProfileTests(unittest.TestCase):
             self.assertEqual(page.count("EPSRC"), 1)
             self.assertIn(f"<p>{copy}</p>", page)
 
+    def test_cv_downloads_match(self):
+        uploads = site.ROOT / "uploads"
+        public_cv = (uploads / "resume.pdf").read_bytes()
+        self.assertTrue(public_cv.startswith(b"%PDF-"))
+        self.assertTrue(public_cv == (uploads / "CV-Junke Jiang-2026.pdf").read_bytes(),
+                        "The two public 2026 CV downloads differ")
+        for prefix in ("", "/zh"):
+            self.assertIn("/uploads/resume.pdf", self.pages[prefix + "/experience/"].refs)
+
     def test_cv_editorial_roles_link_to_local_news_and_matching_publisher(self):
         stories = ("nanomaterials-editorial-board-2025", "nanomaterials-special-issue-2024",
                    "micromachines-special-issue-2023")
@@ -185,7 +194,8 @@ class ProfileTests(unittest.TestCase):
             section = page.split('id="editorial-and-reviewing"', 1)[1].split("</li>", 1)[0]
             self.assertIn("Early Career Editorial Board Member", section)
             self.assertIn("青年编委" if prefix else "Guest Editor", section)
-            self.assertIn("40 种期刊" if prefix else "40 journals", section)
+            self.assertIn("超过 50 种期刊" if prefix else "more than 50 journals", section)
+            self.assertNotIn("Frontiers in Materials", section)
             for slug in stories:
                 with self.subTest(prefix=prefix, slug=slug):
                     url = f"{prefix}/news/{slug}/"
