@@ -177,6 +177,22 @@ class ProfileTests(unittest.TestCase):
             self.assertEqual(page.count("EPSRC"), 1)
             self.assertIn(f"<p>{copy}</p>", page)
 
+    def test_cv_editorial_roles_link_to_local_news_and_matching_publisher(self):
+        stories = ("nanomaterials-editorial-board-2025", "nanomaterials-special-issue-2024",
+                   "micromachines-special-issue-2023")
+        for prefix in ("", "/zh"):
+            page = self.pages[prefix + "/experience/"].source
+            section = page.split('id="editorial-and-reviewing"', 1)[1].split("</li>", 1)[0]
+            self.assertIn("Early Career Editorial Board Member", section)
+            self.assertIn("青年编委" if prefix else "Guest Editor", section)
+            self.assertIn("40 种期刊" if prefix else "40 journals", section)
+            for slug in stories:
+                with self.subTest(prefix=prefix, slug=slug):
+                    url = f"{prefix}/news/{slug}/"
+                    publisher, = [ref for ref in self.pages[url].refs if ref.startswith("https://www.mdpi.com/")]
+                    entry, = [p for p in section.split("</p>") if f'href="{url}"' in p]
+                    self.assertIn(f'href="{publisher}"', entry)
+
     def test_tag_filters_count_archive_cards_only(self):
         expected = Counter(site.anchor_id(tag) for row in self.pubs if not site.is_thesis_record(row)
                            for tag in set(row["tags"]))
