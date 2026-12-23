@@ -171,11 +171,14 @@ class ProfileTests(unittest.TestCase):
                             self.assertEqual(byline(authors), short)
 
     def test_epsrc_participation_is_in_the_bilingual_cv(self):
-        line = "Currently contributing to an EPSRC-funded research project."
-        for prefix, copy in (("", line), ("/zh", "目前参与 EPSRC 资助的科研项目。")):
+        title = ("Tailoring structure–property relationships in metal halide perovskites "
+                 "at an atomistic level")
+        for prefix in ("", "/zh"):
             page = self.pages[prefix + "/experience/"].source
             self.assertEqual(page.count("EPSRC"), 1)
-            self.assertIn(f"<p>{copy}</p>", page)
+            project, = [p for p in page.split("</p>") if "EPSRC" in p]
+            self.assertIn(title, project)
+            self.assertIn("金属卤化物钙钛矿构效关系的原子尺度调控" if prefix else "Currently contributing", project)
 
     def test_cv_distinguishes_the_two_rennes_appointments(self):
         for prefix, visiting, postdoc, research in (
@@ -186,7 +189,8 @@ class ProfileTests(unittest.TestCase):
             appointments = cv.split('class="jp-timeline"', 1)[1].split("</section>", 1)[0]
             self.assertIn(research, cv.split('id="research-profile"', 1)[1].split("</section>", 1)[0])
             self.assertIn(f'{visiting}</div><div><h3>' + ("客座研究员" if prefix else "Guest Researcher"), appointments)
-            self.assertRegex(appointments, rf'{postdoc}</div><div><h3>[^<]*FOTON')
+            affiliation = "雷恩国立应用科学学院 FOTON 研究所" if prefix else "Institut FOTON, INSA Rennes"
+            self.assertRegex(appointments, rf'{postdoc}</div><div><h3>[^<]*{affiliation}</h3>')
             for name in ("PyTorch", "GPUMD", "gnuplot", "ChemDraw"):
                 self.assertIn(name, cv)
 
@@ -196,8 +200,30 @@ class ProfileTests(unittest.TestCase):
         self.assertTrue(public_cv.startswith(b"%PDF-"))
         self.assertTrue(public_cv == (uploads / "CV-Junke Jiang-2026.pdf").read_bytes(),
                         "The two public 2026 CV downloads differ")
+        chinese_cv = (uploads / "resume-zh.pdf").read_bytes()
+        self.assertTrue(chinese_cv.startswith(b"%PDF-"))
+        self.assertNotEqual(public_cv, chinese_cv)
+        downloads = ["/uploads/resume.pdf", "/uploads/resume-zh.pdf"]
         for prefix in ("", "/zh"):
-            self.assertIn("/uploads/resume.pdf", self.pages[prefix + "/experience/"].refs)
+            cv = self.pages[prefix + "/experience/"]
+            self.assertEqual([ref for ref in cv.refs if ref.endswith(".pdf")],
+                             downloads[::-1] if prefix else downloads)
+
+    def test_cv_degrees_and_doctoral_appointments(self):
+        for prefix, degrees, employment, doctorate, course in (
+            ("", ("PhD in Applied Physics", "MSc in Mechatronic Engineering",
+                  "BEng in Microelectronics Manufacturing Engineering"),
+             "Sep 2017–Aug 2021", "Sep 2017–Oct 2021", "Finite Element Modeling"),
+            ("/zh", ("应用物理学博士", "工学硕士（机械电子工程）", "工学学士（微电子制造工程）"),
+             "2017 年 9 月至 2021 年 8 月", "2017 年 9 月至 2021 年 10 月", "有限元建模"),
+        ):
+            cv = self.pages[prefix + "/experience/"].source
+            for label in (*degrees, "First Class Honours", "Research Associate", "Bálint Aradi", "Thomas Frauenheim"):
+                self.assertIn(label, cv)
+            role = "初级研究员" if prefix else "Junior Researcher"
+            self.assertRegex(cv, rf'{employment}</div><div><h3><span style="font-weight: 400">{role}</span>[^<]*NWO')
+            self.assertIn(doctorate + '</div><div><h3>' + ("博士研究人员" if prefix else "Doctoral Researcher"), cv)
+            self.assertIn(f"<h2>{course}</h2>", self.pages[prefix + "/teaching/"].source)
 
     def test_cv_editorial_roles_link_to_local_news_and_matching_publisher(self):
         stories = ("nanomaterials-editorial-board-2025", "nanomaterials-special-issue-2024",
@@ -205,6 +231,7 @@ class ProfileTests(unittest.TestCase):
         for prefix in ("", "/zh"):
             page = self.pages[prefix + "/experience/"].source
             section = page.split('id="editorial-and-reviewing"', 1)[1].split("</li>", 1)[0]
+            self.assertIn("<h3>学术兼职</h3>" if prefix else "<h3>Academic Service</h3>", section)
             self.assertIn("Early Career Editorial Board Member", section)
             self.assertIn("青年编委" if prefix else "Guest Editor", section)
             self.assertIn("超过 50 种期刊" if prefix else "more than 50 journals", section)

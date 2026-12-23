@@ -20,6 +20,19 @@ def icon(name: str) -> str:
     )
 
 
+def cv_downloads(zh: bool) -> str:
+    english = ("/uploads/resume.pdf", "en", "English CV", "English CV (2026, PDF)")
+    chinese = ("/uploads/resume-zh.pdf", "zh-Hans", "中文简历", "中文简历（2026 年，PDF）")
+    downloads = (chinese, english) if zh else (english, chinese)
+    return "\n      ".join(
+        f'<a class="jp-button{"" if i == 0 else " jp-button--ghost"}" href="{url}" '
+        f'lang="{lang}" hreflang="{lang}" type="application/pdf" title="{title}" '
+        f'aria-label="{title}" target="_blank" rel="noopener">'
+        f'{icon("download")}{label}</a>'
+        for i, (url, lang, label, title) in enumerate(downloads)
+    )
+
+
 def header(nav: str, url: str, zh: bool) -> str:
     language = "en" if zh else "zh-Hans"
     target = url if zh else "/zh" + url
@@ -326,6 +339,8 @@ def generate(root: Path, domain: str, stylesheet: str, navigation, news, plain_t
             zh_desc = translate(record["summary"], words)
         canonical = domain + "/zh" + ("/research/" if url == "/projects/" else url)
         zh_head = localized_head(head, zh_title, zh_desc, canonical)
+        if url == "/experience/":
+            body = body.replace(cv_downloads(False), cv_downloads(True))
         markup = chinese_identity(chinese(header(nav, url, True) + body + footer(), urls, words))
         if url in publications:
             # Share widgets carry the article URL inside an encoded query parameter.

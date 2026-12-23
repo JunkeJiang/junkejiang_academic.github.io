@@ -1957,7 +1957,10 @@ def cv_body() -> str:
     <p class="jp-kicker">Academic CV</p>
     <h1 class="jp-title">Junke Jiang</h1>
     <p class="jp-subtitle">{CURRENT_TITLE} · University of York</p>
-    <div class="jp-actions"><a class="jp-button" href="/uploads/resume.pdf" target="_blank" rel="noopener">{profile_pages.icon("download")}PDF CV (2026)</a><a class="jp-button jp-button--ghost" href="/#contact">Contact</a></div>
+    <div class="jp-actions">
+      {profile_pages.cv_downloads(False)}
+      <a class="jp-button jp-button--ghost" href="/#contact">Contact</a>
+    </div>
     {social_links_html()}
     <p class="jp-hero-contact">Email: <span>{PUBLIC_EMAIL}</span></p>
   </div>
@@ -1980,11 +1983,11 @@ def cv_body() -> str:
     <div class="jp-timeline">
       <div class="jp-timeline-item"><div class="jp-date">Mar 2026–present</div><div><h3>Research Associate · University of York</h3><p>I develop machine-learning interatomic potentials for large-scale simulations of defect dynamics at grain boundaries in hybrid semiconductors. School of Physics, Engineering and Technology, York, United Kingdom. Mentor: Prof. Keith McKenna.</p></div></div>
       <div class="jp-timeline-item"><div class="jp-date">Nov 2022–Oct 2026</div><div><h3>Guest Researcher · University of Rennes</h3><p>Collaborated on semiempirical methods for modelling optoelectronic materials and on simulations of layered perovskites and devices.</p></div></div>
-      <div class="jp-timeline-item"><div class="jp-date">Nov 2022–Aug 2025</div><div><h3>Postdoctoral Researcher · Institut FOTON, INSA Rennes / University of Rennes</h3><p>Developed semiempirical methods for large-scale electronic-structure simulations. Studied the optical, electronic and dielectric properties of layered perovskites to guide materials and device design. Mentors: Prof. Jacky Even and Dr. Claudine Katan.</p></div></div>
+      <div class="jp-timeline-item"><div class="jp-date">Nov 2022–Aug 2025</div><div><h3>Postdoctoral Researcher · Institut FOTON, INSA Rennes</h3><p>Developed semiempirical methods for large-scale electronic-structure simulations. Studied the optical, electronic and dielectric properties of layered perovskites to guide materials and device design. Mentors: Prof. Jacky Even and Dr. Claudine Katan.</p></div></div>
       <div class="jp-timeline-item"><div class="jp-date">Apr–May 2023</div><div><h3>Visiting Researcher · University of Bremen</h3><p>Developed and tested DFTB parameters for large-scale electronic-structure calculations, using metal-halide perovskites to assess accuracy and transferability. Bremen Center for Computational Materials Science, Germany. Mentors: Dr. Bálint Aradi and Prof. Thomas Frauenheim.</p></div></div>
       <div class="jp-timeline-item"><div class="jp-date">Nov 2021–Nov 2022</div><div><h3>Postdoctoral Researcher · Institut des Sciences Chimiques de Rennes</h3><p>Modelled the electronic properties of layered perovskites to guide the design of photovoltaic devices and light-emitting diodes. Mentors: Dr. Claudine Katan and Prof. Jacky Even.</p></div></div>
       <div class="jp-timeline-item"><div class="jp-date">Oct–Nov 2021</div><div><h3>Visiting Scholar · Institut des Sciences Chimiques de Rennes</h3><p>Used simulations to guide the design and optimisation of perovskite materials and devices.</p></div></div>
-      <div class="jp-timeline-item"><div class="jp-date">Sep 2017–Aug 2021</div><div><h3>Junior Researcher · Netherlands Organisation for Scientific Research</h3><p>Contributed to the Computational Sciences for Energy Research (CSER) programme.</p></div></div>
+      <div class="jp-timeline-item"><div class="jp-date">Sep 2017–Aug 2021</div><div><h3><span style="font-weight: 400">Junior Researcher</span> · Netherlands Organisation for Scientific Research (NWO)</h3><p>Conducted research at Eindhoven University of Technology through the Computational Sciences for Energy Research (CSER) programme, funded by NWO and Shell.</p></div></div>
       <div class="jp-timeline-item"><div class="jp-date">Sep 2017–Oct 2021</div><div><h3>Doctoral Researcher · Eindhoven University of Technology</h3><p>Used DFT and ab initio molecular dynamics to understand phase stability in lead-halide and lead-free perovskites.</p></div></div>
     </div>
   </div>
@@ -1995,7 +1998,7 @@ def cv_body() -> str:
       <h2 class="jp-heading">Education</h2>
       <div class="jp-timeline">
         <div class="jp-timeline-item"><div class="jp-date">2017-2021</div><div><h3>PhD in Applied Physics · Eindhoven University of Technology</h3><p>Supervisors: Prof. Shuxia Tao and Prof. Peter A. Bobbert.</p></div></div>
-        <div class="jp-timeline-item"><div class="jp-date">2014-2017</div><div><h3>MEng in Mechatronic Engineering · Guilin University of Electronic Technology</h3></div></div>
+        <div class="jp-timeline-item"><div class="jp-date">2014-2017</div><div><h3>MSc in Mechatronic Engineering · Guilin University of Electronic Technology</h3><p>First Class Honours</p></div></div>
         <div class="jp-timeline-item"><div class="jp-date">2010-2014</div><div><h3>BEng in Microelectronics Manufacturing Engineering · Guilin University of Electronic Technology</h3></div></div>
       </div>
     </div>
@@ -2015,9 +2018,9 @@ def cv_body() -> str:
     <div>
       <h2 class="jp-heading">Awards</h2>
       <ul class="jp-list">
-        <li><h3>2019</h3><p>Science China Materials Annual Excellent Paper Award.</p></li>
-        <li><h3>2017</h3><p>Outstanding Master's Thesis, Guilin University of Electronic Technology.</p></li>
-        <li><h3>2017</h3><p>Outstanding Master's Graduate, Guangxi Zhuang Autonomous Region.</p></li>
+        <li><h3>2019</h3><p>Science China Materials Annual Excellent Paper Award. One of ten papers selected from those published in 2016–2017.</p></li>
+        <li><h3>2017</h3><p>Outstanding Master's Thesis (top 1–2%), Guilin University of Electronic Technology.</p></li>
+        <li><h3>2017</h3><p>Outstanding Master's Graduate (top 1%), Guangxi Zhuang Autonomous Region.</p></li>
         <li><h3>2016</h3><p>National Scholarship, Ministry of Education of China.</p></li>
         <li><h3>2014-2017</h3><p>First-Class Graduate Scholarship, Guilin University of Electronic Technology.</p></li>
         <li><h3>2015</h3><p>Third Prize, National Multimedia Courseware Design Competition.</p></li>
@@ -2027,10 +2030,10 @@ def cv_body() -> str:
       <h2 class="jp-heading">Projects and Service</h2>
       <ul class="jp-list">
         <li><h3>Collaborative projects</h3>
-          <p>Currently contributing to an EPSRC-funded research project.</p>
+          <p>Currently contributing to the EPSRC-funded project Tailoring structure–property relationships in metal halide perovskites at an atomistic level.</p>
           <p>Contributed to Horizon 2020 PeroCUBE, Horizon 2020 POLLOC, M-ERA.NET PHANTASTIC, and NWO CSER projects; led a Guangxi graduate innovation project.</p>
         </li>
-        <li id="editorial-and-reviewing"><h3>Editorial and reviewing</h3>
+        <li id="editorial-and-reviewing"><h3>Academic Service</h3>
           <p><a href="/news/nanomaterials-editorial-board-2025/"><em>Nanomaterials</em> · Early Career Editorial Board Member</a><br>
             <a href="https://www.mdpi.com/news/13173" target="_blank" rel="noopener">2025–2026 editorial board announcement</a></p>
           <p><a href="/news/nanomaterials-special-issue-2024/"><em>Nanomaterials</em> · Guest Editor</a><br>
@@ -2063,7 +2066,7 @@ def teaching_body() -> str:
       <p>Supported instruction in computational approaches for materials modelling and simulation.</p>
     </article>
     <article class="jp-card">
-      <h2>Finite Element Simulation</h2>
+      <h2>Finite Element Modeling</h2>
       <p>Lecturer, Spring 2019.</p>
       <p>Delivered teaching related to finite-element methods and simulation workflows.</p>
     </article>
@@ -2572,7 +2575,7 @@ def main() -> None:
     update_page(
         "teaching/index.html",
         "Teaching | Junke Jiang",
-        "Teaching and mentoring experience in computational materials science and finite element simulation.",
+        "Teaching and mentoring experience in computational materials science and finite element modeling.",
         "/teaching/",
         teaching_body(),
     )
