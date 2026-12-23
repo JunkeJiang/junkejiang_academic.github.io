@@ -170,15 +170,29 @@ class ProfileTests(unittest.TestCase):
                             authors = home.split(f'href="{prefix}{pub["href"]}"', 1)[1].split("<p>", 1)[1].split("</p>", 1)[0]
                             self.assertEqual(byline(authors), short)
 
-    def test_epsrc_participation_is_in_the_bilingual_cv(self):
-        title = ("Tailoring structure–property relationships in metal halide perovskites "
-                 "at an atomistic level")
-        for prefix in ("", "/zh"):
+    def test_cv_epsrc_project_uses_only_the_page_language(self):
+        for prefix, project in (
+            ("", "Contributed to the EPSRC-funded project Tailoring structure–property relationships in "
+                 "metal halide perovskites at an atomistic level."),
+            ("/zh", "参与英国工程与自然科学研究理事会（EPSRC）资助的项目：金属卤化物钙钛矿构效关系的原子尺度调控。"),
+        ):
             page = self.pages[prefix + "/experience/"].source
             self.assertEqual(page.count("EPSRC"), 1)
-            project, = [p for p in page.split("</p>") if "EPSRC" in p]
-            self.assertIn(title, project)
-            self.assertIn("金属卤化物钙钛矿构效关系的原子尺度调控" if prefix else "Currently contributing", project)
+            self.assertIn(f">{project}</p>", page)
+
+    def test_cv_distinguishes_project_contributions_from_leadership(self):
+        for prefix, heading, contributed, led in (
+            ("", "Collaborative projects", "Contributed to ", "Led a Guangxi"),
+            ("/zh", "合作项目", "参与", "主持广西"),
+        ):
+            cv = self.pages[prefix + "/experience/"].source
+            section = cv.split(f"<h3>{heading}</h3>", 1)[1].split("</li>", 1)[0]
+            entries = re.findall(r"<p[^>]*>(.*?)</p>", section)
+            for name in ("EPSRC", "PHANTASTIC", "PeroCUBE", "POLLOC", "CSER"):
+                with self.subTest(prefix=prefix, project=name):
+                    entry, = [line for line in entries if name in line]
+                    self.assertTrue(entry.startswith(contributed), entry)
+            self.assertEqual(sum(line.startswith(led) for line in entries), 1)
 
     def test_cv_distinguishes_the_two_rennes_appointments(self):
         for prefix, visiting, postdoc, research in (
