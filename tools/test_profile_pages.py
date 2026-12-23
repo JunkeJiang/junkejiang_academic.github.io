@@ -81,7 +81,10 @@ class ProfileTests(unittest.TestCase):
                 self.assertNotIn(profile.CHINESE_NAME, en.source)
 
     def test_internal_links_assets_and_fragments(self):
-        symbols = {item.get("id") for item in ElementTree.parse(site.ROOT / "media/profile-icons.svg").iter()}
+        symbols = {
+            f"/media/{name}": {item.get("id") for item in ElementTree.parse(site.ROOT / "media" / name).iter()}
+            for name in ("profile-icons.svg", "social-icons.svg")
+        }
         for url, page in self.pages.items():
             with self.subTest(url=url):
                 self.assertFalse([key for key, n in page.ids.items() if n > 1])
@@ -101,8 +104,8 @@ class ProfileTests(unittest.TestCase):
                             self.assertEqual(url.startswith("/zh/"), target.startswith("/zh/"), (url, ref))
                     else:
                         self.assertTrue((site.ROOT / target.lstrip("/")).is_file(), (url, ref))
-                        if target == "/media/profile-icons.svg":
-                            self.assertIn(dest.fragment, symbols)
+                        if target in symbols:
+                            self.assertIn(dest.fragment, symbols[target])
 
     def test_chinese_content_and_citations(self):
         for item in self.news:
@@ -267,6 +270,24 @@ class ProfileTests(unittest.TestCase):
                 self.assertCountEqual([(tag, int(count)) for tag, count in chips], expected.items())
                 archive = source.split('id="publication-archive"', 1)[1]
                 self.assertEqual(Counter(re.findall(r'<span class="jp-tag" data-tag="([^"]+)"', archive)), expected)
+
+    def test_academic_profile_links(self):
+        links = {
+            "university-of-york": "https://www.york.ac.uk/physics-engineering-technology/people/?name_interests_filter=Junke%20Jiang",
+            "researchgate": "https://www.researchgate.net/profile/Junke-Jiang?ev=hdr_xprf",
+        }
+        for prefix in ("", "/zh"):
+            for path, count in (("/", 2), ("/experience/", 1)):
+                page = self.pages[prefix + path]
+                groups = page.source.split('class="jp-social-links"')[1:]
+                self.assertEqual(len(groups), count, prefix + path)
+                for group in groups:
+                    profiles = group.split("</div>", 1)[0].split("</a>")
+                    for icon, url in links.items():
+                        with self.subTest(page=prefix + path, icon=icon):
+                            anchor, = [a for a in profiles if f'href="{url}"' in a]
+                            self.assertIn(f'href="/media/social-icons.svg#{icon}"', anchor)
+                            self.assertIn('target="_blank" rel="noopener"', anchor)
 
     def test_profile_and_research_illustrations(self):
         images = [item["image"] for item in site.RESEARCH_DIRECTIONS]

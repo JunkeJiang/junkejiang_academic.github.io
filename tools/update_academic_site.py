@@ -1487,29 +1487,21 @@ def write_publication_assets_review(records: list[dict[str, object]]) -> None:
 def social_links_html() -> str:
     links = [
         (
-            "ORCID",
-            "https://orcid.org/0000-0003-2962-766X",
-            '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"></circle><g fill="var(--paper)"><circle cx="7.5" cy="7" r="1.15"></circle><path d="M6.6 9h1.8v9H6.6zm4-3h3a6 6 0 0 1 0 12h-3zm1.8 1.8v8.4h1.2a4.2 4.2 0 1 0 0-8.4z" fill-rule="evenodd"></path></g></svg>',
+            "university-of-york",
+            "University of York",
+            "University of York staff directory: Junke Jiang",
+            "https://www.york.ac.uk/physics-engineering-technology/people/?name_interests_filter=Junke%20Jiang",
         ),
-        (
-            "Google Scholar",
-            "https://scholar.google.com/citations?user=PoVXBKUAAAAJ&amp;hl=en",
-            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1.8 8.8 12 14.6 22.2 8.8 12 3Zm-6.2 9.7V17l6.2 3.5 6.2-3.5v-4.3L12 16.2 5.8 12.7Z"></path></svg>',
-        ),
-        (
-            "GitHub",
-            "https://github.com/JunkeJiang",
-            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-5.25 0-9.5 4.36-9.5 9.72 0 4.29 2.72 7.93 6.49 9.21.48.09.65-.21.65-.47 0-.23-.01-1-.01-1.82-2.64.59-3.2-1.15-3.2-1.15-.43-1.12-1.06-1.42-1.06-1.42-.87-.61.07-.6.07-.6.96.07 1.47 1.01 1.47 1.01.86 1.5 2.25 1.07 2.8.82.09-.64.34-1.07.61-1.32-2.11-.25-4.33-1.08-4.33-4.8 0-1.06.37-1.93.98-2.61-.1-.25-.43-1.24.09-2.58 0 0 .8-.26 2.61 1a8.82 8.82 0 0 1 4.76 0c1.81-1.26 2.61-1 2.61-1 .52 1.34.19 2.33.09 2.58.61.68.98 1.55.98 2.61 0 3.73-2.22 4.55-4.34 4.8.35.31.66.92.66 1.85 0 1.33-.01 2.4-.01 2.73 0 .26.17.57.66.47a9.73 9.73 0 0 0 6.48-9.21c0-5.36-4.25-9.72-9.5-9.72Z"></path></svg>',
-        ),
-        (
-            "LinkedIn",
-            "https://www.linkedin.com/in/junke-jiang-051289197/",
-            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 3H3.55A1.55 1.55 0 0 0 2 4.55v14.9A1.55 1.55 0 0 0 3.55 21h16.9A1.55 1.55 0 0 0 22 19.45V4.55A1.55 1.55 0 0 0 20.45 3ZM8.15 18.2H5.5V9.75h2.65v8.45ZM6.82 8.58a1.54 1.54 0 1 1 0-3.08 1.54 1.54 0 0 1 0 3.08Zm11.88 9.62h-2.65v-4.11c0-.98-.02-2.24-1.37-2.24-1.37 0-1.58 1.07-1.58 2.17v4.18h-2.64V9.75h2.53v1.15h.04c.35-.66 1.21-1.36 2.5-1.36 2.67 0 3.17 1.76 3.17 4.05v4.61Z"></path></svg>',
-        ),
+        ("orcid", "ORCID", "ORCID profile", "https://orcid.org/0000-0003-2962-766X"),
+        ("google-scholar", "Google Scholar", "Google Scholar profile", "https://scholar.google.com/citations?user=PoVXBKUAAAAJ&hl=en"),
+        ("researchgate", "ResearchGate", "ResearchGate profile", "https://www.researchgate.net/profile/Junke-Jiang?ev=hdr_xprf"),
+        ("github", "GitHub", "GitHub profile", "https://github.com/JunkeJiang"),
+        ("linkedin", "LinkedIn", "LinkedIn profile", "https://www.linkedin.com/in/junke-jiang-051289197/"),
     ]
     return '<div class="jp-social-links" role="group" aria-label="Academic profiles">' + "".join(
-        f'<a class="jp-social-link" href="{url}" target="_blank" rel="noopener" title="{label} profile">{icon}<span>{label}</span></a>'
-        for label, url, icon in links
+        f'<a class="jp-social-link" href="{html.escape(url)}" target="_blank" rel="noopener" title="{title}">'
+        f'<svg aria-hidden="true"><use href="/media/social-icons.svg#{icon}"></use></svg><span>{label}</span></a>'
+        for icon, label, title, url in links
     ) + "</div>"
 
 
