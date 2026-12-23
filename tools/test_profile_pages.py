@@ -208,15 +208,15 @@ class ProfileTests(unittest.TestCase):
             for name in ("PyTorch", "GPUMD", "gnuplot", "ChemDraw"):
                 self.assertIn(name, cv)
 
-    def test_cv_downloads_match(self):
+    def test_one_cv_download_per_language(self):
         uploads = site.ROOT / "uploads"
-        public_cv = (uploads / "resume.pdf").read_bytes()
-        self.assertTrue(public_cv.startswith(b"%PDF-"))
-        self.assertTrue(public_cv == (uploads / "CV-Junke Jiang-2026.pdf").read_bytes(),
-                        "The two public 2026 CV downloads differ")
+        for directory in (uploads, site.ROOT / "author" / "junke-jiang"):
+            self.assertEqual(list(directory.glob("CV-Junke Jiang-*.pdf")), [])
+        english_cv = (uploads / "resume.pdf").read_bytes()
         chinese_cv = (uploads / "resume-zh.pdf").read_bytes()
+        self.assertTrue(english_cv.startswith(b"%PDF-"))
         self.assertTrue(chinese_cv.startswith(b"%PDF-"))
-        self.assertNotEqual(public_cv, chinese_cv)
+        self.assertNotEqual(english_cv, chinese_cv)
         downloads = ["/uploads/resume.pdf", "/uploads/resume-zh.pdf"]
         for prefix in ("", "/zh"):
             cv = self.pages[prefix + "/experience/"]
