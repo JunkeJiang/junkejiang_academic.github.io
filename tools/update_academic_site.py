@@ -38,8 +38,11 @@ DFTB_ZENODO_RECORD = "https://zenodo.org/records/14778741"
 DFTB_BROMIDE_REPOSITORY = "https://github.com/JunkeJiang/perov"
 THESIS_SLUGS = {"jiang-2021-stabilizing"}
 CURATED_LOCAL_PUBLICATION_SLUGS = {
+    "caiazzo-2021-effect",
     "duan-2026-photostability",
     "geng-2025-bidentate",
+    "liu-2020-near",
+    "tao-2019-absolute",
 }
 DFTB_RESOURCE_SLUGS = {
     "jiang-2025-flexible",
@@ -249,7 +252,7 @@ SELECTED_PUBLICATIONS = [
     {
         "title": "Scale-up solutions of 2D perovskite photovoltaics: insights of multiscale structures",
         "authors": "J. Jiang, J. You, S. (Frank) Liu, J. Xi",
-        "venue": "ACS Energy Letters, 2024, 9, 17-29",
+        "venue": "ACS Energy Letters, 2024, 9(1), 17-29",
         "doi": "https://doi.org/10.1021/acsenergylett.3c02009",
     },
     {
@@ -261,7 +264,7 @@ SELECTED_PUBLICATIONS = [
     {
         "title": "Electronic coupling between perovskite nanocrystal and fullerene modulates hot carrier capture",
         "authors": "Y. Li, J. Jiang, D. Wang, D. Liu, S. Yajima, H. Li, A. Fuchimoto, H. Li, G. Shi, S. Hayase, S. Tao, J. Shi, Q. Meng, C. Ding, Q. Shen",
-        "venue": "Advanced Functional Materials, 2024, 2415735",
+        "venue": "Advanced Functional Materials, 2025, 35(8), 2415735",
         "doi": "https://doi.org/10.1002/adfm.202415735",
     },
     {
@@ -1142,10 +1145,7 @@ def publication_card(pub: dict[str, object], featured: bool = False, *, related:
     title_link = f'<a href="{html.escape(title_url)}"{title_target}>{title}</a>' if title_url != "#" else title
     venue = str(pub.get("venue") or "").strip()
     year = str(pub.get("year") or "").strip()
-    venue_bits = [venue]
-    if year and year not in venue:
-        venue_bits.append(year)
-    venue_line = " · ".join(bit for bit in venue_bits if bit)
+    venue_line = venue or year
     summary = str(pub.get("summary") or "")
     summary_html = f'<p class="jp-pub-summary">{html.escape(summary)}</p>' if summary else ""
     selected_badge = '<span class="jp-pub-badge">Selected</span>' if featured else ""
@@ -1966,7 +1966,7 @@ def cv_body() -> str:
   <div class="jp-container jp-grid jp-grid--two">
     <div>
       <h2 class="jp-heading">Research Profile</h2>
-      <p class="jp-lead">I am a computational materials physicist developing efficient methods for electronic structure and atomistic dynamics. I use first-principles calculations and experimental data to build and test semiempirical models, and develop machine-learning interatomic potentials to study defects and interfaces in semiconductors.</p>
+      <p class="jp-lead">I develop efficient electronic-structure methods and machine-learning interatomic potentials for semiconductors and energy materials. To build and validate semiempirical density functional tight-binding (DFTB) models, I combine first-principles calculations and experimental data. My research focuses on how atomic motion, defects and interfaces affect electronic properties.</p>
     </div>
     <div>
       <h2 class="jp-heading">Research Interests</h2>
@@ -1978,14 +1978,14 @@ def cv_body() -> str:
   <div class="jp-container">
     <h2 class="jp-heading">Appointments</h2>
     <div class="jp-timeline">
-      <div class="jp-timeline-item"><div class="jp-date">Mar 2026-present</div><div><h3>Research Associate · University of York</h3><p>Developing machine-learning interatomic potentials for large-scale simulations of defect dynamics at grain boundaries in hybrid semiconductors. School of Physics, Engineering and Technology, York, United Kingdom. Mentor: Prof. Keith McKenna.</p></div></div>
-      <div class="jp-timeline-item"><div class="jp-date">Nov 2022-Oct 2026</div><div><h3>Guest Researcher · University of Rennes</h3><p>Collaborated on semiempirical methods for modelling optoelectronic materials and on simulations of layered perovskites and devices.</p></div></div>
-      <div class="jp-timeline-item"><div class="jp-date">Nov 2022-Sep 2025</div><div><h3>Postdoctoral Researcher · Institut FOTON, INSA Rennes / University of Rennes</h3><p>Developed semiempirical methods for large-scale electronic-structure simulations. Studied the optical, electronic and dielectric properties of layered perovskites to guide materials and device design. Mentors: Prof. Jacky Even and Dr. Claudine Katan.</p></div></div>
-      <div class="jp-timeline-item"><div class="jp-date">Apr-May 2023</div><div><h3>Visiting Researcher · University of Bremen</h3><p>Developed and tested DFTB parameters for large-scale electronic-structure calculations, using metal-halide perovskites to assess accuracy and transferability. Bremen Center for Computational Materials Science, Germany. Mentors: Dr. Bálint Aradi and Prof. Thomas Frauenheim.</p></div></div>
-      <div class="jp-timeline-item"><div class="jp-date">Nov 2021-Nov 2022</div><div><h3>Postdoctoral Researcher · Institut des Sciences Chimiques de Rennes</h3><p>Modelled the electronic properties of layered perovskites to guide the design of photovoltaic devices and light-emitting diodes. Mentors: Dr. Claudine Katan and Prof. Jacky Even.</p></div></div>
-      <div class="jp-timeline-item"><div class="jp-date">Oct-Nov 2021</div><div><h3>Visiting Scholar · Institut des Sciences Chimiques de Rennes</h3><p>Simulation-guided design and optimization of perovskite materials and devices.</p></div></div>
-      <div class="jp-timeline-item"><div class="jp-date">Sep 2017-Aug 2021</div><div><h3>Junior Researcher · Netherlands Organisation for Scientific Research</h3><p>Project work associated with computational science for energy research.</p></div></div>
-      <div class="jp-timeline-item"><div class="jp-date">Sep 2017-Oct 2021</div><div><h3>Doctoral Researcher · Eindhoven University of Technology</h3><p>Used DFT and ab initio molecular dynamics to understand phase stability in lead-halide and lead-free perovskites.</p></div></div>
+      <div class="jp-timeline-item"><div class="jp-date">Mar 2026–present</div><div><h3>Research Associate · University of York</h3><p>I develop machine-learning interatomic potentials for large-scale simulations of defect dynamics at grain boundaries in hybrid semiconductors. School of Physics, Engineering and Technology, York, United Kingdom. Mentor: Prof. Keith McKenna.</p></div></div>
+      <div class="jp-timeline-item"><div class="jp-date">Nov 2022–Oct 2026</div><div><h3>Guest Researcher · University of Rennes</h3><p>Collaborated on semiempirical methods for modelling optoelectronic materials and on simulations of layered perovskites and devices.</p></div></div>
+      <div class="jp-timeline-item"><div class="jp-date">Nov 2022–Aug 2025</div><div><h3>Postdoctoral Researcher · Institut FOTON, INSA Rennes / University of Rennes</h3><p>Developed semiempirical methods for large-scale electronic-structure simulations. Studied the optical, electronic and dielectric properties of layered perovskites to guide materials and device design. Mentors: Prof. Jacky Even and Dr. Claudine Katan.</p></div></div>
+      <div class="jp-timeline-item"><div class="jp-date">Apr–May 2023</div><div><h3>Visiting Researcher · University of Bremen</h3><p>Developed and tested DFTB parameters for large-scale electronic-structure calculations, using metal-halide perovskites to assess accuracy and transferability. Bremen Center for Computational Materials Science, Germany. Mentors: Dr. Bálint Aradi and Prof. Thomas Frauenheim.</p></div></div>
+      <div class="jp-timeline-item"><div class="jp-date">Nov 2021–Nov 2022</div><div><h3>Postdoctoral Researcher · Institut des Sciences Chimiques de Rennes</h3><p>Modelled the electronic properties of layered perovskites to guide the design of photovoltaic devices and light-emitting diodes. Mentors: Dr. Claudine Katan and Prof. Jacky Even.</p></div></div>
+      <div class="jp-timeline-item"><div class="jp-date">Oct–Nov 2021</div><div><h3>Visiting Scholar · Institut des Sciences Chimiques de Rennes</h3><p>Used simulations to guide the design and optimisation of perovskite materials and devices.</p></div></div>
+      <div class="jp-timeline-item"><div class="jp-date">Sep 2017–Aug 2021</div><div><h3>Junior Researcher · Netherlands Organisation for Scientific Research</h3><p>Contributed to the Computational Sciences for Energy Research (CSER) programme.</p></div></div>
+      <div class="jp-timeline-item"><div class="jp-date">Sep 2017–Oct 2021</div><div><h3>Doctoral Researcher · Eindhoven University of Technology</h3><p>Used DFT and ab initio molecular dynamics to understand phase stability in lead-halide and lead-free perovskites.</p></div></div>
     </div>
   </div>
 </section>
@@ -2005,7 +2005,7 @@ def cv_body() -> str:
         <h3>Theory and Simulation</h3>
         <p>DFT, DFTB, molecular dynamics, machine-learning interatomic potentials (MLIPs), DFT-1/2, solid-state physics, semiconductor physics.</p>
         <h3>Programming and Software</h3>
-        <p>Python, Bash; DFTB+, SIESTA, VASP, CP2K, AMS, Materials Studio, Hefei-NAMD, Gaussian, QuantumATK, GNUplot, Chemdraw, ChemOffice, VMD.</p>
+        <p>Python, Bash; DFTB+, SIESTA, VASP, CP2K, PyTorch, GPUMD, AMS, Materials Studio, Hefei-NAMD, Gaussian, QuantumATK, gnuplot, ChemDraw, ChemOffice, VMD.</p>
       </div>
     </div>
   </div>
@@ -2103,7 +2103,8 @@ def publication_venue_from_bib(text: str, metadata: dict[str, str]) -> str:
     venue = clean_bib_value(bib_field(text, "journal") or bib_field(text, "booktitle") or bib_field(text, "publisher"))
     if not venue:
         return ""
-    year = clean_bib_value(metadata.get("displayed_publication_year") or bib_field(text, "year"))
+    # The archive follows the online date; the citation follows the journal volume.
+    year = clean_bib_value(bib_field(text, "year") or metadata.get("displayed_publication_year"))
     volume = clean_bib_value(bib_field(text, "volume"))
     number = clean_bib_value(bib_field(text, "number"))
     pages = clean_bib_value(

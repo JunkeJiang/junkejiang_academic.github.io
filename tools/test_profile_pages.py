@@ -177,6 +177,19 @@ class ProfileTests(unittest.TestCase):
             self.assertEqual(page.count("EPSRC"), 1)
             self.assertIn(f"<p>{copy}</p>", page)
 
+    def test_cv_distinguishes_the_two_rennes_appointments(self):
+        for prefix, visiting, postdoc, research in (
+            ("", "Nov 2022–Oct 2026", "Nov 2022–Aug 2025", "first-principles calculations and experimental data"),
+            ("/zh", "2022 年 11 月至 2026 年 10 月", "2022 年 11 月至 2025 年 8 月", "第一性原理计算和实验数据"),
+        ):
+            cv = self.pages[prefix + "/experience/"].source
+            appointments = cv.split('class="jp-timeline"', 1)[1].split("</section>", 1)[0]
+            self.assertIn(research, cv.split('id="research-profile"', 1)[1].split("</section>", 1)[0])
+            self.assertIn(f'{visiting}</div><div><h3>' + ("客座研究员" if prefix else "Guest Researcher"), appointments)
+            self.assertRegex(appointments, rf'{postdoc}</div><div><h3>[^<]*FOTON')
+            for name in ("PyTorch", "GPUMD", "gnuplot", "ChemDraw"):
+                self.assertIn(name, cv)
+
     def test_cv_downloads_match(self):
         uploads = site.ROOT / "uploads"
         public_cv = (uploads / "resume.pdf").read_bytes()

@@ -369,7 +369,8 @@ html { scroll-padding-top: calc(var(--header) + 22px); }
 .jp-cv-interests a { display: block; font-weight: 500; text-wrap: balance; }
 .jp-list, .jp-timeline, .jp-news-list { margin-top: 24px; list-style: none; }
 .jp-timeline-item, .jp-list li { padding: 21px 0; border-top: 1px solid var(--rule); }
-.jp-timeline-item { display: grid; grid-template-columns: 19% minmax(0, 1fr); gap: 20px; }
+.jp-timeline-item { display: grid; grid-template-columns: max(19%, 11rem) minmax(0, 1fr); gap: 20px; }
+:lang(zh) .jp-timeline-item { grid-template-columns: max(19%, 14rem) minmax(0, 1fr); }
 .jp-date, .jp-news-date {
   color: var(--accent);
   font-size: .915rem;

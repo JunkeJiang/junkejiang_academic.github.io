@@ -88,7 +88,9 @@ class PublicationUpdateTests(unittest.TestCase):
         self.assertEqual(record["corresponding_authors"], ["Zeli Xu"])
         self.assertEqual(record["doi"], "https://doi.org/10.1016/j.physb.2026.419609")
         self.assertEqual(site.publication_date_iso(record), "2026-11-09")
-        self.assertEqual(record["venue"], "Physica B: Condensed Matter, 2026, 419609")
+        self.assertEqual(record["venue"], "Physica B: Condensed Matter, 2027, 746, 419609")
+        self.assertEqual(record["year"], "2026")
+        self.assertIn(f'>{record["venue"]}</p>', site.publication_card(record))
         self.assertFalse(record["selected"])
         self.assertEqual(record["thumbnail_status"], "real")
         self.assertEqual(record["image_type"], "journal_cover")
@@ -99,6 +101,29 @@ class PublicationUpdateTests(unittest.TestCase):
         self.assertNotIn("Article Page", card)
         self.assertNotIn(">Selected</span>", card)
         self.assertIn(">Summary</h2>", site.publication_detail_enrichment_block(record))
+
+    def test_citations_use_journal_volumes_without_changing_archive_dates(self):
+        archive = {item["slug"]: item for item in site.archive_items()}
+        selected = {item["slug"]: item for item in site.selected_publication_records()}
+        for slug, online, citation in (
+            ("li-2024-electronic", "2024", "Advanced Functional Materials, 2025, 35(8), 2415735"),
+            ("jiang-2023-scale", "2023", "ACS Energy Letters, 2024, 9(1), 17-29"),
+            ("meng-2024-organic", "2024", "Angewandte Chemie International Edition, 2024, 63(43), e202411047"),
+            ("caiazzo-2021-effect", "2021", "Advanced Energy Materials, 2021, 11(42), 2102144"),
+            ("liu-2020-near", "2020", "Angewandte Chemie International Edition, 2020, 59(22), 8421-8424"),
+            ("tao-2019-absolute", "2019", "Nature Communications, 2019, 10, 2560"),
+        ):
+            with self.subTest(slug=slug):
+                record = archive[slug]
+                self.assertEqual(record["year"], online)
+                self.assertEqual(record["venue"], citation)
+                self.assertIn(f'>{citation}</p>', site.publication_card(record))
+                if slug in selected:
+                    self.assertEqual(selected[slug]["venue"], citation)
+                for base in ("", "zh/"):
+                    detail = site.read(f"{base}publication/{slug}/index.html")
+                    self.assertIn(f"<em>{citation}</em>", detail)
+                    self.assertIn(f'{record["title"]}</h1>', detail)
 
     def test_asset_merge_preserves_reviewed_fields_and_custom_columns(self):
         with tempfile.TemporaryDirectory() as directory:
