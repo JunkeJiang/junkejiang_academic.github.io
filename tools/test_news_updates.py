@@ -96,9 +96,12 @@ class NewsUpdateTests(unittest.TestCase):
         self.assertEqual(news["iodide-perovskite-dftb-parameters-2025"]["date"], "2025-02")
         for slug, start in (
             ("christmas-dinner-2026", "On 13 December 2026"),
+            ("nanomaterials-editorial-board-2025", "On 11 September 2025"),
             ("emrs-spring-meeting-strasbourg-2025", "From 26 to 30 May 2025"),
+            ("nanomaterials-special-issue-2024", "17 April 2024"),
             ("matsus-barcelona-2024", "From 4 to 8 March 2024"),
             ("gdr-name-rennes-2023", "From 8 to 10 November 2023"),
+            ("micromachines-special-issue-2023", "28 April 2023"),
         ):
             self.assertTrue(site.news_plain_text(news[slug]["body_html"]).startswith(start), slug)
         for prefix, award in (("", "2023 Nobel Prize in Chemistry"), ("zh/", "2023 年诺贝尔化学奖")):
@@ -210,10 +213,20 @@ class NewsUpdateTests(unittest.TestCase):
             "christmas-dinner-2026": [("/media/news/christmas-dinner-2026/christmas-lights.jpg", "1706", "1280")],
             "chasam-school-2026": [("/media/news/chasam-school-2026/group-photo.jpg", "1600", "1200")],
             "university-of-york-2026": [("/media/news/university-of-york-2026/lakeside-view.jpg", "1919", "1080")],
+            "nanomaterials-editorial-board-2025": [
+                ("/media/news/nanomaterials-editorial-board-2025/welcome.png", "1200", "630"),
+                ("/media/news/nanomaterials-editorial-board-2025/profile.png", "1556", "346"),
+            ],
+            "nanomaterials-special-issue-2024": [
+                ("/media/news/nanomaterials-special-issue-2024/guest-editors.png", "1935", "813"),
+            ],
             "matsus-barcelona-2024": [
                 ("/media/news/matsus-barcelona-2024/bawendi-quantum-dots.jpg", "2275", "1280"),
                 ("/media/news/matsus-barcelona-2024/herz-energy-materials.jpg", "2275", "1280"),
                 ("/media/news/matsus-barcelona-2024/barcelona-harbour.jpg", "2275", "1280"),
+            ],
+            "micromachines-special-issue-2023": [
+                ("/media/news/micromachines-special-issue-2023/guest-editors.png", "1935", "813"),
             ],
             "gdr-name-rennes-2023": [("/media/news/gdr-name-rennes-2023/rennes-talk.png", "1280", "960")],
             "xian-visit-2024": [
