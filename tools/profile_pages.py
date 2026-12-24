@@ -118,8 +118,10 @@ def page_head(page, url, domain, stylesheet):
     head = re.sub(r'<style>@font-face\{font-family:inter var;.*?</style>', '', head)
     if url == "/":
         head += '<link rel=preload as=image href=/media/crystal-lattice.png data-profile>'
-    if url in {"/", "/experience/"}:
+    if url == "/":
         stylesheet += "-social"
+    elif url == "/experience/":
+        stylesheet += "-cv"
     visitor_css = '<link rel=stylesheet href="/css/visitors.css">' if url in {"/", "/visitors/"} else ""
     script_version = "visitors-2" if visitor_css else "profile-2"
     return (

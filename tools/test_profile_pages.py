@@ -238,7 +238,11 @@ class ProfileTests(unittest.TestCase):
             for label in (*degrees, "First Class Honours", "Research Associate", "Bálint Aradi", "Thomas Frauenheim"):
                 self.assertIn(label, cv)
             role = "初级研究员" if prefix else "Junior Researcher"
-            self.assertRegex(cv, rf'{employment}</div><div><h3><span style="font-weight: 400">{role}</span>[^<]*NWO')
+            self.assertRegex(cv, rf'{employment}</div><div><h3><strong class="jp-cv-role">{role}</strong> · [^<]*NWO')
+            york = "英国约克大学" if prefix else "University of York"
+            self.assertIn(f'<h3><span class="jp-cv-role">Research Associate</span> · {york}</h3>', cv)
+            if prefix:
+                self.assertNotIn("Junior Researcher", cv)
             self.assertIn(doctorate + '</div><div><h3>' + ("博士研究人员" if prefix else "Doctoral Researcher"), cv)
             self.assertIn(f"<h2>{course}</h2>", self.pages[prefix + "/teaching/"].source)
 
