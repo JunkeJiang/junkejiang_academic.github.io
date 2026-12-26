@@ -49,6 +49,25 @@ class PublicationUpdateTests(unittest.TestCase):
         record["corresponding_authors"] = []
         self.assertEqual(site.apply_publication_detail_authors(updated, record), original)
 
+    def test_2016_rsc_heterostructures_are_distinct_archive_papers(self):
+        archive = site.archive_items()
+        selected = {item["doi"].lower() for item in site.selected_publication_records()}
+        for doi, date, citation, position, cofirst, corresponding in (
+            ("C6TC01141A", "2016-05-04", "Journal of Materials Chemistry C, 2016, 4(23), 5434-5441",
+             4, "Qun Yang", "Qun Yang"),
+            ("C6CP02424F", "2016-06-02", "Physical Chemistry Chemical Physics, 2016, 18(24), 16302-16309",
+             3, "Ruishen Meng", "Shengli Zhang"),
+        ):
+            with self.subTest(doi=doi):
+                url = f"https://doi.org/10.1039/{doi}".lower()
+                record, = [item for item in archive if item["doi"].lower() == url]
+                self.assertNotIn(url, selected)
+                self.assertEqual(site.publication_date_iso(record), date)
+                self.assertEqual(record["venue"], citation)
+                self.assertEqual(record["authors"].split(", ")[position - 1], "Junke Jiang")
+                self.assertEqual(record["equal_contributors"], ["Xianping Chen", cofirst])
+                self.assertEqual(record["corresponding_authors"], ["Xianping Chen", corresponding])
+
     def test_small_paper_is_chronological_archive_only_with_verified_roles(self):
         records = site.archive_items()
         record = next(item for item in records if item["slug"] == "abbas-2026-managing")
@@ -303,6 +322,24 @@ class PublicationUpdateTests(unittest.TestCase):
         self.assertNotIn("pubDate", site.publication_feed_item(record))
         record.update(publication_date="2026-09-02", date_precision="day")
         self.assertIn("Wed, 02 Sep 2026", site.publication_feed_item(record))
+
+    def test_feed_backfill_preserves_existing_items_and_newest_entry(self):
+        records = [dict(title=year, year=year, href=f"/publication/{year}/")
+                   for year in ("2026", "2016", "2015", "2014")]
+        first = '<item><link>https://junkejiang.com/publication/2026/</link><description>Legacy</description></item>'
+        older = '<item><link>https://junkejiang.com/publication/2015/</link></item>'
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = root / "publication/index.xml"
+            path.parent.mkdir()
+            path.write_text(f"<rss><channel>{first}{older}</channel></rss>")
+            with patch.object(site, "ROOT", root), patch.object(site, "publication_records", return_value=records), \
+                    patch.object(site, "publication_page_exists", return_value=True), \
+                    patch.object(site, "allowed_publication_slugs", return_value={p["year"] for p in records}):
+                site.sync_publication_feed_entries()
+                site.sync_publication_feed_entries()
+            backfill, oldest = (site.publication_feed_item(records[i]) for i in (1, 3))
+            self.assertEqual(path.read_text(), f"<rss><channel>{first}{backfill}{older}{oldest}</channel></rss>")
 
     def test_parameter_resources_are_paper_specific(self):
         bromide = site.dftb_resource_links({"slug": "jiang-2026-constructing", "tags": ["DFTB"]})

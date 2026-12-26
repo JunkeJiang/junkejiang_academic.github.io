@@ -2420,21 +2420,22 @@ def sync_publication_feed_entries() -> None:
     if not path.exists():
         return
     s = filter_publication_feed(path.read_text(encoding="utf-8"))
-    existing = set(re.findall(r"<link>(https://junkejiang\.com/publication/[^<]+)</link>", s))
-    missing = []
-    for pub in publication_records(include_selected=True):
-        if not publication_page_exists(pub):
+    records = {SITE_URL + pub["href"]: pub for pub in publication_records(include_selected=True)}
+    # Keep legacy item markup intact, inserting backfilled papers before the first older record.
+    items = ET.fromstring(s).findall("channel/item")
+    offsets = {item.findtext("link"): match.start()
+               for item, match in zip(items, re.finditer(r"<item>", s), strict=True)}
+    additions = {}
+    for url, pub in records.items():
+        if url in offsets or not publication_page_exists(pub):
             continue
-        url = f"{SITE_URL}{pub['href']}"
-        if url not in existing:
-            missing.append(pub)
-            existing.add(url)
-    if missing:
-        insertion = "".join(publication_feed_item(pub) for pub in missing)
-        if "</image>" in s:
-            s = s.replace("</image>", "</image>" + insertion, 1)
-        else:
-            s = s.replace("</channel>", insertion + "</channel>", 1)
+        key = publication_sort_key(pub)
+        position = next((pos for link, pos in offsets.items()
+                         if link in records and publication_sort_key(records[link]) < key),
+                        s.index("</channel>"))
+        additions.setdefault(position, []).append(publication_feed_item(pub))
+    for pos in sorted(additions, reverse=True):
+        s = s[:pos] + "".join(additions[pos]) + s[pos:]
     path.write_text(s, encoding="utf-8")
 
 
